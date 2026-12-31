@@ -42,62 +42,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 5.02</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: structural need, changing form ===== */
-    .fam { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .fam-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .fam { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .fam-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .fam-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 20px; font-style: italic; }
     .fam-need { background: rgba(199,146,44,0.18); border: 1px solid rgba(199,146,44,0.45); border-radius: 8px; padding: 13px 18px; text-align: center; margin-bottom: 16px; }
     .fam-need-l { font-size: 10px; letter-spacing: 0.5px; color: #E0B562; margin-bottom: 4px; }
     .fam-need-t { font-size: 15px; color: #ffffff; line-height: 1.5; }
     .fam-down { text-align: center; color: rgba(199,146,44,0.8); font-size: 20px; margin-bottom: 12px; }
     .fam-cols { display: flex; gap: 12px; }
-    .fam-c { flex: 1; background: rgba(85,200,232,0.10); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 14px 15px; }
-    .fam-c-era { font-size: 10px; letter-spacing: 0.5px; color: #55C8E8; margin-bottom: 5px; }
+    .fam-c { flex: 1; background: rgba(85,200,232,0.10); border-top: 3px solid #E2C277; border-radius: 7px; padding: 14px 15px; }
+    .fam-c-era { font-size: 10px; letter-spacing: 0.5px; color: #E2C277; margin-bottom: 5px; }
     .fam-c-h { font-size: 15px; color: #ffffff; margin-bottom: 6px; }
     .fam-c-b { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
 
-    .kt { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
-    .kt-t { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
-    .kt-d { font-size: 16px; color: #1a2340; line-height: 1.55; }
+    .kt { background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
+    .kt-t { font-size: 16px; color: #1F3B2D; margin-bottom: 4px; }
+    .kt-d { font-size: 16px; color: #1E1A16; line-height: 1.55; }
 
     .flipgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 4px 0; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* Reading-specific type: the excerpt is set apart from the apparatus around it */
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .chap { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
@@ -105,48 +105,48 @@
     .src .lead { font-weight: 600; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -158,65 +158,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-2" data-ox-tabs="parts-1-2 parts-3-4" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>The Historical Development of Family and Kinship</h1><div class="ox-sub">Lesson 5.02 &middot; The Sociological Imagination and the Historical Family</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 5</div>
-        <div style="font-size: 12px; color: #666;">The Sociological Imagination and the Historical Family</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 5.02</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">The Historical Development of Family and Kinship</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">The Sociological Imagination and the Historical Family</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -400,20 +374,20 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-2">2 Parts 1&ndash;2</button>
-    <button class="obl-tab" data-obl-tab="parts-3-4">3 Parts 3&ndash;4</button>
-    <button class="obl-tab" data-obl-tab="r-before">4 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">5 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">6 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">7 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-2"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–2</button>
+    <button class="obl-tab" data-obl-tab="parts-3-4"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 3–4</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 5.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">The Historical Development of Family and Kinship</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 5.02</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">The Historical Development of Family and Kinship</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -431,62 +405,62 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Anthropologists agree on almost nothing across cultures. Why do they all agree on this one?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Every known human society has organized the bearing and raising of children inside some form of family. The forms differ enormously. The fact that some form always exists does not. Today's question is what that persistence tells you, and what it does not.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Anthropologists agree on almost nothing across cultures. Why do they all agree on this one?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Every known human society has organized the bearing and raising of children inside some form of family. The forms differ enormously. The fact that some form always exists does not. Today's question is what that persistence tells you, and what it does not.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why sociologists call the family a universal institution despite its wide variation in form across history and culture.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain why sociologists call the family a universal institution despite its wide variation in form across history and culture.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Aristotle's argument for treating the household as the first school of the virtues, not merely a convenience.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Aristotle's argument for treating the household as the first school of the virtues, not merely a convenience.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> classify a family arrangement by its structural features rather than by whether it resembles a family you already know.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> classify a family arrangement by its structural features rather than by whether it resembles a family you already know.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-2">
 <!-- Tab Parts 1-2 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE ONE UNIVERSAL INSTITUTION</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE ONE UNIVERSAL INSTITUTION</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Anthropologists studying human cultures have disagreed about almost everything. Whether religion is universal (yes, in some form). Whether government is universal (yes, in some form). Whether markets are universal (contested). Whether inequality is universal (yes, in some form). But on one institution, there is no serious disagreement: every known human society, in every historical period and every geographic region, has organized the bearing and raising of children within some form of family structure. This universality is not trivial. It tells us something important: that the family is not a cultural invention that some societies happen to have adopted, but a response to deep features of the human condition that no society has yet found a way to do without.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Anthropologists studying human cultures have disagreed about almost everything. Whether religion is universal (yes, in some form). Whether government is universal (yes, in some form). Whether markets are universal (contested). Whether inequality is universal (yes, in some form). But on one institution, there is no serious disagreement: every known human society, in every historical period and every geographic region, has organized the bearing and raising of children within some form of family structure. This universality is not trivial. It tells us something important: that the family is not a cultural invention that some societies happen to have adopted, but a response to deep features of the human condition that no society has yet found a way to do without.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">What are those deep features? Several stand out. Human infants are born at an extreme degree of helplessness relative to other primates and require years of intensive care before achieving minimal self-sufficiency. This biological fact creates an imperative for stable care arrangements that is more pressing for humans than for most other species. Additionally, human reproduction is not seasonal; women can conceive throughout the year, which means that the management of sexual relationships, paternity, and inheritance is a persistent social problem, not a periodic one. The family, in its various forms, is the primary institution through which human societies have addressed both of these imperatives.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">What are those deep features? Several stand out. Human infants are born at an extreme degree of helplessness relative to other primates and require years of intensive care before achieving minimal self-sufficiency. This biological fact creates an imperative for stable care arrangements that is more pressing for humans than for most other species. Additionally, human reproduction is not seasonal; women can conceive throughout the year, which means that the management of sexual relationships, paternity, and inheritance is a persistent social problem, not a periodic one. The family, in its various forms, is the primary institution through which human societies have addressed both of these imperatives.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE TERMS</div>
 
         <div class="kt"><div class="kt-t">Institution</div><div class="kt-d">From the Latin <em>institutum</em> (custom, practice, organization). A stable, recurring pattern of social behavior organized around a fundamental social need. Institutions are more durable than organizations; they shape the organizations that embody them.</div></div>
         <div class="kt"><div class="kt-t">Nuclear Family</div><div class="kt-d">A household unit consisting of two parents and their dependent children. Common in modern Western societies and in some hunter-gatherer societies.</div></div>
         <div class="kt"><div class="kt-t">Extended Family</div><div class="kt-d">A household or kinship network that includes three or more generations and/or collateral relatives living in proximity and sharing obligations. Historically more common globally than the nuclear form.</div></div>
         <div class="kt"><div class="kt-t">Kinship</div><div class="kt-d">The network of social relationships derived from descent, marriage, or adoption. All known societies have kinship systems that govern who is related to whom, what obligations those relationships create, and how property and status are transmitted across generations.</div></div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 14px 0 10px 0;">Two more terms will matter for the reading in this lesson. Tap each card.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 14px 0 10px 0;">Two more terms will matter for the reading in this lesson. Tap each card.</p>
 
         <div class="flipgrid">
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Oikos</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Oikos</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Greek for household. The root of <em>oikonomia</em>, household management, from which English gets "economy." Aristotle's word for the unit more basic than the village, which is more basic than the city.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
             </div>
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Patria Potestas</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Patria Potestas</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Roman legal doctrine: a father's authority over his children and their descendants, lasting throughout his lifetime even after they married and had households of their own. An extreme, legally formalized version of the household authority you will read about in the reading in this lesson.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
@@ -497,17 +471,17 @@
 
 <section class="obl-panel" data-obl-panel="parts-3-4">
 <!-- Tab Parts 3-4 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; THE FUNCTIONS OF THE FAMILY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; THE FUNCTIONS OF THE FAMILY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Sociologists identify several functions that the family performs in virtually all societies. The reproductive function is the most obvious: families provide a socially recognized context for biological reproduction and for establishing the parentage of children, which matters for inheritance, succession, and social identity. The socialization function follows directly: the family is the primary agent of socialization for young children, transmitting the language, values, norms, and basic cultural competencies that children need to function in their society. The economic function has varied historically but has typically involved pooling labor and resources among family members, managing property, and providing basic welfare to members who cannot support themselves. The emotional function, increasingly emphasized in modern societies, involves the family as a primary source of affection, intimacy, and psychological support.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Sociologists identify several functions that the family performs in virtually all societies. The reproductive function is the most obvious: families provide a socially recognized context for biological reproduction and for establishing the parentage of children, which matters for inheritance, succession, and social identity. The socialization function follows directly: the family is the primary agent of socialization for young children, transmitting the language, values, norms, and basic cultural competencies that children need to function in their society. The economic function has varied historically but has typically involved pooling labor and resources among family members, managing property, and providing basic welfare to members who cannot support themselves. The emotional function, increasingly emphasized in modern societies, involves the family as a primary source of affection, intimacy, and psychological support.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Aristotle, in the <em>Politics</em>, identified the household (the Greek <em>oikos</em>, from which we derive "economy") as the most basic social unit: more basic than the village, which is more basic than the city. For Aristotle, the household is not merely a convenient arrangement for meeting biological needs; it is the first school of the virtues. It is within the household that human beings first learn to give and receive care, to exercise and submit to authority, to honor obligations, and to live for something beyond themselves. These lessons are the foundation of every higher form of social life.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Aristotle, in the <em>Politics</em>, identified the household (the Greek <em>oikos</em>, from which we derive "economy") as the most basic social unit: more basic than the village, which is more basic than the city. For Aristotle, the household is not merely a convenient arrangement for meeting biological needs; it is the first school of the virtues. It is within the household that human beings first learn to give and receive care, to exercise and submit to authority, to honor obligations, and to live for something beyond themselves. These lessons are the foundation of every higher form of social life.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Four cases, and the question is not which family is better. It is which structural pattern each one exhibits. Test your instinct against the definitions above.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">Four cases, and the question is not which family is better. It is which structural pattern each one exhibits. Test your instinct against the definitions above.</p>
 
         <div class="optima-widget ow-scale">
-            <div class="widget-kicker">&#9889; TRY IT &middot; NUCLEAR OR EXTENDED?</div>
+            <div class="widget-kicker"> TRY IT &middot; NUCLEAR OR EXTENDED?</div>
             <div class="widget-question">Place each household on the spectrum by its structure, not by how familiar or foreign it feels to you.</div>
 
             <div class="widget-row" data-correct="3" data-fb="Clearly extended, and a legally reinforced version of it. Patria potestas bound multiple generations and their spouses under one authority, which is the defining feature of the extended form." data-hint="Count the generations under one authority, and ask whether marriage removed anyone from it. In Rome, it did not.">
@@ -541,17 +515,17 @@
             <button class="widget-reset">Reset</button>
         </div>
         <!-- CASE IN POINT id=5-02-sparta-crete-household | Aristotle, Politics II.5 -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; SPARTA AND CRETE IN ARISTOTLE&rsquo;S SURVEY OF HOUSEHOLDS</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Aristotle did not reason about the household in the abstract. Book II of the <em>Politics</em> compares the actual arrangements of Greek cities. Of Sparta he reports: &ldquo;The Lacedaemonians, for example, use one another&rsquo;s slaves, and horses, and dogs, as if they were their own; and when they lack provisions on a journey, they appropriate what they find in the fields throughout the country.&rdquo; Sparta and Crete both kept &ldquo;common meals, whereby the legislator has made property common,&rdquo; and the Cretans, he adds, &ldquo;give their slaves the same institutions as their own, but forbid them gymnastic exercises and the possession of arms.&rdquo;</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">The lesson&rsquo;s point stands in these cases: the boundary between household and city, and the rules of property inside the household, were set by law and custom and varied from one Greek city to the next. Aristotle writes as a comparative observer, and the enslaved populations of both cities appear in his account only as arrangements, never as speakers.</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Aristotle, <em>Politics</em> II.5 (c. 350 B.C.), trans. Benjamin Jowett (public domain).</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; SPARTA AND CRETE IN ARISTOTLE&rsquo;S SURVEY OF HOUSEHOLDS</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Aristotle did not reason about the household in the abstract. Book II of the <em>Politics</em> compares the actual arrangements of Greek cities. Of Sparta he reports: &ldquo;The Lacedaemonians, for example, use one another&rsquo;s slaves, and horses, and dogs, as if they were their own; and when they lack provisions on a journey, they appropriate what they find in the fields throughout the country.&rdquo; Sparta and Crete both kept &ldquo;common meals, whereby the legislator has made property common,&rdquo; and the Cretans, he adds, &ldquo;give their slaves the same institutions as their own, but forbid them gymnastic exercises and the possession of arms.&rdquo;</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">The lesson&rsquo;s point stands in these cases: the boundary between household and city, and the rules of property inside the household, were set by law and custom and varied from one Greek city to the next. Aristotle writes as a comparative observer, and the enslaved populations of both cities appear in his account only as arrangements, never as speakers.</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Aristotle, <em>Politics</em> II.5 (c. 350 B.C.), trans. Benjamin Jowett (public domain).</div>
         </div>
         <!-- /CASE IN POINT id=5-02-sparta-crete-household -->
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; CHANGE AND CONTINUITY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; CHANGE AND CONTINUITY</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="fam">
@@ -581,14 +555,14 @@
             </div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The family has changed dramatically across history and across cultures. The patriarchal extended households of ancient Rome, in which a father held legal authority over his children well into their adult lives, look nothing like the nuclear families of mid-twentieth century America, and neither resembles the diverse family forms of the twenty-first century. Yet certain structural features recur: some socially recognized form of partnership between adults who are responsible for children; some mechanism for establishing paternity or maternity and its social significance; some system of inheritance and succession. The content changes; the structural need persists. This is what sociologists mean when they say the family is a universal institution: not that all families look the same, but that all known societies have developed some institution that performs the fundamental functions the family performs.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">The family has changed dramatically across history and across cultures. The patriarchal extended households of ancient Rome, in which a father held legal authority over his children well into their adult lives, look nothing like the nuclear families of mid-twentieth century America, and neither resembles the diverse family forms of the twenty-first century. Yet certain structural features recur: some socially recognized form of partnership between adults who are responsible for children; some mechanism for establishing paternity or maternity and its social significance; some system of inheritance and succession. The content changes; the structural need persists. This is what sociologists mean when they say the family is a universal institution: not that all families look the same, but that all known societies have developed some institution that performs the fundamental functions the family performs.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook: is &quot;universal institution&quot; a claim that could be proven false by some so"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above: is "universal institution" a claim that could be proven false by some society somewhere? What would that evidence look like? Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above: is "universal institution" a claim that could be proven false by some society somewhere? What would that evidence look like? Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Yes, and stating what would count against it is what keeps the claim scientific rather than definitional. A society that raised children with no stable, socially recognized care arrangement at all, no mechanism for establishing who is responsible for whom, would count as evidence against it. What would not count against it is a society whose family looks unfamiliar: same-sex partnerships, communal child-rearing, or households organized by clan rather than nuclear couple, all still satisfy the functional definition even though they violate a narrower, culturally specific idea of what a family should look like. Notice the shape of this move. It is the same one Durkheim made with solidarity: define the concept by the function it performs, not by the form it happens to take in your own society, and only then ask how widely it holds.
             </div>
         </details>
@@ -597,21 +571,21 @@
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 5B</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">The Parts of the Household</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 5B</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">The Parts of the Household</div>
         <div style="font-size: 16px; color: #444;">Aristotle, <em>Politics</em>, Book I, Chapters III&ndash;V. Translated by Benjamin Jowett.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; WHY YOU ARE READING THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The opening of Aristotle's <em>Politics</em> argues that the city is natural and traces it back to the household. This is Aristotle's own detailed treatment of the household he only gestured at in Chapter I.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">This lesson uses this text to identify three relationships that make up a household and to argue that the household is where a person first learns to exercise and submit to authority. Read the argument in Aristotle's own order. He does not start with an abstract theory of the family. He starts, characteristically, by breaking the household down into its smallest working parts.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHY YOU ARE READING THIS</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">The opening of Aristotle's <em>Politics</em> argues that the city is natural and traces it back to the household. This is Aristotle's own detailed treatment of the household he only gestured at in Chapter I.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">This lesson uses this text to identify three relationships that make up a household and to argue that the household is where a person first learns to exercise and submit to authority. Read the argument in Aristotle's own order. He does not start with an abstract theory of the family. He starts, characteristically, by breaking the household down into its smallest working parts.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
-        <p style="font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 16px 0;">Read the questions first, then read the excerpt with them in mind.</p>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
+        <p style="font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 16px 0;">Read the questions first, then read the excerpt with them in mind.</p>
         <ol class="q-list">
             <li>Aristotle identifies three relationships as constitutive of the household. What are they, and what function does each serve in his account?</li>
             <li>How does Aristotle's analysis of the household connect to his claim that man is a political animal? Is the household already a form of political life, or is it pre-political?</li>
@@ -620,9 +594,9 @@
         </ol>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; BEFORE YOU READ</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">These three chapters contain Aristotle's fullest statement of his argument that some human beings are slaves "by nature," reasoned from an analogy between soul and body and between master and slave, and his claim that the male is by nature superior to the female. These claims are part of the text and central to the argument he is making about the household, not incidental to it. This lesson does not treat them as true. It asks you to do the harder thing: reconstruct why Aristotle thought the analogy held, notice exactly where the reasoning depends on a premise you may reject, and ask whether his account of the household as the first school of the virtues survives once that premise is removed.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> BEFORE YOU READ</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">These three chapters contain Aristotle's fullest statement of his argument that some human beings are slaves "by nature," reasoned from an analogy between soul and body and between master and slave, and his claim that the male is by nature superior to the female. These claims are part of the text and central to the argument he is making about the household, not incidental to it. This lesson does not treat them as true. It asks you to do the harder thing: reconstruct why Aristotle thought the analogy held, notice exactly where the reasoning depends on a premise you may reject, and ask whether his account of the household as the first school of the virtues survives once that premise is removed.</div>
     </div>
 </section>
 
@@ -664,22 +638,22 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Aristotle identifies three relationships as constitutive of the household. What are they, and what function does each serve in his account?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>How does Aristotle's analysis of the household connect to his claim that man is a political animal? Is the household already a form of political life, or is it pre-political?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Aristotle's treatment of slavery is morally unacceptable by any modern standard. How should a student engage with it? Should it be dismissed, or does careful engagement with the argument reveal something about the limits and the logic of the rest of his political philosophy?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>Aristotle says the household is prior to the individual in a way analogous to how the city is prior to the household. What does this mean? Is he right that individuals cannot be fully understood outside the household and political communities that formed them?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Write your answer to question 1 in its box above first, then open this to compare your reasoning.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Write your answer to question 1 in its box above first, then open this to compare your reasoning.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 The three relationships are master and slave, husband and wife, and father and children, which Aristotle also calls the procreative relation. He is explicit that the second and third have no proper name of their own in Greek, which is itself worth noticing: he is naming something ordinary life had never needed to name before he analysed it. Each relationship, in his account, answers a different need. The master-slave relationship secures the labor and instruments a household needs to function. The marriage relationship secures reproduction and the household's basic partnership. The parent-child relationship secures the household's continuation into the next generation. Notice that he treats all three as structurally necessary to any household at all, not as optional additions to some more basic unit.
             </div>
         </details>
@@ -689,19 +663,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Anthropologists agree on almost nothing across cultures. Why do they all agree on this one?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You can now tell apart two claims that sound similar and are not: that a family looks a certain way, and that a family does certain things. The first claim is culturally local and frequently wrong. The second is what makes the family a genuine sociological universal. In the reading in this lesson you will meet Aristotle's own case for why the household matters beyond its practical functions, in the text where he first makes the argument.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">You can now tell apart two claims that sound similar and are not: that a family looks a certain way, and that a family does certain things. The first claim is culturally local and frequently wrong. The second is what makes the family a genuine sociological universal. In the reading in this lesson you will meet Aristotle's own case for why the household matters beyond its practical functions, in the text where he first makes the argument.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -710,8 +684,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 5.02 &middot; The Historical Development of Family and Kinship</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -761,13 +735,16 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-05-w5-lesson2-the-historical-development-of-family-and-kinship", "title": "Lesson 5.02 · The Historical Development of Family and Kinship", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-05-w5-lesson2-the-historical-development-of-family-and-kinship", "title": "Lesson 5.02 · The Historical Development of Family and Kinship", "grading": {"points": 6, "checks": 4}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-05-w5-lesson2-the-historical-development-of-family-and-kinship", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-2": {"place": "The Seminar Table", "label": "Parts 1–2", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-3-4": {"place": "The Seminar Table", "label": "Parts 3–4", "x": 0.47, "y": 0.62, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"tx","code":"113.46(c)(13)(B)","role":"practice"},{"fw":"al","code":"9","role":"practice"},{"fw":"fl","code":"SS.912.S.5.1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.1","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"part-the-terms":{"hash":"264c44fa1a9d","tags":[{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"tab-parts-3-4":{"hash":"68efa189f9d9","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"fl","code":"SS.912.S.5.1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"activity":{"hash":"e01bcaa5d51c","tags":[{"fw":"al","code":"9","role":"practice"},{"fw":"tx","code":"113.46(c)(13)(B)","role":"practice"}]},"st-century":{"hash":"644e3060b7fa","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"your-answers":{"hash":"f4ce6e4c2625","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.1","role":"assess"}]},"after-you-read":{"hash":"7519ec96018a","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"your-response":{"hash":"32f9cd64ff96","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"tx","code":"113.46(c)(13)(B)","role":"practice"},{"fw":"al","code":"9","role":"practice"},{"fw":"fl","code":"SS.912.S.5.1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.1","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"part-the-terms":{"hash":"59cb5967c27f","tags":[{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"tab-parts-3-4":{"hash":"664027331ef2","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"fl","code":"SS.912.S.5.1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"activity":{"hash":"0cf8cecc2fc2","tags":[{"fw":"al","code":"9","role":"practice"},{"fw":"tx","code":"113.46(c)(13)(B)","role":"practice"}]},"st-century":{"hash":"644e3060b7fa","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"your-answers":{"hash":"ebbd58d43d56","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.1","role":"assess"}]},"after-you-read":{"hash":"6d8f8f247bb3","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"your-response":{"hash":"15156b4d2343","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

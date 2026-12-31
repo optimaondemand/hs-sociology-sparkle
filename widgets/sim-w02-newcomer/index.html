@@ -24,52 +24,52 @@
 <title>Sociology &middot; The Newcomer</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 10px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; }
-  .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 12px 18px; margin: 0 auto; max-width: 960px; }
-  .widget-kicker { font-size:12px; color: #1B6A94; margin-bottom: 8px; letter-spacing: 0.4px; }
-  .setup { font-size: 17px; color: #0E1C42; margin: 0 0 10px; line-height: 1.45; }
+  body { margin: 0; padding: 10px; font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; background: #FFFCF3; color: #1E1A16; }
+  .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 12px 18px; margin: 0 auto; max-width: 960px; }
+  .widget-kicker { font-size:12px; color: #6B1F2A; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .setup { font-size: 17px; color: #1F3B2D; margin: 0 0 10px; line-height: 1.45; }
   .ranks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 16px; }
   button { font-family: inherit; cursor: pointer; }
-  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button:focus-visible { outline: 3px solid #B8923A; outline-offset: 2px; }
   button:disabled { cursor: default; }
-  .ranks button { background: #FFFFFF; border: 2px solid #D0D9E8; border-radius: 6px; padding: 5px 12px; font-size: 16px; color: #0E1C42; }
-  .ranks button[aria-pressed="true"] { background: #0E1C42; border-color: #0E1C42; color: #FFFFFF; }
+  .ranks button { background: #FFFCF3; border: 2px solid #D9CBA6; border-radius: 6px; padding: 5px 12px; font-size: 16px; color: #1F3B2D; }
+  .ranks button[aria-pressed="true"] { background: #1F3B2D; border-color: #1F3B2D; color: #FFFFFF; }
   .ranks button:disabled:not([aria-pressed="true"]) { opacity: 0.45; }
   .path { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 10px; }
-  .stop { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 5px; padding: 4px 2px; text-align: center; font-size: 13px; line-height: 1.3; color: #4a5a78; overflow-wrap: anywhere; }
-  .stop.now { border: 2px solid #2196D0; color: #0E1C42; font-weight: 600; }
-  .stop.kept { background: #EEF1F8; color: #0E1C42; }
+  .stop { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 5px; padding: 4px 2px; text-align: center; font-size: 13px; line-height: 1.3; color: #5F5340; overflow-wrap: anywhere; }
+  .stop.now { border: 2px solid #6B1F2A; color: #1F3B2D; font-weight: 600; }
+  .stop.kept { background: #F0E6CC; color: #1F3B2D; }
   .stop.broke { background: #FDECEC; border-color: #8A1F16; color: #8A1F16; }
   .main { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; margin-bottom: 10px; }
-  .scene { background: #0E1C42; border-radius: 8px; padding: 14px 16px; color: #FFFFFF; }
-  .place { font-size: 13px; color: #55C8E8; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .scene { background: #1F3B2D; border-radius: 8px; padding: 14px 16px; color: #FFFFFF; }
+  .place { font-size: 13px; color: #E2C277; letter-spacing: 0.5px; margin-bottom: 4px; }
   .story { font-size: 17px; line-height: 1.45; min-height: 74px; margin-bottom: 8px; }
   .crowd { display: flex; justify-content: center; align-items: flex-end; gap: 14px; min-height: 80px; background: rgba(255,255,255,0.06); border-radius: 6px; padding: 8px; }
   .fig { display: flex; flex-direction: column; align-items: center; font-size: 13px; color: #FFFFFF; transition: transform 0.25s; }
-  .fig i { width: 18px; height: 18px; border-radius: 50%; background: #55C8E8; }
-  .fig b { width: 30px; height: 26px; border-radius: 12px 12px 3px 3px; background: #55C8E8; margin: 2px 0; }
-  .fig.you i, .fig.you b { background: #C7922C; }
-  .fig.officer i, .fig.officer b { background: #FFFFFF; }
+  .fig i { width: 18px; height: 18px; border-radius: 50%; background: #E2C277; }
+  .fig b { width: 30px; height: 26px; border-radius: 12px 12px 3px 3px; background: #E2C277; margin: 2px 0; }
+  .fig.you i, .fig.you b { background: #B8923A; }
+  .fig.officer i, .fig.officer b { background: #FFFCF3; }
   .crowd.r1 .them { transform: rotate(8deg); }
   .crowd.r2 .them { transform: translateX(16px); opacity: 0.6; }
   .crowd.r4 .them { transform: translateX(44px) rotate(14deg); opacity: 0.45; }
   .mood { text-align: center; font-size: 16px; margin: 6px 0 8px; color: #FFFFFF; min-height: 22px; }
   .choices { display: grid; gap: 7px; }
-  .choices button { background: #FFFFFF; color: #0E1C42; border: 2px solid #FFFFFF; border-radius: 6px; padding: 8px 10px; font-size: 16px; text-align: left; line-height: 1.3; }
-  .choices button:hover { border-color: #55C8E8; }
-  .side { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; }
-  .lbl { font-size: 13px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 4px; }
-  .standing { font-size: 24px; color: #0E1C42; margin-bottom: 4px; }
-  .bar { height: 14px; background: #EEF1F8; border-radius: 7px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: #2196D0; transition: width 0.3s; }
-  .hint { font-size: 13px; color: #4a5a78; margin: 3px 0 10px; }
-  .rung { display: flex; justify-content: space-between; gap: 6px; padding: 6px 9px; border-radius: 5px; margin-bottom: 4px; font-size: 16px; background: #EEF1F8; color: #0E1C42; border-left: 6px solid #C5DCE5; }
-  .rung.hit { background: #FDF3E3; border-left-color: #C7922C; }
-  .read { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 10px 16px; font-size: 16px; line-height: 1.5; min-height: 112px; }
-  .read h3 { margin: 0 0 4px; font-size: 17px; color: #0E1C42; }
+  .choices button { background: #FFFCF3; color: #1F3B2D; border: 2px solid #FFFFFF; border-radius: 6px; padding: 8px 10px; font-size: 16px; text-align: left; line-height: 1.3; }
+  .choices button:hover { border-color: #E2C277; }
+  .side { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 12px 14px; }
+  .lbl { font-size: 13px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .standing { font-size: 24px; color: #1F3B2D; margin-bottom: 4px; }
+  .bar { height: 14px; background: #F0E6CC; border-radius: 7px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: #6B1F2A; transition: width 0.3s; }
+  .hint { font-size: 13px; color: #5F5340; margin: 3px 0 10px; }
+  .rung { display: flex; justify-content: space-between; gap: 6px; padding: 6px 9px; border-radius: 5px; margin-bottom: 4px; font-size: 16px; background: #F0E6CC; color: #1F3B2D; border-left: 6px solid #D9CBA6; }
+  .rung.hit { background: #FBF4DF; border-left-color: #B8923A; }
+  .read { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 10px 16px; font-size: 16px; line-height: 1.5; min-height: 112px; }
+  .read h3 { margin: 0 0 4px; font-size: 17px; color: #1F3B2D; }
   .read p { margin: 0 0 6px; }
-  .widget-reset { background: transparent; border: 1px solid #C7922C; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; margin-top: 8px; }
-  .widget-reset:hover { background: #FDF3E3; }
+  .widget-reset { background: transparent; border: 1px solid #B8923A; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; margin-top: 8px; }
+  .widget-reset:hover { background: #FBF4DF; }
   @media (max-width: 720px) {
     body { padding: 8px; }
     .optima-widget { padding: 12px; }
@@ -80,7 +80,7 @@
 </head>
 <body>
 <div class="optima-widget">
-  <div class="widget-kicker">&#9889; SIMULATION &middot; CULTURE AND NORMS</div>
+  <div class="widget-kicker"> SIMULATION &middot; CULTURE AND NORMS</div>
   <p class="setup">You have just arrived in a small community where nobody has told you the rules. You learn them from what people do when you act.</p>
 
   <div class="ranks" role="group" aria-label="Kind of community">

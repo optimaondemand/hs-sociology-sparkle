@@ -1,0 +1,106 @@
+/* Oxford library classroom: the room that follows the lesson, and the graded checks. Loads BEFORE obl.js. */
+(function(){
+  var D = document, W = window;
+  var CFG = {}; try { CFG = JSON.parse(D.getElementById('ox-config').textContent); } catch(e){}
+  function $$(s, r){ return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+
+  /* ---------- graded checks: first try full credit, second try half, then the answer is shown ---------- */
+  var KEY = 'ox:' + (CFG.lesson || location.pathname) + ':checks', S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ S = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+  var CHECKS = [];
+  function paint(c){
+    var st = S[c.id] || { tries: [], credit: null }, done = st.credit !== null;
+    c.btns.forEach(function(b, i){
+      var tried = st.tries.indexOf(i) > -1, ok = b.dataset.ok === '1';
+      b.classList.toggle('right', done && ok);
+      b.classList.toggle('wrong', tried && !ok);
+      b.disabled = done || tried;
+    });
+    c.fb.className = 'ox-fb' + (done ? (st.credit === 1 ? ' full' : st.credit ? ' half' : ' none') : '');
+    c.fb.innerHTML = done ? (st.credit === 1 ? '<b>Correct</b>Full credit.' : st.credit ? '<b>Correct</b>Second try: half credit.' : '<b>Not correct</b>The answer is marked above.')
+      : st.tries.length ? 'Not that one. One more try, for half credit.' : '';
+    c.el.classList.toggle('done', done);
+  }
+  function marks(){ if (!(W.OBL && OBL.tracker)) return; var T = OBL.tracker.tally(), f = function(v){ return (Math.round(v * 10) / 10).toString(); };
+    $$('[data-ox-marks]').forEach(function(n){ n.innerHTML = '<span>Marks</span><b>' + f(T.total) + '</b><i>/ ' + T.max + '</i>' + (T.graded ? '<small>Completion ' + f(T.comp) + ' / ' + T.cp + ' &middot; Checks ' + f(T.corr) + ' / ' + T.kp + '</small>' : '<small>' + T.done + ' of ' + T.n + ' parts done</small>'); }); }
+  function refresh(){ if (W.OBL && OBL.tracker) OBL.tracker.refresh(); marks(); }
+  var mt; ['input', 'click', 'tabchange', 'change'].forEach(function(ev){ D.addEventListener(ev, function(){ clearTimeout(mt); mt = setTimeout(marks, 350); }, true); });
+  function credit(){ return CHECKS.reduce(function(a, c){ var st = S[c.id]; return a + (st && st.credit ? st.credit : 0); }, 0); }
+  function answered(){ return CHECKS.filter(function(c){ var st = S[c.id]; return st && st.credit !== null && st.credit !== undefined; }).length; }
+  function scoreLine(){ return answered() + ' of ' + CHECKS.length + ' answered'; }
+  function decide(c, i, ok){
+    var st = S[c.id] || (S[c.id] = { tries: [], credit: null });
+    if (st.credit !== null || st.tries.indexOf(i) > -1) return;
+    st.tries.push(i);
+    if (ok) st.credit = st.tries.length === 1 ? 1 : 0.5;
+    else if (st.tries.length >= 2) st.credit = 0;
+    save(); c.paint(c); refresh();
+  }
+  $$('[data-ox-check]').forEach(function(el){
+    var c = { el: el, id: el.getAttribute('data-ox-check'), btns: $$('.ox-opts button', el), fb: el.querySelector('.ox-fb'), q: el.querySelector('.ox-q span').textContent, label: 'Check ' + el.querySelector('.ox-q b').textContent, paint: paint };
+    CHECKS.push(c);
+    c.btns.forEach(function(b, i){ b.type = 'button'; b.addEventListener('click', function(){ decide(c, i, b.dataset.ok === '1'); }); });
+    paint(c);
+  });
+  /* the lesson's own Try it rows that have one right answer carry marks on the same rule; they stay open for practice afterwards */
+  function paintTry(c){
+    var st = S[c.id], done = st && st.credit !== null && st.credit !== undefined;
+    c.fb.className = 'ox-trymark' + (done ? (st.credit === 1 ? ' full' : '') : '');
+    c.fb.textContent = done ? (st.credit === 1 ? 'Marked: full credit' : st.credit ? 'Marked: half credit' : 'Marked: no credit') : (st && st.tries.length ? 'One more try, for half credit' : '');
+  }
+  $$('.optima-widget .widget-row[data-correct]').forEach(function(row, n){
+    var w = row.closest('.optima-widget'), p = row.querySelector('.widget-row-prompt');
+    var c = { el: row, id: 'try-' + (n + 1), btns: $$('.widget-options button', row), q: p ? p.textContent : '', label: 'Try it', paint: paintTry };
+    c.fb = D.createElement('span'); c.fb.setAttribute('aria-live', 'polite'); row.appendChild(c.fb);
+    if (!w.querySelector('.ox-trynote')) { var note = D.createElement('div'); note.className = 'ox-trynote'; note.textContent = 'Marked automatically. First try, full credit; second try, half.'; var q = w.querySelector('.widget-question'); if (q) q.parentNode.insertBefore(note, q.nextSibling); else w.insertBefore(note, w.firstChild); }
+    CHECKS.push(c);
+    c.btns.forEach(function(b, i){ b.addEventListener('click', function(){ decide(c, i, b.dataset.choice === row.dataset.correct); }); });
+    paintTry(c);
+  });
+  if (CHECKS.length) {
+    W.OXCHECKS = {
+      n: CHECKS.length, answered: answered,
+      frac: function(){ return CHECKS.length ? credit() / CHECKS.length : 0; },
+      html: function(){
+        var h = '<h2>Checks, marked automatically</h2><table class="ps"><tr><th>Item</th><th>Question</th><th>Answer chosen</th><th>Credit</th></tr>';
+        CHECKS.forEach(function(c){
+          var st = S[c.id], a = st && st.tries.length ? st.tries.map(function(i){ return c.btns[i].textContent; }).join(' / then: ') : '';
+          h += '<tr><td>' + esc(c.label) + '</td><td>' + esc(c.q) + '</td><td>' + (a ? esc(a) : '<span class="missing">(not answered)</span>') + '</td><td>' + (st && st.credit !== null && st.credit !== undefined ? st.credit : 0) + ' / 1</td></tr>';
+        });
+        return h + '<tr class="sum"><td></td><td>Total</td><td></td><td>' + credit() + ' / ' + CHECKS.length + '</td></tr></table><p class="calc">First try = 1, second try = 0.5.</p>';
+      }
+    };
+  }
+  D.addEventListener('obl:ready', function(){ if (W.OXCHECKS && W.OBL) OBL.pdf.add(W.OXCHECKS.html); refresh(); });
+
+  /* ---------- the room follows the lesson ---------- */
+  var room = D.querySelector('[data-ox-room]'); if (!room) return;
+  var layer = room.querySelector('.ox-layer'), where = D.querySelector('[data-ox-where]'), toggle = D.querySelector('[data-ox-whole]');
+  var ST = CFG.stations || {}, cur = null, whole = false, seen = {};
+  function place(){
+    var w = room.clientWidth, h = room.clientHeight, lh = w * 9 / 16, st = ST[cur] || { x: .5, y: .55, s: 1 };
+    var s = whole ? 1 : (st.s || 1.6), x = whole ? .5 : st.x, y = whole ? .52 : st.y;
+    var tx = Math.min(0, Math.max(w - w * s, w / 2 - x * w * s)), ty = Math.min(0, Math.max(h - lh * s, h / 2 - y * lh * s));
+    layer.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s + ')';
+    room.classList.toggle('whole', whole);
+    if (toggle) toggle.textContent = whole ? 'Back to my place' : 'See the whole room';
+  }
+  function go(id){
+    cur = id; seen[id] = 1; whole = false;
+    var st = ST[id];
+    if (where && st) where.innerHTML = esc(st.place) + ' &middot; <b>' + esc(st.label) + '</b>';
+    $$('.ox-spot', room).forEach(function(b){ var ids = (b.getAttribute('data-ox-tabs') || '').split(' '); b.classList.toggle('here', ids.indexOf(id) > -1); b.classList.toggle('seen', ids.some(function(t){ return seen[t]; })); });
+    place();
+  }
+  D.addEventListener('tabchange', function(e){ go(e.detail); });
+  $$('.ox-spot', room).forEach(function(b){ b.addEventListener('click', function(){ var id = b.getAttribute('data-ox-go'), t = D.querySelector('.obl-tab[data-obl-tab="' + id + '"]'); if (t) t.click(); }); });
+  if (toggle) toggle.addEventListener('click', function(){ whole = !whole; place(); });
+  W.addEventListener('resize', place);
+  D.addEventListener('obl:ready', function(){
+    var id = (W.OBL && OBL.nav && OBL.nav.current && OBL.nav.current()) || CFG.first;
+    cur = id; whole = true; place();
+    setTimeout(function(){ go(id); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1300);
+  });
+})();

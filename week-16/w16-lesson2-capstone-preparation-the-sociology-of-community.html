@@ -41,58 +41,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 16.02</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
     .flipgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 6px 0; }
     .flipgrid .ow-flip { min-height: 120px; display: flex; align-items: center; justify-content: center; }
     .ow-flip-front, .ow-flip-back { font-size: 15px; line-height: 1.5; }
-    .ow-flip-front b, .ow-flip-back b { display: block; font-size: 12px; color: #c7922c; letter-spacing: 0.4px; margin-bottom: 6px; }
+    .ow-flip-front b, .ow-flip-back b { display: block; font-size: 12px; color: #B8923A; letter-spacing: 0.4px; margin-bottom: 6px; }
 
     /* ===== Core visual: the capstone pipeline ===== */
-    .pipe { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .pipe-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .pipe { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .pipe-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .pipe-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 20px; font-style: italic; }
     .pipe-row { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
-    .pipe-box { flex: 1; min-width: 140px; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 13px 14px; }
+    .pipe-box { flex: 1; min-width: 140px; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 13px 14px; }
     .pipe-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
     .pipe-h { font-size: 15px; color: #ffffff; margin-bottom: 5px; }
     .pipe-b { font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.45; }
     .pipe-arrow { color: rgba(255,255,255,0.35); font-size: 18px; display: flex; align-items: center; }
     .pipe-req { margin-top: 16px; text-align: center; }
-    .pipe-req-box { display: inline-block; background: #ffffff; border-radius: 8px; padding: 12px 22px; font-size: 15px; color: #0E1C42; line-height: 1.6; }
+    .pipe-req-box { display: inline-block; background: #FFFCF3; border-radius: 8px; padding: 12px 22px; font-size: 15px; color: #1F3B2D; line-height: 1.6; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .sect { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
@@ -100,54 +100,54 @@
     .src .final p { margin: 0; font-size: 19px; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     .two { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .two th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .two td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .two tr:nth-child(even) td { background: #F8FAFD; }
-    .two td:first-child { color: #0E1C42; width: 22%; }
+    .two th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .two td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .two tr:nth-child(even) td { background: #FAF4E4; }
+    .two td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -159,65 +159,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-2" data-ox-tabs="parts-1-2 parts-3-4" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Capstone Preparation: The Sociology of Community Flourishing</h1><div class="ox-sub">Lesson 16.02 &middot; Community in Modern America</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 16</div>
-        <div style="font-size: 12px; color: #666;">Community in Modern America and Capstone Preparation</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 16.02</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Capstone Preparation: The Sociology of Community Flourishing</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Community in Modern America</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -401,21 +375,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-2">2 Parts 1&ndash;2</button>
-    <button class="obl-tab" data-obl-tab="parts-3-4">3 Parts 3&ndash;4</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-before">5 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">6 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">7 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-2"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–2</button>
+    <button class="obl-tab" data-obl-tab="parts-3-4"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 3–4</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 16.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Capstone Preparation: The Sociology of Community Flourishing</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 16.02</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Capstone Preparation: The Sociology of Community Flourishing</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -433,33 +407,33 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Training in how to see, pointed at one real place.</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">The Community Flourishing Capstone is the course's culminating assignment, and it asks for the same work done on a real community that the course has done on a text: read it carefully, apply a framework honestly, and reach a conclusion you can defend.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Training in how to see, pointed at one real place.</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">The Community Flourishing Capstone is the course's culminating assignment, and it asks for the same work done on a real community that the course has done on a text: read it carefully, apply a framework honestly, and reach a conclusion you can defend.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> state the Capstone's exact requirements and select a community and at least three of its institutions to evaluate.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> state the Capstone's exact requirements and select a community and at least three of its institutions to evaluate.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> write a specific, arguable thesis about what my chosen community's condition reveals about the sociology of flourishing.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> write a specific, arguable thesis about what my chosen community's condition reveals about the sociology of flourishing.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> match at least four frameworks from the course and at least three primary sources from this course to the specific institutions I plan to evaluate.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> match at least four frameworks from the course and at least three primary sources from this course to the specific institutions I plan to evaluate.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-2">
 <!-- Tab Parts 1-2 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; WHAT THE CAPSTONE ACTUALLY REQUIRES</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; WHAT THE CAPSTONE ACTUALLY REQUIRES</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="pipe">
@@ -501,49 +475,50 @@
             </div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Research comes first. Gather information about the community's key institutions: how families are structured, how authority is organized, how economic life functions, how education and religion operate, and how the community handles social change. Watch for patterns, tensions, and strengths rather than settling for a first impression.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Research comes first. Gather information about the community's key institutions: how families are structured, how authority is organized, how economic life functions, how education and religion operate, and how the community handles social change. Watch for patterns, tensions, and strengths rather than settling for a first impression.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; PICK A COMMUNITY, HONESTLY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; PICK A COMMUNITY, HONESTLY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Test a candidate community against the requirement before investing in research.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">Test a candidate community against the requirement before investing in research.</p>
 
-        <figure data-pd="w16-main-street-1905.jpg" style="margin: 22px 0; text-align: center;"><img src="../media/w16-main-street-1905.jpg" alt="Black-and-white photograph of Main Street in Springfield, Massachusetts, in 1905: a cobbled street with a streetcar, a horse-drawn wagon, shops, a printer, a dentist, an insurance office, and pedestrians on the sidewalks." style="max-width: 100%; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">A city&rsquo;s main street, Springfield, Massachusetts, 1905: shops, a printer, an insurer, a streetcar. A community study names the institutions a place holds in common before choosing a framework. <span style="font-size: 12px; color: #6b7a99;">Detroit Publishing Company, 1905. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w16-main-street-1905.jpg" style="margin: 22px 0; text-align: center;"><img src="../media/w16-main-street-1905.jpg" alt="Black-and-white photograph of Main Street in Springfield, Massachusetts, in 1905: a cobbled street with a streetcar, a horse-drawn wagon, shops, a printer, a dentist, an insurance office, and pedestrians on the sidewalks." style="max-width: 100%; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">A city&rsquo;s main street, Springfield, Massachusetts, 1905: shops, a printer, an insurer, a streetcar. A community study names the institutions a place holds in common before choosing a framework. <span style="font-size: 12px; color: #5F5340;">Detroit Publishing Company, 1905. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <p style="display:none"></p>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; THINK IT THROUGH</div>
+            <div class="widget-kicker"> THINK IT THROUGH</div>
             <div class="widget-question">Which description best matches the community you are currently considering?</div>
             <div class="widget-options">
-                <button data-response="Good sign. A place you already know has three or more visible institutions is exactly what this assignment needs, and your existing familiarity will save you real research time.">&#127968; A place I know well, with visible family, economic, and civic life</button>
-                <button data-response="Workable, but check the institution count before you commit. An online community can absolutely have real institutions (moderation and authority, an economy of reputation or currency, norms of belonging), but you have to be able to name and evaluate at least three of them specifically, not describe the community in general terms.">&#128421;&#65039; An online or digital community I belong to</button>
+                <button data-response="Good sign. A place you already know has three or more visible institutions is exactly what this assignment needs, and your existing familiarity will save you real research time."> A place I know well, with visible family, economic, and civic life</button>
+                <button data-response="Workable, but check the institution count before you commit. An online community can absolutely have real institutions (moderation and authority, an economy of reputation or currency, norms of belonging), but you have to be able to name and evaluate at least three of them specifically, not describe the community in general terms."> An online or digital community I belong to</button>
                 <button data-response="Strong choice if you can get real access. A religious community typically has clear institutions to evaluate: authority structure, education of the young, economic support of members, and its handling of social change. The risk is writing about doctrine instead of sociology; keep your frameworks doing the analytical work.">&#9962; A religious community I am part of</button>
-                <button data-response="This can work well, since a school is a dense cluster of institutions in miniature: authority (administration and faculty), education, a rudimentary economy, and rituals for handling change (new students, graduation). Make sure you are evaluating the school as a community, not writing a review of it.">&#127891; My own school</button>
+                <button data-response="This can work well, since a school is a dense cluster of institutions in miniature: authority (administration and faculty), education, a rudimentary economy, and rituals for handling change (new students, graduation). Make sure you are evaluating the school as a community, not writing a review of it."> My own school</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <div class="key-terms" style="background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 18px 22px; margin: 18px 0 0 0;">
+        <div class="key-terms" style="background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 18px 22px; margin: 18px 0 0 0;">
             <div style="font-size: 11px; color: #8a7a55; letter-spacing: 0.6px; margin-bottom: 10px;">KEY TERMS FOR THE CAPSTONE</div>
             <dl style="margin: 0;">
-                <dt style="font-size: 17px; color: #0e1c42; margin-bottom: 3px;">Social Flourishing</dt>
-                <dd style="font-size: 16px; color: #1a2340; line-height: 1.55; margin: 0 0 12px 0;">A condition in which a community's members are equipped to live well: human dignity, meaningful work, genuine relationship, moral formation, and civic participation are present and accessible. Not merely the absence of problems, but the positive presence of the goods that make life worth living.</dd>
-                <dt style="font-size: 17px; color: #0e1c42; margin-bottom: 3px;">Indicators of Flourishing</dt>
-                <dd style="font-size: 16px; color: #1a2340; line-height: 1.55; margin: 0;">Observable features that serve as evidence of a community's health: civic participation, trust, associational density, family stability, economic participation, cultural vitality, intergenerational continuity. Which indicators you choose reflects a theoretical commitment about what flourishing consists in, so choose deliberately, not by default.</dd>
+                <dt style="font-size: 17px; color: #1F3B2D; margin-bottom: 3px;">Social Flourishing</dt>
+                <dd style="font-size: 16px; color: #1E1A16; line-height: 1.55; margin: 0 0 12px 0;">A condition in which a community's members are equipped to live well: human dignity, meaningful work, genuine relationship, moral formation, and civic participation are present and accessible. Not merely the absence of problems, but the positive presence of the goods that make life worth living.</dd>
+                <dt style="font-size: 17px; color: #1F3B2D; margin-bottom: 3px;">Indicators of Flourishing</dt>
+                <dd style="font-size: 16px; color: #1E1A16; line-height: 1.55; margin: 0;">Observable features that serve as evidence of a community's health: civic participation, trust, associational density, family stability, economic participation, cultural vitality, intergenerational continuity. Which indicators you choose reflects a theoretical commitment about what flourishing consists in, so choose deliberately, not by default.</dd>
             </dl>
         </div>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="x_w16_lesson2-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>A draft applies Durkheim, Weber, Tocqueville, and Putnam to a town, but all four are used only to say that church attendance has fallen. Which capstone requirement does the draft most clearly miss?</span></div><div class="ox-opts"><button>The community must be a town or neighborhood rather than a religious or online group.</button><button>Each primary source must be quoted directly, because paraphrase does not count.</button><button data-ok="1">Each framework must do distinct work on the institutions being evaluated.</button><button>The recommendations must rest on personal opinion as well as on sociological theory.</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="x_w16_lesson2-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>A town has little crime and no serious hardship, yet its residents find their work empty, rarely form real relationships, and take no part in civic life. Using the lesson&#x27;s definition, how should this town be judged?</span></div><div class="ox-opts"><button data-ok="1">It is not yet flourishing, because key goods are not positively present and accessible.</button><button>It is flourishing, because the most serious problems a community can face are absent.</button><button>It cannot be judged, because flourishing is a private feeling that cannot be observed.</button><button>It is flourishing economically, which settles the question for the community as a whole.</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="x_w16_lesson2-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>One student measures a neighborhood&#x27;s health by family stability and intergenerational continuity. Another measures the same neighborhood by civic participation and trust. What does the lesson suggest this difference reveals?</span></div><div class="ox-opts"><button>One student has used indicators, while the other has only recorded first impressions.</button><button>The indicators are interchangeable, so either list will lead to the same verdict.</button><button>Only the second list is valid, because family life cannot be observed from outside.</button><button data-ok="1">Each choice carries a theoretical commitment about what flourishing consists in.</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-3-4">
 <!-- Tab Parts 3-4 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; MATCH INSTITUTION TO FRAMEWORK</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; MATCH INSTITUTION TO FRAMEWORK</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Flip each card for one strong pairing. Other matches are possible.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">Flip each card for one strong pairing. Other matches are possible.</p>
 
         <div class="flipgrid">
             <div class="optima-widget" style="margin: 0;">
@@ -565,23 +540,24 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; THE QUESTION THIS COURSE HAS BEEN ASKING ALL ALONG</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; THE QUESTION THIS COURSE HAS BEEN ASKING ALL ALONG</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville named the problem: what stands between the individual and the state, and what happens to a democratic people when the space in between goes empty. Durkheim gave the mechanism a name, anomie, the condition of a person unmoored from the regulating group. T&ouml;nnies gave the transition a structure, Gemeinschaft giving way to Gesellschaft. Nisbet made the political stakes explicit: a person deprived of real community does not simply become isolated, he becomes available to whatever fills the vacuum, a mass movement or an unchecked state. Putnam supplied the evidence that the erosion is not theoretical but measured, in declining trust and declining membership across fifty years. Two of Tocqueville's arguments are the bookends: the softening of manners under equality, and the close of Volume I on the American principle of "unguided exertion" against the Russian, who "centres all the authority of society in a single arm."</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville named the problem: what stands between the individual and the state, and what happens to a democratic people when the space in between goes empty. Durkheim gave the mechanism a name, anomie, the condition of a person unmoored from the regulating group. T&ouml;nnies gave the transition a structure, Gemeinschaft giving way to Gesellschaft. Nisbet made the political stakes explicit: a person deprived of real community does not simply become isolated, he becomes available to whatever fills the vacuum, a mass movement or an unchecked state. Putnam supplied the evidence that the erosion is not theoretical but measured, in declining trust and declining membership across fifty years. Two of Tocqueville's arguments are the bookends: the softening of manners under equality, and the close of Volume I on the American principle of "unguided exertion" against the Russian, who "centres all the authority of society in a single arm."</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The Capstone is not a review of these thinkers. It is the moment the question stops being about nations and traditions in general and becomes a question about one particular, real place you can actually observe. What stands between the people in your chosen community and the impersonal forces (the state, the market, the algorithm) that would otherwise organize their lives for them? Is it strong, thin, or gone? That is the question your thesis should answer.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The Capstone is not a review of these thinkers. It is the moment the question stops being about nations and traditions in general and becomes a question about one particular, real place you can actually observe. What stands between the people in your chosen community and the impersonal forces (the state, the market, the algorithm) that would otherwise organize their lives for them? Is it strong, thin, or gone? That is the question your thesis should answer.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="Draft one sentence of the thesis."></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Draft one sentence of the thesis.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Draft one sentence of the thesis.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 A strong thesis names the community, makes a specific and arguable claim (not merely "this community has strengths and weaknesses"), and points at the evidence that will carry it. A workable template: "In [community], [specific institution or condition] shows that [claim about flourishing], because [specific evidence], which [named sociologist]'s framework explains." If the claim clause holds nothing a reasonable person could disagree with, the thesis is not yet specific enough.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="x_w16_lesson2-4" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>In one town, the lodges, parish groups, and neighborhood associations have all dissolved. A resident argues this matters only because people are lonelier. How would Nisbet, as the lesson presents him, answer?</span></div><div class="ox-opts"><button>The loss is mainly private, since the state and mass movements are unaffected by it.</button><button data-ok="1">The danger is also political, since the uprooted become available to whatever fills the gap.</button><button>The loss frees people to reason for themselves, which makes a mass movement less likely.</button><button>The danger is mainly economic, since work now processes people instead of connecting them.</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="x_w16_lesson2-5" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>Which draft thesis about the imagined town of Millbrook best meets the lesson&#x27;s standard for a strong thesis?</span></div><div class="ox-opts"><button data-ok="1">Millbrook&#x27;s weekly market builds trust because vendors extend credit to neighbors, which Putnam&#x27;s idea of social capital explains.</button><button>Millbrook has both strengths and weaknesses in its institutions, which several sociologists from this course can help to explain.</button><button>Millbrook is a town with a weekly market, two schools, and several churches, all of which Tönnies&#x27;s framework describes.</button><button>Millbrook is the friendliest place to live, because I have always felt welcome there and believe that others would too.</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -593,25 +569,25 @@
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 16B</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Conclusion to Volume I</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 16B</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Conclusion to Volume I</div>
         <div style="font-size: 16px; color: #444;">Tocqueville, <em>Democracy in America</em>, Vol. I, Conclusion, trans. Henry Reeve.</div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHERE THIS FITS</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Robert Nisbet's <em>The Quest for Community</em> (1953) argues that the social crises of the modern age come from the destruction of the institutions, family, church, guild, and local association, that stand between a person and the central state. Nisbet does not appear in this reading. The reading is Tocqueville, over a century earlier, closing the first volume of <em>Democracy in America</em> with exactly the contrast Nisbet later builds an entire book around: two great emerging powers, one holding together through free citizens acting on their own account, the other through a single centralizing authority. It is the question Nisbet answers, posed in 1835.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHERE THIS FITS</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Robert Nisbet's <em>The Quest for Community</em> (1953) argues that the social crises of the modern age come from the destruction of the institutions, family, church, guild, and local association, that stand between a person and the central state. Nisbet does not appear in this reading. The reading is Tocqueville, over a century earlier, closing the first volume of <em>Democracy in America</em> with exactly the contrast Nisbet later builds an entire book around: two great emerging powers, one holding together through free citizens acting on their own account, the other through a single centralizing authority. It is the question Nisbet answers, posed in 1835.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; THE ARGUMENT</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This is the last page of Volume I, written before Tocqueville had developed the individualism argument. He is not yet worried about America. He is confident, almost awed, about its future scale, and his worry here is comparative: America beside Russia, two rising powers built on opposite principles. One relies on the "unguided exertions" of ordinary citizens; the other concentrates "all the authority of society in a single arm." The whole question of intermediary institutions, Tönnies's Gemeinschaft, Nisbet's community, Putnam's associations, is an argument about which of those two principles a society actually runs on beneath its official government.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">The question he answers: what holds a vast, growing, unequal country together when it has no king, no established church, and no aristocracy to enforce sameness? His answer is not force.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> THE ARGUMENT</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">This is the last page of Volume I, written before Tocqueville had developed the individualism argument. He is not yet worried about America. He is confident, almost awed, about its future scale, and his worry here is comparative: America beside Russia, two rising powers built on opposite principles. One relies on the "unguided exertions" of ordinary citizens; the other concentrates "all the authority of society in a single arm." The whole question of intermediary institutions, Tönnies's Gemeinschaft, Nisbet's community, Putnam's associations, is an argument about which of those two principles a society actually runs on beneath its official government.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">The question he answers: what holds a vast, growing, unequal country together when it has no king, no established church, and no aristocracy to enforce sameness? His answer is not force.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
         <ol class="q-list">
             <li>Tocqueville predicts the Anglo-American population will keep its "homogeneous characteristics" for many generations, not through law or force but through shared "civilization... language... religion... habits... manners." What does this suggest actually holds a large, unequal, rapidly growing society together, if not government coercion?</li>
             <li>He closes with the contrast between the American, who relies on "personal interest" and the "unguided exertions... of the citizens," and the Russian, whose society "centres all the authority... in a single arm." What would Nisbet say is missing from the Russian model that the American model still has, in 1835?</li>
@@ -657,16 +633,16 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Tocqueville predicts the Anglo-American population will keep its "homogeneous characteristics" for many generations, not through law or force but through shared "civilization... language... religion... habits... manners." What does this suggest actually holds a large, unequal, rapidly growing society together, if not government coercion?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>He closes with the contrast between the American, who relies on "personal interest" and the "unguided exertions... of the citizens," and the Russian, whose society "centres all the authority... in a single arm." What would Nisbet say is missing from the Russian model that the American model still has, in 1835?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Tocqueville calls the coming scale of the American population "a fact new to the world," one whose consequences even "baffle the efforts of the imagination." Is he right that unprecedented scale changes the sociological question, or would Tönnies say the Gemeinschaft-to-Gesellschaft problem is the same problem at any scale?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>This Conclusion predates Tocqueville's account of individualism and soft despotism by several years within the same book. Judging only from what you read here, does he yet see any danger in the American model he describes so approvingly, or does that concern belong entirely to the volume that follows?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write short answers to the four questions above.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write short answers to the four questions above.</p>
 
         <table class="two">
             <tr><th></th><th>The American principle</th><th>The Russian principle</th></tr>
@@ -677,11 +653,11 @@
         </table>
 
         <div class="sp-box"><label for="nb2">Your answer</label><textarea id="nb2" rows="5" data-obl-label="Decide whether the American principle can survive its own success at scale. Then open this"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 12px 0 0 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Decide whether the American principle can survive its own success at scale. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 12px 0 0 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Decide whether the American principle can survive its own success at scale. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Tocqueville does not raise the doubt here, but it can be raised for him. "Unguided exertion" is exactly the capacity that depends on intermediary institutions, family, church, local association, the sort of thing Nisbet will later argue disappears as societies grow larger, more mobile, and more centrally administered. A nation of a hundred and fifty million people, equal in condition and alike in opinion, is precisely the scale at which Tocqueville's later fear (soft despotism) and Nisbet's later fear (the quest for community turning toward the state or the mass movement) both become live possibilities rather than abstractions. Nothing in this Conclusion answers whether growth eventually erodes the very habits it depends on; that is a live question, and it is close to what your Capstone asks you to test against one real community rather than a nation of a hundred and fifty million.
             </div>
         </details>
@@ -691,18 +667,18 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Name the community you will study and one institution in it you will evaluate.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; SUMMARY</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">The Capstone needs a community, a working thesis, and a map from institution to framework to evidence. The remaining work is research and writing, not theory. The course supplies the tools: a tradition of thinkers, Tocqueville, Durkheim, T&ouml;nnies, Nisbet, and Putnam among them, who tested these frameworks against evidence for a century and a half.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> SUMMARY</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">The Capstone needs a community, a working thesis, and a map from institution to framework to evidence. The remaining work is research and writing, not theory. The course supplies the tools: a tradition of thinkers, Tocqueville, Durkheim, T&ouml;nnies, Nisbet, and Putnam among them, who tested these frameworks against evidence for a century and a half.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -711,8 +687,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 16.02 &middot; Capstone Preparation: The Sociology of Community Flourishing</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -763,13 +739,16 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-16-w16-lesson2-capstone-preparation-the-sociology-of-community", "title": "Lesson 16.02 · Capstone Preparation: The Sociology of Community Flourishing", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-16-w16-lesson2-capstone-preparation-the-sociology-of-community", "title": "Lesson 16.02 · Capstone Preparation: The Sociology of Community Flourishing", "grading": {"points": 5, "checks": 5}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-16-w16-lesson2-capstone-preparation-the-sociology-of-community", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-2": {"place": "The Seminar Table", "label": "Parts 1–2", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-3-4": {"place": "The Seminar Table", "label": "Parts 3–4", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.8.5","role":"teach"},{"fw":"ar","code":"SS.2.SOC.12","role":"assess"}],"blocks":{"activity-2":{"hash":"8b2872d2ba74","tags":[{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"fl","code":"SS.912.S.8.5","role":"teach"}]},"tab-read":{"hash":"3aa0640eb567","tags":[{"fw":"ar","code":"SS.2.SOC.12","role":"teach"}]},"your-answers":{"hash":"f043546f7843","tags":[{"fw":"ar","code":"SS.2.SOC.12","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.8.5","role":"teach"},{"fw":"ar","code":"SS.2.SOC.12","role":"assess"}],"blocks":{"activity-2":{"hash":"65c05efe22da","tags":[{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"fl","code":"SS.912.S.8.5","role":"teach"}]},"tab-read":{"hash":"3aa0640eb567","tags":[{"fw":"ar","code":"SS.2.SOC.12","role":"teach"}]},"your-answers":{"hash":"461a8649bbab","tags":[{"fw":"ar","code":"SS.2.SOC.12","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]}}}</script>
 </body>
 </html>

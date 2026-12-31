@@ -40,41 +40,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 3.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: Tocqueville's causal chain ===== */
-    .ch { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .ch-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .ch { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .ch-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .ch-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .ch-row { display: flex; align-items: center; gap: 10px; }
-    .ch-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 13px 14px; }
+    .ch-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 13px 14px; }
     .ch-box.bad { border-top-color: #C0392B; background: rgba(192,57,43,0.16); }
     .ch-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
     .ch-h { font-size: 15px; color: #ffffff; margin-bottom: 5px; }
@@ -87,71 +87,71 @@
     .ch-up { text-align: center; color: rgba(199,146,44,0.8); font-size: 20px; margin-top: 10px; }
 
     .two { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .two th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .two td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .two tr:nth-child(even) td { background: #F8FAFD; }
-    .two td:first-child { color: #0E1C42; width: 26%; }
+    .two th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .two td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .two tr:nth-child(even) td { background: #FAF4E4; }
+    .two td:first-child { color: #1F3B2D; width: 26%; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .sect { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
     .src .ed { font-family: "Segoe UI", sans-serif; font-size: 14px; color: #7a6a45; font-style: italic; background: #F5F2E8; border-radius: 5px; padding: 10px 14px; line-height: 1.55; margin-bottom: 15px; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     .oldnew { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
-    .oldnew th { background: #0E1C42; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .oldnew td { border: 1px solid #D0D9E8; padding: 9px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .oldnew tr:nth-child(even) td { background: #F8FAFD; }
-    .oldnew td:first-child { color: #0E1C42; width: 22%; }
+    .oldnew th { background: #1F3B2D; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .oldnew td { border: 1px solid #D9CBA6; padding: 9px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .oldnew tr:nth-child(even) td { background: #FAF4E4; }
+    .oldnew td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -163,65 +163,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Democracy, Equality, and Voluntary Associations</h1><div class="ox-sub">Lesson 3.01 &middot; Tocqueville and Durkheim on Social Facts</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 3</div>
-        <div style="font-size: 12px; color: #666;">Tocqueville and Durkheim on Social Facts</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 3.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Democracy, Equality, and Voluntary Associations</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Tocqueville and Durkheim on Social Facts</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -405,21 +379,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-before">5 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">6 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">7 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 3.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Tocqueville: Democracy, Equality, and Voluntary Associations</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 3.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Tocqueville: Democracy, Equality, and Voluntary Associations</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -437,54 +411,54 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Can a society be free, comfortable, and losing its liberty at the same time?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Tocqueville thought yes, and he thought it was democracy's characteristic danger rather than an accident. His argument runs in a chain from a condition almost everyone welcomes to an outcome almost nobody would choose. Your task today is to follow the chain and find the link you would cut.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Can a society be free, comfortable, and losing its liberty at the same time?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Tocqueville thought yes, and he thought it was democracy's characteristic danger rather than an accident. His argument runs in a chain from a condition almost everyone welcomes to an outcome almost nobody would choose. Your task today is to follow the chain and find the link you would cut.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Tocqueville's chain of reasoning from equality of conditions to soft despotism, in order, and name the step I find weakest.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Tocqueville's chain of reasoning from equality of conditions to soft despotism, in order, and name the step I find weakest.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish Tocqueville's technical sense of <em>individualism</em> from ordinary selfishness, and explain why collapsing the two ruins his argument.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish Tocqueville's technical sense of <em>individualism</em> from ordinary selfishness, and explain why collapsing the two ruins his argument.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why he treats voluntary association as a school of political virtue rather than a convenient way of getting things done.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain why he treats voluntary association as a school of political virtue rather than a convenient way of getting things done.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE YOUNG FRENCHMAN IN AMERICA</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE YOUNG FRENCHMAN IN AMERICA</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">A French aristocrat arrives in America in 1831 to study its prisons. Predict: what does he end up writing eight hundred pages about? (No wrong answer.)</div>
             <div class="widget-options">
-                <button data-response="A natural guess, and partly right. He does write about elections and courts. But the thing that astonished him was not in the constitution at all. It was a habit.">&#127963;&#65039; American political institutions</button>
-                <button data-response="Closer than you might think. He came to believe that democracy was less a form of government than a social condition working itself through everything, including manners, families, and religion.">&#128101; How ordinary Americans live</button>
-                <button data-response="He does compare the two constantly, and the comparison is the engine of the book. What he is really asking is whether France can survive becoming America.">&#127467;&#127479; A comparison with France</button>
-                <button data-response="He did in fact deliver the prison report, with Beaumont, and almost nobody has read it since. The other book made him famous.">&#128274; The prisons, presumably</button>
+                <button data-response="A natural guess, and partly right. He does write about elections and courts. But the thing that astonished him was not in the constitution at all. It was a habit."> American political institutions</button>
+                <button data-response="Closer than you might think. He came to believe that democracy was less a form of government than a social condition working itself through everything, including manners, families, and religion."> How ordinary Americans live</button>
+                <button data-response="He does compare the two constantly, and the comparison is the engine of the book. What he is really asking is whether France can survive becoming America."> A comparison with France</button>
+                <button data-response="He did in fact deliver the prison report, with Beaumont, and almost nobody has read it since. The other book made him famous."> The prisons, presumably</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In May 1831 a twenty-five-year-old French magistrate named Alexis de Tocqueville arrived in New York Harbor with his friend Gustave de Beaumont. They had official permission from the French government to study the American prison system, then considered a model of modern penology. Tocqueville had a larger purpose. He had come to examine the first great democratic republic in history, to find out what equality actually looked like once it was organised into institutions, and to ask whether the democratic future toward which Europe seemed to be moving should be welcomed or feared.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In May 1831 a twenty-five-year-old French magistrate named Alexis de Tocqueville arrived in New York Harbor with his friend Gustave de Beaumont. They had official permission from the French government to study the American prison system, then considered a model of modern penology. Tocqueville had a larger purpose. He had come to examine the first great democratic republic in history, to find out what equality actually looked like once it was organised into institutions, and to ask whether the democratic future toward which Europe seemed to be moving should be welcomed or feared.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">What he found astonished him. Americans formed associations for everything. To build a road they formed an association. To found a school they formed an association. To reform a social evil they formed an association. This habit was not incidental to American democracy. Tocqueville came to see it as democracy's lifeblood, and as precisely the thing France, having destroyed its old intermediary institutions in the Revolution, most dangerously lacked.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">What he found astonished him. Americans formed associations for everything. To build a road they formed an association. To found a school they formed an association. To reform a social evil they formed an association. This habit was not incidental to American democracy. Tocqueville came to see it as democracy's lifeblood, and as precisely the thing France, having destroyed its old intermediary institutions in the Revolution, most dangerously lacked.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE ARGUMENT AS A CHAIN</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE ARGUMENT AS A CHAIN</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="ch">
@@ -527,17 +501,17 @@
             </div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville's fundamental insight is that democracy is not primarily a set of political institutions but a social condition. It is the equalisation of ranks, the dissolution of hereditary hierarchy, the emergence of a society in which no person stands naturally above or below any other. This condition has been spreading through Western history for seven centuries, and in his view it is irresistible. The question is not whether equality will arrive but what kind of equality it brings with it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville's fundamental insight is that democracy is not primarily a set of political institutions but a social condition. It is the equalisation of ranks, the dissolution of hereditary hierarchy, the emergence of a society in which no person stands naturally above or below any other. This condition has been spreading through Western history for seven centuries, and in his view it is irresistible. The question is not whether equality will arrive but what kind of equality it brings with it.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The danger he identifies is one that equality itself generates. In a hierarchical society each person knows his place inside a network of vertical obligations, owed upward to a lord and downward to a vassal, sideways to a guild and outward to a church. Those obligations were frequently oppressive. They were also genuinely social, because each of them connected a person to a community larger than his own household. When hierarchy dissolves, the vertical bonds dissolve with it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">The danger he identifies is one that equality itself generates. In a hierarchical society each person knows his place inside a network of vertical obligations, owed upward to a lord and downward to a vassal, sideways to a guild and outward to a church. Those obligations were frequently oppressive. They were also genuinely social, because each of them connected a person to a community larger than his own household. When hierarchy dissolves, the vertical bonds dissolve with it.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">What replaces them? If nothing does, then each person faces the world alone, attached only to the small circle of people he personally knows and loves. That is what Tocqueville means by <em>individualism</em>, and the word is doing technical work here that its ordinary use does not.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">What replaces them? If nothing does, then each person faces the world alone, attached only to the small circle of people he personally knows and loves. That is what Tocqueville means by <em>individualism</em>, and the word is doing technical work here that its ordinary use does not.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; THE WORD THAT GETS MISREAD</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; THE WORD THAT GETS MISREAD</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">Tocqueville coined <em>individualism</em> for a condition he thought had no name yet. Modern readers almost always hear the wrong thing, and the mistake is not harmless: it makes his argument look like ordinary moralising about selfish people, which is not what it is.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 12px 0;">Tocqueville coined <em>individualism</em> for a condition he thought had no name yet. Modern readers almost always hear the wrong thing, and the mistake is not harmless: it makes his argument look like ordinary moralising about selfish people, which is not what it is.</p>
 
         <table class="two">
             <tr><th></th><th>Ordinary selfishness</th><th>Tocqueville's individualism</th></tr>
@@ -548,12 +522,12 @@
         </table>
 
         <div style="background: #FDECEC; border-left: 5px solid #C0392B; border-top: 3px solid #E74C3C; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
-            <div style="font-size: 11px; color: #8A1F16; margin-bottom: 8px;">&#9888;&#65039; COMMON MISTAKE</div>
-            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Reading individualism as selfishness turns Tocqueville into a scold and makes his remedy incoherent. If the problem were bad character, voluntary associations would be an odd cure. They work, on his account, precisely because the problem is <em>not</em> a defect in people. It is an absence of anything public for decent people to do.</div>
+            <div style="font-size: 11px; color: #8A1F16; margin-bottom: 8px;">&#9888; COMMON MISTAKE</div>
+            <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Reading individualism as selfishness turns Tocqueville into a scold and makes his remedy incoherent. If the problem were bad character, voluntary associations would be an odd cure. They work, on his account, precisely because the problem is <em>not</em> a defect in people. It is an absence of anything public for decent people to do.</div>
         </div>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHICH IS IT?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHICH IS IT?</div>
             <div class="widget-question">For each case, decide what Tocqueville would call it. Judge by his definition, not by whether you approve of the person.</div>
 
             <div class="widget-row" data-correct="1" data-fb="Individualism. She is not selfish. She is doing something admirable inside a private circle while the public sphere goes untended, which is exactly the condition Tocqueville names at DiA II.2.2." data-hint="Is she taking from others, or simply not participating in anything public? Those are different diagnoses.">
@@ -594,43 +568,45 @@
             <button class="widget-reset">Reset</button>
         </div>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w3_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>Tocqueville visited America in 1831 officially to study what?</span></div><div class="ox-opts"><button>The American school system</button><button>American voluntary associations</button><button data-ok="1">The American prison system</button><button>American electoral politics</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w3_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>In Tocqueville's usage, "individualism" refers to:</span></div><div class="ox-opts"><button data-ok="1">A withdrawal from public life into private circles, leaving larger affairs to centralized authority</button><button>Selfishness and greed</button><button>The belief that individuals are more important than communities</button><button>The assertion of individual rights against government</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w3_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>What does Tocqueville mean by "soft despotism"?</span></div><div class="ox-opts"><button>A violent military dictatorship that uses propaganda</button><button>The tyranny of majority opinion over minority views</button><button>Economic inequality that limits political freedom</button><button data-ok="1">A benevolent administrative power that keeps citizens comfortable but politically passive</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w3_reading-4" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>What is Tocqueville's primary remedy for the dangers of democratic individualism?</span></div><div class="ox-opts"><button>Strong centralized government</button><button data-ok="1">Voluntary associations and civic participation</button><button>Religious institutions</button><button>Economic equality</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w3_reading-5" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>The word "democracy" comes from Greek roots meaning:</span></div><div class="ox-opts"><button data-ok="1">People and rule</button><button>Justice and law</button><button>Liberty and equality</button><button>Freedom and reason</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; ASSOCIATIONS AS SCHOOLS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; ASSOCIATIONS AS SCHOOLS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville's solution is characteristically American: civic association. A person who takes part in a voluntary association learns through experience that his interests are bound up with other people's. He practises deliberation, compromise, and collective action. He acquires a stake in public life. He picks up the habits of a citizen rather than the habits of a subject.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville's solution is characteristically American: civic association. A person who takes part in a voluntary association learns through experience that his interests are bound up with other people's. He practises deliberation, compromise, and collective action. He acquires a stake in public life. He picks up the habits of a citizen rather than the habits of a subject.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">He is explicit that associations are not merely instrumental. They are not just efficient ways of getting things done. He calls them schools, and he means it. The person who has organised a mutual aid society, served on a local school board, or helped run a volunteer fire company has exercised the exact capacities that democratic self-government requires. She has learned to govern herself in relation to others, which is the foundational civic skill.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">He is explicit that associations are not merely instrumental. They are not just efficient ways of getting things done. He calls them schools, and he means it. The person who has organised a mutual aid society, served on a local school board, or helped run a volunteer fire company has exercised the exact capacities that democratic self-government requires. She has learned to govern herself in relation to others, which is the foundational civic skill.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">A society of people with those habits can resist the drift toward soft despotism. A society of people who have only their private lives cannot, because when the immense tutelary power offers to take the trouble of governing off their hands, they will have no reason and no practice to refuse.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">A society of people with those habits can resist the drift toward soft despotism. A society of people who have only their private lives cannot, because when the immense tutelary power offers to take the trouble of governing off their hands, they will have no reason and no practice to refuse.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="Decide in your notebook which link in the chain you would cut, and write one sentence defe"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Decide in the box above which link in the chain you would cut, and write one sentence defending it. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Decide in the box above which link in the chain you would cut, and write one sentence defending it. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 There is no single right answer, but the links are not equally strong. Step 1 is close to a historical observation and hard to dispute. Step 4 is a prediction, and predictions can be tested against the two centuries since. The most contested link is step 2 to step 3: does the loss of hierarchical bonds actually produce withdrawal, or could new horizontal bonds have formed on their own without anyone designing them? If you think they form on their own, Tocqueville's alarm looks overdone and his remedy unnecessary. If you think they do not, then the health of associations becomes a genuine measure of a democracy's condition, and their decline becomes a real warning. That question is still live.
             </div>
         </details>
         <!-- CASE IN POINT id=3-01-new-england-township | Tocqueville, Democracy in America I.5, &ldquo -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; THE NEW ENGLAND TOWNSHIP, 1830</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">The smallest unit Tocqueville studied was the New England township. &ldquo;Its average population is from two to three thousand,&rdquo; he reports, adding in a note that &ldquo;In 1830 there were 305 townships in the State of Massachusetts, and 610,014 inhabitants.&rdquo; Day-to-day business belonged to a few elected officers, the selectmen, but new undertakings went back to the whole body: &ldquo;If, for instance, a school is to be established, the selectmen convoke the whole body of the electors on a certain day at an appointed place.&rdquo; And the body could summon itself: &ldquo;if ten citizens are desirous of submitting a new project to the assent of the township, they may demand a general convocation of the inhabitants.&rdquo;</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">This is the concrete case behind his claim that associations are schools. The township taught self-government by handing ordinary residents real decisions about roads, schools, and rates. He drew the figures from Massachusetts statutes and a town-officer&rsquo;s manual, which he cites; the judgment about what the numbers mean is his own.</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Tocqueville, <em>Democracy in America</em> I.5, &ldquo;Limits of the Township&rdquo; and &ldquo;Authorities of the Township in New England&rdquo; (1835), trans. Henry Reeve (public domain).</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; THE NEW ENGLAND TOWNSHIP, 1830</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">The smallest unit Tocqueville studied was the New England township. &ldquo;Its average population is from two to three thousand,&rdquo; he reports, adding in a note that &ldquo;In 1830 there were 305 townships in the State of Massachusetts, and 610,014 inhabitants.&rdquo; Day-to-day business belonged to a few elected officers, the selectmen, but new undertakings went back to the whole body: &ldquo;If, for instance, a school is to be established, the selectmen convoke the whole body of the electors on a certain day at an appointed place.&rdquo; And the body could summon itself: &ldquo;if ten citizens are desirous of submitting a new project to the assent of the township, they may demand a general convocation of the inhabitants.&rdquo;</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">This is the concrete case behind his claim that associations are schools. The township taught self-government by handing ordinary residents real decisions about roads, schools, and rates. He drew the figures from Massachusetts statutes and a town-officer&rsquo;s manual, which he cites; the judgment about what the numbers mean is his own.</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Tocqueville, <em>Democracy in America</em> I.5, &ldquo;Limits of the Township&rdquo; and &ldquo;Authorities of the Township in New England&rdquo; (1835), trans. Henry Reeve (public domain).</div>
         </div>
         <!-- /CASE IN POINT id=3-01-new-england-township -->
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; WHY HE KEEPS COMING BACK</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; WHY HE KEEPS COMING BACK</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Tocqueville's account of association anticipates several later thinkers. Durkheim's account of the intermediate institutions that hold anomie at bay, Nisbet's argument for the necessity of community, and Putnam's analysis of social capital are all, in a sense, working out the implications of the same diagnosis. The question of what stands between the individual and the centralised state, and what happens when that middle ground is hollowed out, is one of the permanent questions of modern sociology.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Tocqueville's account of association anticipates several later thinkers. Durkheim's account of the intermediate institutions that hold anomie at bay, Nisbet's argument for the necessity of community, and Putnam's analysis of social capital are all, in a sense, working out the implications of the same diagnosis. The question of what stands between the individual and the centralised state, and what happens when that middle ground is hollowed out, is one of the permanent questions of modern sociology.</p>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w3_reading-6" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>According to the lesson, Tocqueville sees voluntary associations as more than just efficient. What else does he say they are?</span></div><div class="ox-opts"><button>Sources of economic growth</button><button>Replacements for religious institutions</button><button data-ok="1">Schools of political virtue where citizens practice the habits of self-governance</button><button>Tools for limiting government power</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w3_reading-7" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>Which of the following did Tocqueville observe Americans forming associations to accomplish?</span></div><div class="ox-opts"><button>Only political activities like voting and lobbying</button><button data-ok="1">Building roads, founding schools, and reforming social evils</button><button>Only religious activities</button><button>Only economic activities like trade and banking</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w3_reading-8" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>Which later thinkers does the lesson identify as working within Tocqueville's framework?</span></div><div class="ox-opts"><button>Marx, Weber, and Simmel</button><button>Hobbes, Locke, and Rousseau</button><button>Aristotle, Plato, and Cicero</button><button data-ok="1">Durkheim, Nisbet, and Putnam</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -642,21 +618,21 @@
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 3A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">What Sort of Despotism Democratic Nations Have to Fear</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 3A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">What Sort of Despotism Democratic Nations Have to Fear</div>
         <div style="font-size: 16px; color: #444;">Tocqueville, <em>Democracy in America</em>, Volume II, Part IV, Chapter VI. Translated by Henry Reeve.</div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHERE THIS FITS</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">This is step 4 of the chain in this lesson, in Tocqueville's own words. You already know where the argument arrives. What you have not yet seen is how carefully he builds the picture, or how much of it he expects you to recognise. Read it as a description offered for testing, not as a prophecy to admire.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHERE THIS FITS</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">This is step 4 of the chain in this lesson, in Tocqueville's own words. You already know where the argument arrives. What you have not yet seen is how carefully he builds the picture, or how much of it he expects you to recognise. Read it as a description offered for testing, not as a prophecy to admire.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; WHY YOU ARE READING THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville is describing a form of tyranny that had never existed, and he says plainly that he cannot find a word for it. Watch him work: he begins by ruling out the despotism everyone already knows, then builds the new thing piece by piece out of features his readers considered improvements.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">The contrast he opens with is worth holding on to, because the whole argument depends on it.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHY YOU ARE READING THIS</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville is describing a form of tyranny that had never existed, and he says plainly that he cannot find a word for it. Watch him work: he begins by ruling out the despotism everyone already knows, then builds the new thing piece by piece out of features his readers considered improvements.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">The contrast he opens with is worth holding on to, because the whole argument depends on it.</p>
 
         <table class="oldnew">
             <tr><th></th><th>Ancient despotism</th><th>The new despotism</th></tr>
@@ -665,11 +641,11 @@
             <tr><td>Who feels it</td><td>The few. Onerous to them, invisible to most.</td><td>Everyone, every day, in small things.</td></tr>
             <tr><td>What it wants</td><td>To gratify the ruler.</td><td>To secure your happiness, and to be the sole judge of it.</td></tr>
         </table>
-        <p style="font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 10px 0 0 0;">Notice that on every line the new version sounds better. That is the point of the chapter.</p>
+        <p style="font-size: 16px; color: #5F5340; line-height: 1.6; margin: 10px 0 0 0;">Notice that on every line the new version sounds better. That is the point of the chapter.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
         <ol class="q-list">
             <li>How does Tocqueville describe the citizens who live under the new despotism? What are their characteristic activities and concerns? Does the description remind you of anything you observe now?</li>
             <li>What is the role of the immense tutelary power he describes, and how does it differ from the despotisms of the ancient world?</li>
@@ -733,32 +709,32 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>How does Tocqueville describe the citizens who live under the new despotism? What are their characteristic activities and concerns? Does the description remind you of anything you observe now?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>What is the role of the immense tutelary power he describes, and how does it differ from the despotisms of the ancient world?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>He writes that under this despotism citizens remain free in name while having surrendered the capacity for self-government. How does the surrender happen? Is it forced or voluntary, and does that distinction hold up?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>What does the passage imply about the purpose of voluntary associations? If soft despotism is the disease, what exactly are associations the medicine for?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Answer question 3 in its box above, then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Answer question 3 in its box above, then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Tocqueville's answer is that the distinction between forced and voluntary stops being useful here, and that is his most unsettling claim. Nobody is compelled. People consent, repeatedly, and each consent is reasonable on its own terms. The power is mild and genuinely useful; the alternative is trouble; the guardians are elected. What he denies is that electing your guardian changes the relation. His sentence is worth copying out: the nature of him I am to obey signifies less to me than the fact of extorted obedience. Whether you accept that is a real question. If obedience freely given to a government you chose is still servitude, the word servitude is doing very heavy lifting. If it is not, then Tocqueville's alarm may be misplaced. Decide which, and be ready to say why.
             </div>
         </details>
 
         <div class="sp-box"><label for="nb2">Your answer</label><textarea id="nb2" rows="5" data-obl-label="Write down, in your notebook, one thing Tocqueville describes that you think he got wrong."></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Write down, in the box above, one thing Tocqueville describes that you think he got wrong. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Write down, in the box above, one thing Tocqueville describes that you think he got wrong. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 This is the more valuable exercise, because the chapter is so quotable that it is easy to read admiringly and stop thinking. Some candidates worth weighing. He predicts a people reduced to timid uniformity, yet the two centuries since have produced enormous political turbulence in democratic states. He assumes centralised administration and civic vigour cannot coexist, which some countries seem to disprove. He treats the process as close to inevitable, and inevitability claims are usually the weakest part of any social argument. A good answer names the specific sentence you doubt and says what evidence would settle it.
             </div>
         </details>
@@ -768,19 +744,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Can a society be free, comfortable, and losing its liberty at the same time?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You have followed an argument in which nobody behaves badly and the outcome is still bad. That shape is worth noticing, because it is what distinguishes a sociological explanation from a moral one. Tocqueville is not saying democratic citizens are worse people than aristocratic subjects were. He is saying that a change in social structure changes what decent people find themselves doing, and that the change is invisible to the people it is happening to. Durkheim gives that idea a name and tries to make a science out of it.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">You have followed an argument in which nobody behaves badly and the outcome is still bad. That shape is worth noticing, because it is what distinguishes a sociological explanation from a moral one. Tocqueville is not saying democratic citizens are worse people than aristocratic subjects were. He is saying that a change in social structure changes what decent people find themselves doing, and that the change is invisible to the people it is happening to. Durkheim gives that idea a name and tries to make a science out of it.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -789,8 +765,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 3.01 &middot; Democracy, Equality, and Voluntary Associations</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -841,13 +817,16 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-03-w3-lesson1-democracy-equality-and-voluntary-associations", "title": "Lesson 3.01 · Democracy, Equality, and Voluntary Associations", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-03-w3-lesson1-democracy-equality-and-voluntary-associations", "title": "Lesson 3.01 · Democracy, Equality, and Voluntary Associations", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-03-w3-lesson1-democracy-equality-and-voluntary-associations", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"al","code":"8","role":"teach"},{"fw":"fl","code":"SS.912.S.4.1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"step-3":{"hash":"4d774658a894","tags":[{"fw":"fl","code":"SS.912.S.6.1","role":"teach"}]},"part-associations-as-schools":{"hash":"ecf6df115b08","tags":[{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"fl","code":"SS.912.S.4.1","role":"teach"}]},"decide-in-the-box-above-which-link-in-th":{"hash":"41583e3c568b","tags":[{"fw":"al","code":"8","role":"teach"}]},"your-answers":{"hash":"fe804fd65b86","tags":[{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"}]},"your-response":{"hash":"3ca42153e7d7","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"al","code":"8","role":"teach"},{"fw":"fl","code":"SS.912.S.4.1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"step-3":{"hash":"f316ac0f464f","tags":[{"fw":"fl","code":"SS.912.S.6.1","role":"teach"}]},"part-associations-as-schools":{"hash":"b329dd952b8c","tags":[{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"fl","code":"SS.912.S.4.1","role":"teach"}]},"decide-in-the-box-above-which-link-in-th":{"hash":"b4973073fb16","tags":[{"fw":"al","code":"8","role":"teach"}]},"your-answers":{"hash":"7df74ca21a99","tags":[{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"}]},"your-response":{"hash":"33c5cbd2fe55","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

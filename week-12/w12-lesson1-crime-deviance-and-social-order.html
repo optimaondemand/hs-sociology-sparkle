@@ -42,128 +42,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 12.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: Merton's typology grid ===== */
-    .mer { background: #0E1C42; border-radius: 10px; padding: 24px 26px 20px 26px; margin: 4px 0 18px 0; }
-    .mer-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .mer { background: #1F3B2D; border-radius: 10px; padding: 24px 26px 20px 26px; margin: 4px 0 18px 0; }
+    .mer-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .mer-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 18px; font-style: italic; }
     .mer-grid { display: grid; grid-template-columns: 110px repeat(2, 1fr); gap: 8px; }
     .mer-hd { font-size: 11px; color: rgba(255,255,255,0.55); text-align: center; padding: 6px; letter-spacing: 0.3px; }
     .mer-rl { font-size: 11px; color: rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; text-align: center; letter-spacing: 0.3px; padding: 6px; }
     .mer-cell { border-radius: 7px; padding: 12px 13px; }
-    .mer-cell.yes { background: rgba(85,200,232,0.14); border-top: 3px solid #55C8E8; }
+    .mer-cell.yes { background: rgba(85,200,232,0.14); border-top: 3px solid #E2C277; }
     .mer-cell.no { background: rgba(192,57,43,0.14); border-top: 3px solid #C0392B; }
     .mer-cn { font-size: 15px; color: #ffffff; margin-bottom: 4px; }
     .mer-cd { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.45; }
     .mer-note { margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
 
-    .kt { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
-    .kt-t { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
-    .kt-d { font-size: 16px; color: #1a2340; line-height: 1.55; }
+    .kt { background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
+    .kt-t { font-size: 16px; color: #1F3B2D; margin-bottom: 4px; }
+    .kt-d { font-size: 16px; color: #1E1A16; line-height: 1.55; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
-    .card { background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .lab { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
+    .card { background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .lab { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
     .p:last-child { margin-bottom: 0; }
     .step { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px 0; }
     .step > div:last-child { flex: 1; min-width: 0; }
-    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-h { font-size: 19px; color: #0E1C42; margin: 3px 0 8px 0; }
-    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1a2340; }
-    .cr b { flex: 0 0 96px; color: #1B6A94; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
+    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-h { font-size: 19px; color: #1F3B2D; margin: 3px 0 8px 0; }
+    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1E1A16; }
+    .cr b { flex: 0 0 96px; color: #6B1F2A; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
     .cr span { flex: 1; min-width: 0; }
 
-    .flow { background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
-    .flow-t { font-size: 12px; color: #0E1C42; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
+    .flow { background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
+    .flow-t { font-size: 12px; color: #1F3B2D; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
     .fr { display: flex; align-items: center; gap: 0; flex-wrap: wrap; justify-content: center; }
-    .fb { flex: 1 1 150px; min-width: 150px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
-    .fb em { display: block; color: #55C8E8; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .fb.gold { background: #C7922C; }
+    .fb { flex: 1 1 150px; min-width: 150px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
+    .fb em { display: block; color: #E2C277; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fb.gold { background: #B8923A; }
     .fb.gold em { color: #FFF3D6; }
-    .fb.soft { background: #E8F6FB; color: #0E1C42; border: 1px solid #C5DCE5; }
-    .fb.soft em { color: #1B6A94; }
-    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #0E1C42; font-size: 20px; }
+    .fb.soft { background: #FFFCF3; color: #1F3B2D; border: 1px solid #D9CBA6; }
+    .fb.soft em { color: #6B1F2A; }
+    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #1F3B2D; font-size: 20px; }
     .fsplit { display: flex; flex-direction: column; gap: 8px; flex: 1.4 1 220px; }
     .fsplit .fb { flex: 0 0 auto; min-width: 0; }
-    .fnote { font-size: 13px; color: #4a5a78; line-height: 1.5; text-align: center; margin-top: 12px; }
-    .dn { text-align: center; color: #0E1C42; font-size: 20px; line-height: 1; margin: 8px 0; }
+    .fnote { font-size: 13px; color: #5F5340; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .dn { text-align: center; color: #1F3B2D; font-size: 20px; line-height: 1; margin: 8px 0; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -175,65 +175,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Crime, Deviance, and Social Order</h1><div class="ox-sub">Lesson 12.01 &middot; Crime, Deviance, and American Institutions</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 12</div>
-        <div style="font-size: 12px; color: #666;">Crime, Deviance, and American Institutions</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 12.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Crime, Deviance, and Social Order</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Crime, Deviance, and American Institutions</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -417,21 +391,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-context">5 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">6 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">7 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 12.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Crime, Deviance, and Social Order</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 12.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Crime, Deviance, and Social Order</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -449,54 +423,54 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Could a society ever eliminate crime, and would that be good news?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Durkheim's answer is no on both counts, and he meant it as a serious scientific claim rather than a provocation. Merton offers a rival explanation of why deviance exists at all.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Could a society ever eliminate crime, and would that be good news?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Durkheim's answer is no on both counts, and he meant it as a serious scientific claim rather than a provocation. Merton offers a rival explanation of why deviance exists at all.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish deviance from crime, and explain why the two categories are not the same size.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish deviance from crime, and explain why the two categories are not the same size.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Durkheim's argument that crime is normal, and state what evidence would have counted against it.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Durkheim's argument that crime is normal, and state what evidence would have counted against it.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> apply Merton's strain typology and labeling theory to an unfamiliar case and defend the classification.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> apply Merton's strain typology and labeling theory to an unfamiliar case and defend the classification.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; WHY DURKHEIM NEEDED CRIME</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; WHY DURKHEIM NEEDED CRIME</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">Imagine a society that succeeded in eliminating crime completely, forever. Is that good news for that society?</div>
             <div class="widget-options">
                 <button data-response="The natural answer, and the one Durkheim argues against in this chapter.">&#9989; Obviously. A crime-free society is a healthier one.</button>
-                <button data-response="Closer to Durkheim's own view than you might expect, though not for the reason most people guess. He is not worried about enforcement. He is worried about what a total absence of crime would actually mean.">&#129300; Suspicious. That sounds too good to be achievable.</button>
-                <button data-response="This is nearly Durkheim's own position, stated as a prediction rather than an argument.">&#128260; It is impossible, and if it happened the community would just start treating smaller things as crimes instead.</button>
-                <button data-response="A fair worry. Durkheim is explicit that calling crime normal is not the same as excusing it.">&#9888;&#65039; It depends on whether "normal" means "good."</button>
+                <button data-response="Closer to Durkheim's own view than you might expect, though not for the reason most people guess. He is not worried about enforcement. He is worried about what a total absence of crime would actually mean."> Suspicious. That sounds too good to be achievable.</button>
+                <button data-response="This is nearly Durkheim's own position, stated as a prediction rather than an argument."> It is impossible, and if it happened the community would just start treating smaller things as crimes instead.</button>
+                <button data-response="A fair worry. Durkheim is explicit that calling crime normal is not the same as excusing it.">&#9888; It depends on whether "normal" means "good."</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In 1895, Emile Durkheim made an argument that seemed, to most of his contemporaries, obviously absurd. Crime, he argued, is not merely an unfortunate feature of social life that well-organized societies should aspire to eliminate. Crime is a normal feature of social life. Its presence is necessary for the maintenance of social order, and a society entirely without crime is both impossible and undesirable. It remains one of the most counterintuitive arguments in social thought.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In 1895, Emile Durkheim made an argument that seemed, to most of his contemporaries, obviously absurd. Crime, he argued, is not merely an unfortunate feature of social life that well-organized societies should aspire to eliminate. Crime is a normal feature of social life. Its presence is necessary for the maintenance of social order, and a society entirely without crime is both impossible and undesirable. It remains one of the most counterintuitive arguments in social thought.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">What could Durkheim possibly mean? His argument turns on his earlier distinction between acts that violate the collective conscience and acts that merely violate individual interests. Acts that societies define as crimes are acts that provoke the collective moral response, the shared outrage that reaffirms the community's values. When a crime is committed and punished, the community's response is not merely the deterrence of future offenders; it is a ritual reaffirmation of the values that the crime violated. Without crime, there would be nothing to reaffirm. Moreover, what counts as criminal is not fixed. As the most serious violations become rarer, acts that were previously merely undesirable become crimes, because the community's sensitivity to moral violation increases as serious offense becomes less frequent.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">What could Durkheim possibly mean? His argument turns on his earlier distinction between acts that violate the collective conscience and acts that merely violate individual interests. Acts that societies define as crimes are acts that provoke the collective moral response, the shared outrage that reaffirms the community's values. When a crime is committed and punished, the community's response is not merely the deterrence of future offenders; it is a ritual reaffirmation of the values that the crime violated. Without crime, there would be nothing to reaffirm. Moreover, what counts as criminal is not fixed. As the most serious violations become rarer, acts that were previously merely undesirable become crimes, because the community's sensitivity to moral violation increases as serious offense becomes less frequent.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE TERMS</div>
 
         <div class="kt"><div class="kt-t">Deviance</div><div class="kt-d">Any behavior, belief, or condition that violates the norms of a group or society and provokes a negative social response. Not all deviance is criminal. It includes behavior that is merely unconventional, embarrassing, or morally disapproved.</div></div>
         <div class="kt"><div class="kt-t">Social control</div><div class="kt-d">The mechanisms by which a society maintains conformity to its norms and discourages deviance. Includes formal controls (law, courts, police) and informal controls (gossip, ostracism, shaming, social pressure).</div></div>
@@ -504,33 +478,34 @@
         <div class="kt"><div class="kt-t">Strain theory</div><div class="kt-d">Robert Merton's account of deviance as a response to the gap between culturally approved goals (success, wealth, status) and the socially approved means for achieving them. When legitimate means are blocked, individuals may adopt illegitimate means to achieve approved goals.</div></div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; DURKHEIM: THE FUNCTIONS OF DEVIANCE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; DURKHEIM: THE FUNCTIONS OF DEVIANCE</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Durkheim identifies two positive functions that crime and deviance perform. The first is boundary maintenance. The collective response to deviance, punishment, condemnation, exclusion, reaffirms the community's shared values and clarifies the moral boundaries that define the community's identity. The second is social change. Today's heretics are sometimes tomorrow's saints. Acts that are deviant in one era may become normative in the next, as the moral framework of the community evolves. The deviant who challenges established norms plays an important role in that evolution. Without deviants, there is no social learning about what values should actually govern social life.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Durkheim identifies two positive functions that crime and deviance perform. The first is boundary maintenance. The collective response to deviance, punishment, condemnation, exclusion, reaffirms the community's shared values and clarifies the moral boundaries that define the community's identity. The second is social change. Today's heretics are sometimes tomorrow's saints. Acts that are deviant in one era may become normative in the next, as the moral framework of the community evolves. The deviant who challenges established norms plays an important role in that evolution. Without deviants, there is no social learning about what values should actually govern social life.</p>
 
-        <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHAT THE ARGUMENT DOES NOT CLAIM</div>
-            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Durkheim is not saying that any particular crime is good, or that victims of crime should be consoled by its social usefulness. His claim is about crime as a category across a whole society, not about the moral status of any individual act. Reading him as excusing wrongdoing is the misreading he anticipated. His answer is an analogy to physical pain: every organism detests it, and it is still a normal and useful function of life.</div>
+        <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHAT THE ARGUMENT DOES NOT CLAIM</div>
+            <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Durkheim is not saying that any particular crime is good, or that victims of crime should be consoled by its social usefulness. His claim is about crime as a category across a whole society, not about the moral status of any individual act. Reading him as excusing wrongdoing is the misreading he anticipated. His answer is an analogy to physical pain: every organism detests it, and it is still a normal and useful function of life.</div>
         </div>
-        <figure data-pd="w12-death-of-socrates-david.jpg" style="margin: 22px 0 18px 0; text-align: center;"><img src="../media/w12-death-of-socrates-david.jpg" alt="Painting of Socrates in his prison cell, one arm raised in argument as he reaches for the cup, surrounded by grieving followers" style="max-width: 100%; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Condemned under Athenian law, Socrates is Durkheim&rsquo;s test case for an offence that served the city&rsquo;s future morality. <span style="font-size: 12px; color: #6b7a99;">Jacques-Louis David, 1787. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w12-death-of-socrates-david.jpg" style="margin: 22px 0 18px 0; text-align: center;"><img src="../media/w12-death-of-socrates-david.jpg" alt="Painting of Socrates in his prison cell, one arm raised in argument as he reaches for the cup, surrounded by grieving followers" style="max-width: 100%; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Condemned under Athenian law, Socrates is Durkheim&rsquo;s test case for an offence that served the city&rsquo;s future morality. <span style="font-size: 12px; color: #5F5340;">Jacques-Louis David, 1787. Public domain, via Wikimedia Commons.</span></figcaption></figure>
         <!-- CASE IN POINT id=13-01-socrates-athens | Durkheim, The Rules of Sociological Method, ch. III -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; SOCRATES BEFORE THE ATHENIAN COURT, IN DURKHEIM&rsquo;S ARGUMENT</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Durkheim&rsquo;s hardest case for the claim that crime is normal is Athens in 399 B.C. Athenian law made Socrates a criminal, Durkheim says, and under that law the verdict was just. Yet the offence, free thinking, helped his own city as well as humanity: it cleared ground for a morality and a faith Athens needed, since its inherited customs no longer suited how Athenians actually lived.</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">The example does two jobs in the argument. It shows that a society&rsquo;s legal verdict and its long-run interest can point in opposite directions, and it shows deviance functioning as a rehearsal for a morality that has not yet arrived. Durkheim is not defending every deviant; he is making a claim about the structure of collective sentiment. What, on his account, distinguishes a Socrates from an ordinary offender at the moment of the trial, when no one yet knows which morality will win?</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Durkheim, <em>Les R&egrave;gles de la m&eacute;thode sociologique</em>, ch. III (1895). Paraphrased.</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; SOCRATES BEFORE THE ATHENIAN COURT, IN DURKHEIM&rsquo;S ARGUMENT</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Durkheim&rsquo;s hardest case for the claim that crime is normal is Athens in 399 B.C. Athenian law made Socrates a criminal, Durkheim says, and under that law the verdict was just. Yet the offence, free thinking, helped his own city as well as humanity: it cleared ground for a morality and a faith Athens needed, since its inherited customs no longer suited how Athenians actually lived.</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">The example does two jobs in the argument. It shows that a society&rsquo;s legal verdict and its long-run interest can point in opposite directions, and it shows deviance functioning as a rehearsal for a morality that has not yet arrived. Durkheim is not defending every deviant; he is making a claim about the structure of collective sentiment. What, on his account, distinguishes a Socrates from an ordinary offender at the moment of the trial, when no one yet knows which morality will win?</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Durkheim, <em>Les R&egrave;gles de la m&eacute;thode sociologique</em>, ch. III (1895). Paraphrased.</div>
         </div>
         <!-- /CASE IN POINT id=13-01-socrates-athens -->
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w12_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>Durkheim's argument that crime is "normal" means:</span></div><div class="ox-opts"><button>Crime is morally acceptable</button><button>Most people commit crimes at some point in their lives</button><button data-ok="1">Crime is a necessary and inevitable feature of social life that performs social functions</button><button>The definition of crime is always culturally relative</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w12_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>Durkheim's first function of crime and deviance is "boundary maintenance." This means:</span></div><div class="ox-opts"><button data-ok="1">The collective response to deviance reaffirms shared values and clarifies the moral identity of the community</button><button>Crime marks the physical boundaries between communities</button><button>Criminal law establishes the legal boundaries of individual freedom</button><button>Punishment deters potential criminals from crossing moral boundaries</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w12_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>"Labeling theory" holds that deviance is primarily:</span></div><div class="ox-opts"><button>A pathological feature of certain personality types</button><button>A response to poverty and economic inequality</button><button>A universal feature of human nature that all cultures must manage</button><button data-ok="1">Not an intrinsic property of an act but a label applied by those with the power to define norms</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w12_reading-7" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>Deviance differs from crime in that:</span></div><div class="ox-opts"><button>Crime is punished; deviance is not</button><button data-ok="1">Deviance includes any behavior that violates social norms and provokes negative responses, while crime specifically violates legal codes</button><button>Deviance is always less serious than crime</button><button>Crime is universal; deviance is culturally specific</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w12_reading-8" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>Durkheim's second function of deviance (social change) implies that:</span></div><div class="ox-opts"><button>Criminals should be given more lenient treatment</button><button>All social change is produced by criminal behavior</button><button>Societies should tolerate more deviance to facilitate progress</button><button data-ok="1">Deviants who challenge established norms play a role in moral evolution; today's heretics may be tomorrow's moral exemplars</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; MERTON: STRAIN AND ITS ADAPTATIONS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; MERTON: STRAIN AND ITS ADAPTATIONS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Robert Merton, writing in 1938, offered a different account of deviance focused on the structural conditions that produce it. American culture, Merton argued, places enormous emphasis on the goal of material success, while the legitimate means for achieving that success (education, career, hard work) are not equally available to all members of society. This gap between culturally approved goals and structurally available means produces strain, which individuals respond to in different ways.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Robert Merton, writing in 1938, offered a different account of deviance focused on the structural conditions that produce it. American culture, Merton argued, places enormous emphasis on the goal of material success, while the legitimate means for achieving that success (education, career, hard work) are not equally available to all members of society. This gap between culturally approved goals and structurally available means produces strain, which individuals respond to in different ways.</p>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="mer">
@@ -552,16 +527,16 @@
             <div class="mer-note">A fifth adaptation, <strong>rebellion</strong>, does not fit the grid, because the rebel rejects the existing goal-means framework altogether and tries to replace it with new values rather than opting out of the old ones.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">This typology has proven enormously influential in the sociology of crime and deviance, partly because it separates two questions people usually collapse into one: what someone wants, and how they are willing to get it. Innovation and rebellion are the adaptations most likely to look like crime from the outside. Ritualism and retreatism can be entirely legal and still count, on Merton's account, as adaptations to the same structural strain.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">This typology has proven enormously influential in the sociology of crime and deviance, partly because it separates two questions people usually collapse into one: what someone wants, and how they are willing to get it. Innovation and rebellion are the adaptations most likely to look like crime from the outside. Ritualism and retreatism can be entirely legal and still count, on Merton's account, as adaptations to the same structural strain.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; APPLY THE FRAMEWORK</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; APPLY THE FRAMEWORK</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Durkheim's boundary maintenance, one of Merton's adaptations, or labeling theory? Judge by the mechanism described, not by whether the behavior sounds bad.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">Durkheim's boundary maintenance, one of Merton's adaptations, or labeling theory? Judge by the mechanism described, not by whether the behavior sounds bad.</p>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHICH FRAMEWORK FITS?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHICH FRAMEWORK FITS?</div>
             <div class="widget-question">Read each case and choose the sociological account that explains it best.</div>
 
             <div class="widget-row" data-correct="2" data-fb="Ritualism. She has quietly abandoned the goal the procedure was meant to serve, but the means, the paperwork itself, has become the whole of her conduct. Ask this question separately for goal and for means, and the case sorts itself." data-hint="Ask two separate questions: has she given up on the goal, on the means, both, or neither? Ritualists give up exactly one of the two.">
@@ -602,6 +577,7 @@
             <button class="widget-reset">Reset</button>
         </div>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w12_reading-4" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>Merton's "strain theory" locates the source of deviance in:</span></div><div class="ox-opts"><button>Individual moral failure and lack of self-control</button><button data-ok="1">The gap between culturally approved goals and the socially available means for achieving them</button><button>The weakening of religious values in modern society</button><button>The labeling of certain behaviors as deviant by dominant social groups</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w12_reading-5" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>In Merton's typology, which adaptation involves pursuing approved goals through disapproved means?</span></div><div class="ox-opts"><button data-ok="1">Innovation</button><button>Conformism</button><button>Ritualism</button><button>Retreatism</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w12_reading-6" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>In Merton's typology, the "ritualist" is someone who:</span></div><div class="ox-opts"><button>Pursues approved goals through approved means</button><button>Rejects both goals and means and abandons social life</button><button data-ok="1">Follows approved means but has abandoned the approved goals</button><button>Rejects existing values and attempts to replace them with new ones</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -613,19 +589,19 @@
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 12A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Crime as a Normal Social Fact</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 12A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Crime as a Normal Social Fact</div>
         <div style="font-size: 16px; color: #444;">Durkheim, <em>Les R&egrave;gles de la m&eacute;thode sociologique</em> (<em>The Rules of Sociological Method</em>), ch. III, <em>R&egrave;gles relatives &agrave; la distinction du normal et du pathologique</em> (1895)</div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #2196D0; background: #E8F6FB;">
-        <div class="lab" style="color: #1B6A94;">&#128161; CONTEXT</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Durkheim&rsquo;s 1895 book argues that social facts can be studied as things, from the outside, like the objects of any science. Chapter III faces the obvious follow-up. If sociology is a science, it needs a way to tell a healthy society from a sick one without smuggling in the writer&rsquo;s preferences. The chapter builds that test, then applies it to the case most likely to break it: crime.</div>
+    <div class="card" style="border-left: 5px solid #6B1F2A; background: #FFFCF3;">
+        <div class="lab" style="color: #6B1F2A;"> CONTEXT</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Durkheim&rsquo;s 1895 book argues that social facts can be studied as things, from the outside, like the objects of any science. Chapter III faces the obvious follow-up. If sociology is a science, it needs a way to tell a healthy society from a sick one without smuggling in the writer&rsquo;s preferences. The chapter builds that test, then applies it to the case most likely to break it: crime.</div>
     </div>
 
     <div class="card">
-        <div class="lab">&#128202; THE ARGUMENT AT A GLANCE</div>
+        <div class="lab"> THE ARGUMENT AT A GLANCE</div>
         <div class="flow">
             <div class="flow-t">HOW THE CHAPTER REACHES ITS CONCLUSION</div>
             <div class="fr">
@@ -654,7 +630,7 @@
 <section class="obl-panel" data-obl-panel="r-argument">
 <!-- Tab The argument -->
     <div class="card">
-        <div class="lab">&#128214; THE ARGUMENT, SECTION BY SECTION</div>
+        <div class="lab"> THE ARGUMENT, SECTION BY SECTION</div>
 
         <div class="step"><div class="step-n">1</div><div>
             <div class="step-h">Normal means common to the type, at its stage</div>
@@ -670,7 +646,7 @@
             <div class="cr"><b>CONSEQUENCE</b><span>The statesman&rsquo;s role resembles a physician&rsquo;s more than a visionary&rsquo;s. He prevents illness by good hygiene and treats it when it appears. Durkheim also adds a second check, that a general fact be explained by the conditions of the society&rsquo;s existence, so that mere apparent normality is not mistaken for the real thing.</span></div>
         </div></div>
 
-        <figure data-pd="w12-crime-instruction-map-1829.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w12-crime-instruction-map-1829.jpg" alt="Early nineteenth-century French statistical map set: three maps of France shaded by region, one for crimes against persons, one for crimes against property, and one for schooling, with a table of rates" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">An early statistical map of crime in France: crime counted as a regular feature of a whole society, the kind of general fact Durkheim&rsquo;s test depends on. <span style="font-size: 12px; color: #6b7a99;">Andr&eacute;-Michel Guerry and Adriano Balbi, 1829. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w12-crime-instruction-map-1829.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w12-crime-instruction-map-1829.jpg" alt="Early nineteenth-century French statistical map set: three maps of France shaded by region, one for crimes against persons, one for crimes against property, and one for schooling, with a table of rates" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">An early statistical map of crime in France: crime counted as a regular feature of a whole society, the kind of general fact Durkheim&rsquo;s test depends on. <span style="font-size: 12px; color: #5F5340;">Andr&eacute;-Michel Guerry and Adriano Balbi, 1829. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <div class="step"><div class="step-n">3</div><div>
             <div class="step-h">Applied to crime: no society is free of it</div>
@@ -695,14 +671,14 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9878;&#65039; THE DISTINCTIONS THAT CARRY THE CHAPTER</div>
+        <div class="lab">&#9878; THE DISTINCTIONS THAT CARRY THE CHAPTER</div>
         <div class="cr"><b>NORMAL / GOOD</b><span>Normal describes a fact&rsquo;s place in a society&rsquo;s regular pattern. It is not a verdict on whether the fact is admirable.</span></div>
         <div class="cr"><b>NORMAL / PATHOLOGICAL</b><span>Defined against a type at a stage of development, never in the abstract.</span></div>
         <div class="cr"><b>CATEGORY / ACT</b><span>The claim concerns crime as a feature of every society, not the moral status of any single crime or the fate of its victims.</span></div>
         <div class="cr"><b>INDIRECT / DIRECT USE</b><span>Indirect: crime is the sign of collective feelings flexible enough to change. Direct: crime can anticipate a changed morality.</span></div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #C7922C;">
+    <div class="card" style="border-left: 5px solid #B8923A;">
         <div class="lab">&#10067; THE STRONGEST OBJECTION</div>
         <p class="p">The pain analogy has an obvious function behind it: pain warns the body of damage. The function of any single crime is far harder to name. Durkheim&rsquo;s reply is that his claim concerns the category, not the individual act. The objector can press further: a test built on how common a fact is cannot, by itself, condemn a society-wide evil, because the more widespread the evil, the more normal it becomes.</p>
         <p class="p">A second objection concerns Socrates. He is one famous case, chosen because history vindicated him. For every Socrates there may be many deviants history forgot, whose independence of thought was simply error. Durkheim&rsquo;s argument needs deviance to be forward-looking on average, not every deviant to be admirable.</p>
@@ -711,8 +687,8 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top: 3px solid #0E1C42;">
-        <div class="lab">&#127919; FOUR QUESTIONS</div>
+    <div class="card" style="border-top: 3px solid #1F3B2D;">
+        <div class="lab"> FOUR QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>What does Durkheim mean by <em>normal</em>? Is the sense statistical, functional, or normative?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>If a society eliminated its worst crimes, lesser faults would become crimes. Is this convincing? What historical evidence could count for or against it?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Is Socrates a good example for Durkheim&rsquo;s point? Does it support the argument?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
@@ -720,22 +696,22 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9999;&#65039; AFTER THE QUESTIONS</div>
+        <div class="lab"> AFTER THE QUESTIONS</div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 3: is Socrates a fair example?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 3: is Socrates a fair example?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 The example is strong because it does not soften the verdict. Durkheim does not say Athens was wrong by its own laws. He says the existence of people willing to be convicted for their convictions is part of how a society&rsquo;s morality is able to move at all. The fair objection is selection: Socrates was vindicated, and most deviants are not. The argument holds if some deviance is forward-looking on average.
             </div>
         </details>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 4: do the two halves fit together?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 4: do the two halves fit together?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 They fit because <em>normal</em> describes a fact&rsquo;s place in the social order, not its moral standing or its treatment. A species-level fact about deviance and an act-level fact about one offender are different levels of description. Durkheim can hold that crime as a category is inevitable, even functional, and that a particular offender should be punished, because punishment does separate work: it reaffirms the collective conscience that the act violated, the boundary maintenance described in this lesson.
             </div>
         </details>
@@ -745,19 +721,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Could a society ever eliminate crime, and would that be good news?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Deviance is a broader category than crime, and three frameworks explain why it persists for very different reasons: Durkheim's account of what a community's response to wrongdoing accomplishes, Merton's account of what happens when a culture's goals outrun its available means, and labeling theory's account of who holds the power to call an act deviant in the first place. None of the three requires assuming that deviants are broken people. All three treat deviance as something social life produces, structurally, again and again.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Deviance is a broader category than crime, and three frameworks explain why it persists for very different reasons: Durkheim's account of what a community's response to wrongdoing accomplishes, Merton's account of what happens when a culture's goals outrun its available means, and labeling theory's account of who holds the power to call an act deviant in the first place. None of the three requires assuming that deviants are broken people. All three treat deviance as something social life produces, structurally, again and again.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -766,8 +742,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 12.01 &middot; Crime, Deviance, and Social Order</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -818,12 +794,15 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-12-w12-lesson1-crime-deviance-and-social-order", "title": "Lesson 12.01 · Crime, Deviance, and Social Order", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-12-w12-lesson1-crime-deviance-and-social-order", "title": "Lesson 12.01 · Crime, Deviance, and Social Order", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-12-w12-lesson1-crime-deviance-and-social-order", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"},{"fw":"al","code":"6","role":"teach"},{"fw":"mde","code":"SOC.4","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}],"blocks":{"tab-parts-1-3":{"hash":"c923f9883b0d","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}]},"part-the-terms":{"hash":"654af61d7363","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"},{"fw":"al","code":"6","role":"teach"},{"fw":"mde","code":"SOC.4","role":"teach"}]},"rejects-the-means":{"hash":"472b6aae66bb","tags":[{"fw":"mde","code":"SOC.4","role":"teach"}]},"activity":{"hash":"6b376d1d9168","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"practice"},{"fw":"ar","code":"SS.2.SOC.2","role":"practice"}]},"context":{"hash":"81aa26a9348a","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}]},"tab-the-argument":{"hash":"429cdc0aba28","tags":[{"fw":"mde","code":"SOC.4","role":"teach"},{"fw":"al","code":"6","role":"teach"},{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}]},"four-questions":{"hash":"1ff099bf4b67","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"assess"},{"fw":"mde","code":"SOC.4","role":"assess"}]},"your-response":{"hash":"0e010ac586ad","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.7","role":"assess"},{"fw":"mde","code":"SOC.4","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"},{"fw":"al","code":"6","role":"teach"},{"fw":"mde","code":"SOC.4","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}],"blocks":{"tab-parts-1-3":{"hash":"1a96eab20392","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}]},"part-the-terms":{"hash":"715df438c831","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"},{"fw":"al","code":"6","role":"teach"},{"fw":"mde","code":"SOC.4","role":"teach"}]},"rejects-the-means":{"hash":"472b6aae66bb","tags":[{"fw":"mde","code":"SOC.4","role":"teach"}]},"activity":{"hash":"c9628dd8d683","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"practice"},{"fw":"ar","code":"SS.2.SOC.2","role":"practice"}]},"context":{"hash":"d8f67d98a331","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}]},"tab-the-argument":{"hash":"6cd905e0a9a1","tags":[{"fw":"mde","code":"SOC.4","role":"teach"},{"fw":"al","code":"6","role":"teach"},{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}]},"four-questions":{"hash":"f2e66a1ecb69","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"assess"},{"fw":"mde","code":"SOC.4","role":"assess"}]},"your-response":{"hash":"62bdfc3b0c8a","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.7","role":"assess"},{"fw":"mde","code":"SOC.4","role":"assess"}]}}}</script>
 </body>
 </html>

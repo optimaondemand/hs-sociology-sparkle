@@ -26,48 +26,48 @@
 <title>Sociology &middot; A Place With No Government</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 10px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; }
-  .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 10px 16px; margin: 0 auto; max-width: 1080px; }
-  .widget-kicker { font-size:12px; color: #1B6A94; margin-bottom: 8px; letter-spacing: 0.4px; }
-  .setup { font-size: 17px; color: #0E1C42; margin: 0 0 9px; line-height: 1.4; }
+  body { margin: 0; padding: 10px; font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; background: #FFFCF3; color: #1E1A16; }
+  .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 10px 16px; margin: 0 auto; max-width: 1080px; }
+  .widget-kicker { font-size:12px; color: #6B1F2A; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .setup { font-size: 17px; color: #1F3B2D; margin: 0 0 9px; line-height: 1.4; }
   .top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-  .scene { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .scene { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .status { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { background: #EEF1F8; border-radius: 4px; padding: 3px 8px; font-size: 16px; color: #0E1C42; }
+  .tag { background: #F0E6CC; border-radius: 4px; padding: 3px 8px; font-size: 16px; color: #1F3B2D; }
   .hall { border-radius: 6px; padding: 8px 10px; text-align: center; font-size: 16px; line-height: 1.4; }
-  .hall.none { border: 2px dashed #C5DCE5; color: #4a5a78; }
-  .hall.consent { border: 2px solid #2196D0; background: #E8F6FB; color: #0E1C42; }
-  .hall.sovereign { border: 2px solid #0E1C42; background: #0E1C42; color: #FFFFFF; }
+  .hall.none { border: 2px dashed #D9CBA6; color: #5F5340; }
+  .hall.consent { border: 2px solid #6B1F2A; background: #FFFCF3; color: #1F3B2D; }
+  .hall.sovereign { border: 2px solid #1F3B2D; background: #1F3B2D; color: #FFFFFF; }
   .people { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: flex-start; min-height: 46px; }
-  .person { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: #4a5a78; width: 34px; }
-  .person i { width: 14px; height: 14px; border-radius: 50%; background: #2196D0; }
-  .person b { width: 24px; height: 18px; border-radius: 10px 10px 3px 3px; background: #2196D0; margin-top: 2px; }
-  .person.you i, .person.you b { background: #C7922C; }
-  .person.you { color: #0E1C42; font-weight: 600; }
+  .person { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: #5F5340; width: 34px; }
+  .person i { width: 14px; height: 14px; border-radius: 50%; background: #6B1F2A; }
+  .person b { width: 24px; height: 18px; border-radius: 10px 10px 3px 3px; background: #6B1F2A; margin-top: 2px; }
+  .person.you i, .person.you b { background: #B8923A; }
+  .person.you { color: #1F3B2D; font-weight: 600; }
   .fields { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .field { border-radius: 4px; padding: 6px 10px; font-size: 16px; text-align: center; }
-  .field.open { background: #F4F9FC; border: 1px dashed #C5DCE5; color: #4a5a78; }
-  .field.fenced { background: #FDF3E3; border: 3px double #C7922C; color: #0E1C42; }
-  .controls { background: #0E1C42; border-radius: 8px; padding: 9px 12px; }
+  .field.open { background: #FFFCF3; border: 1px dashed #D9CBA6; color: #5F5340; }
+  .field.fenced { background: #FBF4DF; border: 3px double #B8923A; color: #1F3B2D; }
+  .controls { background: #1F3B2D; border-radius: 8px; padding: 9px 12px; }
   .grp { margin-bottom: 6px; }
   .grp:last-child { margin-bottom: 0; }
-  .grp-l { color: #55C8E8; font-size: 13px; letter-spacing: 0.4px; margin-bottom: 3px; }
+  .grp-l { color: #E2C277; font-size: 13px; letter-spacing: 0.4px; margin-bottom: 3px; }
   .btns { display: flex; flex-wrap: wrap; gap: 6px; }
-  .btns button { flex: 1 1 130px; background: #FFFFFF; color: #0E1C42; border: 2px solid #FFFFFF; border-radius: 6px; padding: 4px 6px; font-size: 16px; font-family: inherit; cursor: pointer; line-height: 1.2; min-height: 34px; }
-  .btns button[aria-pressed="true"] { background: #55C8E8; border-color: #55C8E8; }
+  .btns button { flex: 1 1 130px; background: #FFFCF3; color: #1F3B2D; border: 2px solid #FFFFFF; border-radius: 6px; padding: 4px 6px; font-size: 16px; font-family: inherit; cursor: pointer; line-height: 1.2; min-height: 34px; }
+  .btns button[aria-pressed="true"] { background: #E2C277; border-color: #E2C277; }
   .btns button:disabled { opacity: 0.4; cursor: default; }
-  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
-  .happened { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 7px 14px; font-size: 16px; line-height: 1.4; margin-bottom: 9px; }
-  .happened b { color: #0E1C42; }
+  button:focus-visible { outline: 3px solid #B8923A; outline-offset: 2px; }
+  .happened { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 7px 14px; font-size: 16px; line-height: 1.4; margin-bottom: 9px; }
+  .happened b { color: #1F3B2D; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .card { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 8px 12px; }
-  .card.changed { border-color: #2196D0; box-shadow: inset 4px 0 0 #2196D0; }
-  .card h3 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.5px; color: #1B6A94; font-weight: 600; }
-  .card .head { font-size: 17px; color: #0E1C42; margin-bottom: 4px; font-weight: 600; line-height: 1.35; }
+  .card { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 8px 12px; }
+  .card.changed { border-color: #6B1F2A; box-shadow: inset 4px 0 0 #6B1F2A; }
+  .card h3 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.5px; color: #6B1F2A; font-weight: 600; }
+  .card .head { font-size: 17px; color: #1F3B2D; margin-bottom: 4px; font-weight: 600; line-height: 1.35; }
   .card p { margin: 0; font-size: 16px; line-height: 1.4; }
-  .card .rests { margin-top: 5px; padding-top: 4px; border-top: 1px solid #EEF1F8; color: #4a5a78; }
-  .widget-reset { background: transparent; border: 1px solid #C7922C; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; }
-  .widget-reset:hover { background: #FDF3E3; }
+  .card .rests { margin-top: 5px; padding-top: 4px; border-top: 1px solid #F0E6CC; color: #5F5340; }
+  .widget-reset { background: transparent; border: 1px solid #B8923A; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .widget-reset:hover { background: #FBF4DF; }
   @media (max-width: 720px) {
     body { padding: 8px; }
     .optima-widget { padding: 12px; }
@@ -77,7 +77,7 @@
 </head>
 <body>
 <div class="optima-widget">
-  <div class="widget-kicker">&#9889; SIMULATION &middot; THE STATE OF NATURE</div>
+  <div class="widget-kicker"> SIMULATION &middot; THE STATE OF NATURE</div>
   <p class="setup">You wake in a place with no government and no law. Everyone you meet is roughly your equal in strength and cunning. Choose how you live and read what four accounts say follows.</p>
 
   <div class="top">
@@ -194,7 +194,7 @@
 
     var shown = [1, 6, 10][s.company], p = '<div class="person you"><i></i><b></b>You</div>';
     for (var i = 1; i < shown; i++) p += '<div class="person" aria-label="Neighbour"><i></i><b></b></div>';
-    if (s.company > 0) p += '<div style="width:100%;text-align:center;font-size:16px;color:#4a5a78">' + (s.company === 1 ? 'In blue: your few neighbours' : 'In blue: your village neighbours') + '</div>';
+    if (s.company > 0) p += '<div style="width:100%;text-align:center;font-size:16px;color:#5F5340">' + (s.company === 1 ? 'In blue: your few neighbours' : 'In blue: your village neighbours') + '</div>';
     $('people').innerHTML = p;
 
     var f = s.land ? (s.seized ? '<div class="field open">Your field: taken</div>' : '<div class="field fenced">Your fenced field</div>') : '<div class="field open">Open land: you gather as you need</div>';

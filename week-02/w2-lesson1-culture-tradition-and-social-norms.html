@@ -34,41 +34,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 2.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the ladder of norms ===== */
-    .lad { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .lad-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .lad { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .lad-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .lad-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .rung { display: flex; align-items: stretch; gap: 0; margin-bottom: 9px; border-radius: 7px; overflow: hidden; }
-    .rung-l { width: 128px; flex-shrink: 0; padding: 13px 14px; color: #0E1C42; }
+    .rung-l { width: 128px; flex-shrink: 0; padding: 13px 14px; color: #1F3B2D; }
     .rung-r { flex: 1; padding: 13px 16px; background: rgba(255,255,255,0.07); }
     .rung-name { font-size: 15px; margin-bottom: 2px; }
     .rung-lat { font-size: 10px; letter-spacing: 0.3px; opacity: 0.75; }
@@ -81,17 +81,17 @@
     .lad-axis { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.4px; }
 
     .two { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .two th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .two td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .two tr:nth-child(even) td { background: #F8FAFD; }
-    .two td:first-child { color: #0E1C42; width: 20%; }
+    .two th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .two td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .two tr:nth-child(even) td { background: #FAF4E4; }
+    .two td:first-child { color: #1F3B2D; width: 20%; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .sect { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
@@ -99,53 +99,53 @@
     .src .ed { font-family: "Segoe UI", sans-serif; font-size: 14px; color: #7a6a45; font-style: italic; background: #F5F2E8; border-radius: 5px; padding: 10px 14px; line-height: 1.55; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     .cmp { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
-    .cmp th { background: #0E1C42; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .cmp td { border: 1px solid #D0D9E8; padding: 9px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .cmp td:first-child { color: #0E1C42; width: 22%; }
+    .cmp th { background: #1F3B2D; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .cmp td { border: 1px solid #D9CBA6; padding: 9px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .cmp td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -157,65 +157,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-2" data-ox-tabs="parts-1-2 parts-3-4" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Culture, Tradition, and Social Norms</h1><div class="ox-sub">Lesson 2.01 &middot; Culture, Tradition, and Socialization</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 2</div>
-        <div style="font-size: 12px; color: #666;">Culture, Tradition, and Socialization</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 2.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Culture, Tradition, and Social Norms</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Culture, Tradition, and Socialization</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -399,21 +373,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-2">2 Parts 1&ndash;2</button>
-    <button class="obl-tab" data-obl-tab="parts-3-4">3 Parts 3&ndash;4</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-before">5 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">6 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">7 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-2"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–2</button>
+    <button class="obl-tab" data-obl-tab="parts-3-4"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 3–4</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 2.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Culture, Tradition, and Social Norms</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 2.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Culture, Tradition, and Social Norms</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -431,57 +405,57 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What would your own life look like to a stranger who had never seen it?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Sociology began when familiar arrangements came apart. Today you learn the technique that lets you study arrangements that have not come apart: looking at your own culture as though you had just arrived in it.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">What would your own life look like to a stranger who had never seen it?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Sociology began when familiar arrangements came apart. Today you learn the technique that lets you study arrangements that have not come apart: looking at your own culture as though you had just arrived in it.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> analyse an unfamiliar cultural practice into the five components, and judge which component is doing the most work to hold it in place.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> analyse an unfamiliar cultural practice into the five components, and judge which component is doing the most work to hold it in place.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> defend the distinction between a culture and a society by producing a case of each occurring without the other.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> defend the distinction between a culture and a society by producing a case of each occurring without the other.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> classify a rule of behavior by the sanction that enforces it, and infer from the classification which value the rule protects.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> classify a rule of behavior by the sanction that enforces it, and infer from the classification which value the rule protects.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-2">
 <!-- Tab Parts 1-2 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE NACIREMA</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE NACIREMA</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">Predict before you read: a researcher describes a tribe whose members keep a shrine room in every house and insert bundles of hog hair into their mouths twice a day. How far away do you think this tribe lives? (No wrong answer.)</div>
             <div class="widget-options">
-                <button data-response="A reasonable guess, and the one the paper was written to provoke. Hold on to how confidently you placed them far away. That confidence is the thing being tested.">&#127757; Somewhere very far from me</button>
-                <button data-response="Good instinct. The description is written to sound remote, and noticing that it is written that way is already the sociological move.">&#129300; The description sounds staged</button>
-                <button data-response="Then you have either met this paper before or you read unusually carefully. Either way, watch for what makes the disguise work.">&#128071; Closer than the wording suggests</button>
+                <button data-response="A reasonable guess, and the one the paper was written to provoke. Hold on to how confidently you placed them far away. That confidence is the thing being tested."> Somewhere very far from me</button>
+                <button data-response="Good instinct. The description is written to sound remote, and noticing that it is written that way is already the sociological move."> The description sounds staged</button>
+                <button data-response="Then you have either met this paper before or you read unusually carefully. Either way, watch for what makes the disguise work."> Closer than the wording suggests</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In 1956, the anthropologist Horace Miner published a paper in <em>American Anthropologist</em> (58:3) describing the ritual practices of a North American tribe called the Nacirema. The Nacirema, Miner reported, are obsessed with the body, which they consider fundamentally ugly and prone to decay. Each household maintains a shrine room devoted to bodily rituals. Twice daily, family members insert small hog-hair bundles into their mouths and perform highly ritualized movements while applying magical powders. They visit medicine men in grand ceremonial temples filled with vials of liquid. Specialists torture their patients to drive out the evil spirits inhabiting their teeth. Children are inducted into these rituals at an early age through formal instruction by elders.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In 1956, the anthropologist Horace Miner published a paper in <em>American Anthropologist</em> (58:3) describing the ritual practices of a North American tribe called the Nacirema. The Nacirema, Miner reported, are obsessed with the body, which they consider fundamentally ugly and prone to decay. Each household maintains a shrine room devoted to bodily rituals. Twice daily, family members insert small hog-hair bundles into their mouths and perform highly ritualized movements while applying magical powders. They visit medicine men in grand ceremonial temples filled with vials of liquid. Specialists torture their patients to drive out the evil spirits inhabiting their teeth. Children are inducted into these rituals at an early age through formal instruction by elders.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">By the third paragraph, most readers work out that Nacirema is American spelled backward. The shrine room is a bathroom. The hog-hair bundles are toothbrushes. The ceremonial temple is a hospital. The specialists are dentists.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">By the third paragraph, most readers work out that Nacirema is American spelled backward. The shrine room is a bathroom. The hog-hair bundles are toothbrushes. The ceremonial temple is a hospital. The specialists are dentists.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Miner's point is not to mock American culture. It is to show how familiar practices look strange when described with the detachment an anthropologist would use on a culture not their own. This is one of sociology's core techniques. What you have always taken for granted becomes an object you can actually examine, and you cannot examine what you cannot first see.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Miner's point is not to mock American culture. It is to show how familiar practices look strange when described with the detachment an anthropologist would use on a culture not their own. This is one of sociology's core techniques. What you have always taken for granted becomes an object you can actually examine, and you cannot examine what you cannot first see.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE FIVE COMPONENTS OF CULTURE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE FIVE COMPONENTS OF CULTURE</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">Culture is not a single thing but a system of interrelated parts. Five terms carry the rest of this lesson.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 12px 0;">Culture is not a single thing but a system of interrelated parts. Five terms carry the rest of this lesson.</p>
 
         <table class="two">
             <tr><th>Component</th><th>What it covers</th></tr>
@@ -492,18 +466,19 @@
             <tr><td>Material culture</td><td>The physical objects and technology a culture produces: tools, buildings, clothing, food, art. It both reflects and reinforces everything non-material.</td></tr>
         </table>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 14px 0 10px 0;"><strong>Knowledge</strong> is the body of beliefs a culture treats as true: how crops grow, where the sun goes at night, what causes illness. Not all of it is accurate by scientific standards, but all of it is real in the sense that it shapes behavior. Beliefs shading toward the sacred are what anthropologists call religion; beliefs about how society should be organized are ideology.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 14px 0 10px 0;"><strong>Knowledge</strong> is the body of beliefs a culture treats as true: how crops grow, where the sun goes at night, what causes illness. Not all of it is accurate by scientific standards, but all of it is real in the sense that it shapes behavior. Beliefs shading toward the sacred are what anthropologists call religion; beliefs about how society should be organized are ideology.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>Language</strong> is the component all the others depend on. Without it, culture cannot pass across generations and the accumulation of knowledge that separates human civilization from animal sociality cannot happen. The linguist Edward Sapir argued, in &ldquo;The Status of Linguistics as a Science&rdquo; (1929), that language does not merely describe a reality that was already there; it partly constitutes the reality of the speaker. A culture with one word for several distinct experiences has, in a meaningful sense, fewer distinctions available to it than a culture that separates them. Whether that view is entirely right is still debated. What is not debated is that language is the main vehicle by which culture is learned.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;"><strong>Language</strong> is the component all the others depend on. Without it, culture cannot pass across generations and the accumulation of knowledge that separates human civilization from animal sociality cannot happen. The linguist Edward Sapir argued, in &ldquo;The Status of Linguistics as a Science&rdquo; (1929), that language does not merely describe a reality that was already there; it partly constitutes the reality of the speaker. A culture with one word for several distinct experiences has, in a meaningful sense, fewer distinctions available to it than a culture that separates them. Whether that view is entirely right is still debated. What is not debated is that language is the main vehicle by which culture is learned.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;"><strong>Norms</strong> are the behavioral specifications of a culture's values. A culture that values honesty develops norms against lying. A culture that values modesty develops norms about dress. A culture that values education develops norms about how students and teachers behave. Look at what a culture forbids most fiercely and you can read backward to what it holds most dear.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;"><strong>Norms</strong> are the behavioral specifications of a culture's values. A culture that values honesty develops norms against lying. A culture that values modesty develops norms about dress. A culture that values education develops norms about how students and teachers behave. Look at what a culture forbids most fiercely and you can read backward to what it holds most dear.</p>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w2_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>What is the purpose of Horace Miner's "Nacirema" paper?</span></div><div class="ox-opts"><button>To critique American medicine</button><button>To argue that American culture is inferior to others</button><button data-ok="1">To show how familiar practices appear strange when viewed with sociological detachment</button><button>To demonstrate that anthropology is more scientific than sociology</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w2_reading-3" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>What does the term "material culture" refer to?</span></div><div class="ox-opts"><button>The values and beliefs of a culture</button><button>The economic system of a society</button><button>The language of a cultural group</button><button data-ok="1">The physical objects and technology a culture produces</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w2_reading-4" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>According to the lesson, what is the most important symbol system in any culture?</span></div><div class="ox-opts"><button>Flags</button><button data-ok="1">Language</button><button>Clothing</button><button>Currency</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w2_reading-5" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>How does the lesson distinguish "norms" from "values"?</span></div><div class="ox-opts"><button data-ok="1">Norms are the behavioral specifications of values; values are the principles that norms protect</button><button>Values are legally enforced; norms are not</button><button>Values are learned; norms are inherited</button><button>Norms belong to subcultures; values belong to dominant cultures</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-3-4">
 <!-- Tab Parts 3-4 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; FOUR GRADES OF NORM</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; FOUR GRADES OF NORM</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="lad">
@@ -542,13 +517,13 @@
             <div class="lad-axis"><span>YOU ARE MERELY JUDGED</span><span>YOU ARE PUNISHED</span><span>YOU ARE UNTHINKABLE</span></div>
         </div>
 
-        <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WORTH NOTICING</div>
-            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">The same behavior can sit on a different rung in a different culture, or in the same culture at a different time. That is not a flaw in the categories. It is the most useful thing about them. When a behavior moves from one rung to another, something has changed in what the culture values, and the movement is easier to see than the value.</div>
+        <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WORTH NOTICING</div>
+            <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">The same behavior can sit on a different rung in a different culture, or in the same culture at a different time. That is not a flaw in the categories. It is the most useful thing about them. When a behavior moves from one rung to another, something has changed in what the culture values, and the movement is easier to see than the value.</div>
         </div>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHICH KIND OF NORM?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHICH KIND OF NORM?</div>
             <div class="widget-question">Sort each rule by what would actually happen to someone who broke it in the contemporary United States. Judge by the consequence, not by how much you personally disapprove.</div>
 
             <div class="widget-row" data-correct="0" data-fb="A folkway. People would find it unpleasant and might think less of you, and that is the whole of the penalty." data-hint="Ask what the actual consequence is. Is anyone punished, or merely annoyed?">
@@ -596,34 +571,35 @@
             <button class="widget-reset">Reset</button>
         </div>
         <!-- CASE IN POINT id=2-01-american-manners | Tocqueville, Democracy in America II.3.3 -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; THE MANNERS OF THE AMERICANS, AS TOCQUEVILLE SAW THEM</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Tocqueville treated etiquette as data. Of the Americans he met on his 1831 journey he writes: &ldquo;There are many little attentions which an American does not care about; he thinks they are not due to him, or he presumes that they are not known to be due: he therefore either does not perceive a rudeness or he forgives it&rdquo;. His explanation is structural, not personal: &ldquo;In the United States the distinctions of rank in civil society are slight, in political society they are null; an American, therefore, does not think himself bound to pay particular attentions to any of his fellow-citizens.&rdquo;</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Where ranks blur, he argues, &ldquo;it is almost impossible to agree upon the rules of good breeding,&rdquo; so a breach reads as an accident rather than an insult. The norm did not weaken because Americans cared less; the structure that gave the norm its meaning had changed. Which grade of norm is he describing, and what does his account say about where norms get their force?</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Tocqueville, <em>Democracy in America</em> II.3.3 (1840), trans. Henry Reeve (public domain).</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; THE MANNERS OF THE AMERICANS, AS TOCQUEVILLE SAW THEM</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Tocqueville treated etiquette as data. Of the Americans he met on his 1831 journey he writes: &ldquo;There are many little attentions which an American does not care about; he thinks they are not due to him, or he presumes that they are not known to be due: he therefore either does not perceive a rudeness or he forgives it&rdquo;. His explanation is structural, not personal: &ldquo;In the United States the distinctions of rank in civil society are slight, in political society they are null; an American, therefore, does not think himself bound to pay particular attentions to any of his fellow-citizens.&rdquo;</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Where ranks blur, he argues, &ldquo;it is almost impossible to agree upon the rules of good breeding,&rdquo; so a breach reads as an accident rather than an insult. The norm did not weaken because Americans cared less; the structure that gave the norm its meaning had changed. Which grade of norm is he describing, and what does his account say about where norms get their force?</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Tocqueville, <em>Democracy in America</em> II.3.3 (1840), trans. Henry Reeve (public domain).</div>
         </div>
         <!-- /CASE IN POINT id=2-01-american-manners -->
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; CULTURE IS NOT SOCIETY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; CULTURE IS NOT SOCIETY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Culture and society are related but they are not synonyms, and using them interchangeably will cost you precision.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Culture and society are related but they are not synonyms, and using them interchangeably will cost you precision.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A <strong>society</strong> is a group of people who share a territory and a set of interdependent relationships. A <strong>culture</strong> is the system of meaning, practice, and belief those people share. The same territory can hold many cultures at once, in the form of subcultures, countercultures, and immigrant communities. The same cultural tradition can persist across quite different political societies.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">A <strong>society</strong> is a group of people who share a territory and a set of interdependent relationships. A <strong>culture</strong> is the system of meaning, practice, and belief those people share. The same territory can hold many cultures at once, in the form of subcultures, countercultures, and immigrant communities. The same cultural tradition can persist across quite different political societies.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Two examples make the distinction concrete. Medieval Europe was many political societies but, in important respects, a single Latin Christian culture. Modern America is one political society containing dozens of distinct subcultures with their own norms, vocabularies, and practices. To study a society sociologically you must study its culture. That does not make them the same object.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Two examples make the distinction concrete. Medieval Europe was many political societies but, in important respects, a single Latin Christian culture. Modern America is one political society containing dozens of distinct subcultures with their own norms, vocabularies, and practices. To study a society sociologically you must study its culture. That does not make them the same object.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook, name one subculture you belong to and two of its norms that would puzzle"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above, name one subculture you belong to and two of its norms that would puzzle an outsider. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above, name one subculture you belong to and two of its norms that would puzzle an outsider. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 The test of whether you have found a real subculture norm rather than just a preference is this: could you break it, and would other members notice and mind? A shared taste is not a norm. A rule about how you speak, dress, greet, or rank one another inside the group is. If both of your examples turned out to be tastes, try again with the question of what would get you gently corrected by someone senior in the group. That correction is the norm doing its work.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w2_reading-2" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>Which of the following is an example of a "folkway"?</span></div><div class="ox-opts"><button data-ok="1">A convention about not eating with your mouth open</button><button>Laws against theft</button><button>A taboo against harming children</button><button>A moral prohibition against lying</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w2_reading-6" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>What is the key difference between a culture and a society?</span></div><div class="ox-opts"><button>They are synonyms; the lesson uses them interchangeably</button><button>Culture is modern; society is ancient</button><button data-ok="1">Society refers to a territory and relationships; culture refers to shared meanings, practices, and beliefs</button><button>Society is scientific; culture is artistic</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w2_reading-7" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>Which type of norm carries formal legal penalties?</span></div><div class="ox-opts"><button>Folkways</button><button data-ok="1">Laws</button><button>Mores</button><button>Taboos</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w2_reading-8" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>The word "norm" derives from a Latin word meaning:</span></div><div class="ox-opts"><button>Custom</button><button>Common agreement</button><button>Natural behavior</button><button data-ok="1">Rule or standard (carpenter's square)</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -635,21 +611,21 @@
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 2A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">The Law of Nature and Its Inconveniences</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 2A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">The Law of Nature and Its Inconveniences</div>
         <div style="font-size: 16px; color: #444;">John Locke, <em>Second Treatise of Government</em>, Chapter II: Of the State of Nature.</div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHERE THIS FITS</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">This lesson is about culture, and this reading is about the state of nature. That is not a mistake. Locke is one of the thinkers who asked what people are like in a state of nature, and here you read him in his own words. Keep one thread in view as you read: Locke is describing what he thinks people are like <em>before</em> any culture has worked on them. This lesson gives you reasons to doubt that such a person could exist. Hold both thoughts.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHERE THIS FITS</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">This lesson is about culture, and this reading is about the state of nature. That is not a mistake. Locke is one of the thinkers who asked what people are like in a state of nature, and here you read him in his own words. Keep one thread in view as you read: Locke is describing what he thinks people are like <em>before</em> any culture has worked on them. This lesson gives you reasons to doubt that such a person could exist. Hold both thoughts.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; WHY YOU ARE READING THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Locke opens his account of political society by describing a state of nature and the law of nature that governs it. Unlike Hobbes, he holds that reason is available to everyone in that condition and that it teaches real moral obligations before any government exists.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">This passage is foundational for the American founding and for the whole liberal tradition in political philosophy. It is also a very clear case of two thinkers starting from the same premise and ending up somewhere completely different.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHY YOU ARE READING THIS</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Locke opens his account of political society by describing a state of nature and the law of nature that governs it. Unlike Hobbes, he holds that reason is available to everyone in that condition and that it teaches real moral obligations before any government exists.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">This passage is foundational for the American founding and for the whole liberal tradition in political philosophy. It is also a very clear case of two thinkers starting from the same premise and ending up somewhere completely different.</p>
 
         <table class="cmp">
             <tr><th></th><th>Hobbes, 1651</th><th>Locke, 1689</th></tr>
@@ -658,11 +634,11 @@
             <tr><td>Its character</td><td>War of every one against every one</td><td>Liberty, but not licence</td></tr>
             <tr><td>Remedy needed</td><td>A sovereign strong enough to overawe all</td><td>A government held in trust, revocable if it breaks the trust</td></tr>
         </table>
-        <p style="font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 10px 0 0 0;">Same starting point, opposite conclusions. Your job while reading is to find the exact sentence where Locke parts company with Hobbes.</p>
+        <p style="font-size: 16px; color: #5F5340; line-height: 1.6; margin: 10px 0 0 0;">Same starting point, opposite conclusions. Your job while reading is to find the exact sentence where Locke parts company with Hobbes.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
         <ol class="q-list">
             <li>What is the law of nature that Locke describes? Is it a physical law, a moral law, or something else? Who or what enforces it?</li>
             <li>How does Locke's state of nature differ from Hobbes's? What explains their different conclusions about what kind of government is necessary?</li>
@@ -726,23 +702,23 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>What is the law of nature that Locke describes? Is it a physical law, a moral law, or something else? Who or what enforces it?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>How does Locke's state of nature differ from Hobbes's? What explains their different conclusions about what kind of government is necessary?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Locke says every person has a right to enforce the law of nature in the state of nature. What problems does he identify with that arrangement? What does it tell us about why people form political societies?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>How does Locke's account of natural law relate to his account of rights? Does the existence of natural law imply the existence of natural rights? Does his argument here follow logically?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
 
         <div class="sp-box"><label for="nb2">Your answer</label><textarea id="nb2" rows="5" data-obl-label="Find the sentence where Locke parts company with Hobbes and write it in your notebook. The"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Find the sentence where Locke parts company with Hobbes and write it in the box above. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Find the sentence where Locke parts company with Hobbes and write it in the box above. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Most readers land on the opening of Sect. 6: the state of nature has a law of nature to govern it, which obliges every one. That is the break. Hobbes had said that where there is no common power there is no law, and where no law, no injustice. Locke agrees there is no common power and denies that it follows there is no law, because for him reason itself is the law. Everything else divides from there. Notice what the disagreement is actually about. It is not about whether people are nice. Both men think people are dangerous. It is about whether moral obligation needs an enforcer in order to exist.
             </div>
         </details>
@@ -752,19 +728,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">What would your own life look like to a stranger who had never seen it?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You have the vocabulary to describe a culture instead of merely living in one: five components, four grades of norm, and a working distinction between culture and society. You also have the technique that makes the vocabulary usable, which is to describe what you know best as though you had just encountered it.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">You have the vocabulary to describe a culture instead of merely living in one: five components, four grades of norm, and a working distinction between culture and society. You also have the technique that makes the vocabulary usable, which is to describe what you know best as though you had just encountered it.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -773,8 +749,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 2.01 &middot; Culture, Tradition, and Social Norms</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -825,13 +801,16 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-02-w2-lesson1-culture-tradition-and-social-norms", "title": "Lesson 2.01 · Culture, Tradition, and Social Norms", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-02-w2-lesson1-culture-tradition-and-social-norms", "title": "Lesson 2.01 · Culture, Tradition, and Social Norms", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-02-w2-lesson1-culture-tradition-and-social-norms", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-2": {"place": "The Seminar Table", "label": "Parts 1–2", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-3-4": {"place": "The Seminar Table", "label": "Parts 3–4", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.2.1","role":"teach"},{"fw":"fl","code":"SS.912.S.2.2","role":"teach"},{"fw":"fl","code":"SS.912.S.4.6","role":"practice"},{"fw":"tx","code":"113.46(c)(3)(A)","role":"teach"},{"fw":"al","code":"4","role":"teach"},{"fw":"ar","code":"SS.2.SOC.8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.10","role":"teach"},{"fw":"mde","code":"SOC.2","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"assess"}],"blocks":{"part-the-nacirema":{"hash":"9a9f7441d833","tags":[{"fw":"fl","code":"SS.912.S.2.1","role":"teach"},{"fw":"al","code":"1b","role":"teach"},{"fw":"tx","code":"113.46(c)(3)(A)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.8","role":"teach"},{"fw":"tx","code":"113.46(c)(3)(B)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.10","role":"teach"},{"fw":"mde","code":"SOC.2","role":"teach"}]},"tab-parts-3-4":{"hash":"9934eecd0d0f","tags":[{"fw":"fl","code":"SS.912.S.4.6","role":"teach"}]},"worth-noticing":{"hash":"d24ed609f6d0","tags":[{"fw":"fl","code":"SS.912.S.5.6","role":"teach"}]},"activity":{"hash":"905217726b1d","tags":[{"fw":"fl","code":"SS.912.S.4.6","role":"practice"},{"fw":"fl","code":"SS.912.S.2.2","role":"teach"},{"fw":"al","code":"4a","role":"teach"},{"fw":"al","code":"4","role":"teach"}]},"in-the-box-above-name-one-subculture-you":{"hash":"0224f27a6b8d","tags":[{"fw":"fl","code":"SS.912.S.2.4","role":"practice"},{"fw":"tx","code":"113.46(c)(3)(C)","role":"practice"}]},"sect-7":{"hash":"9ca4dd2ccbde","tags":[{"fw":"al","code":"8","role":"teach"}]},"your-answers":{"hash":"a0d3b8f72440","tags":[{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"your-response":{"hash":"dd6f669170e0","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.2.1","role":"teach"},{"fw":"fl","code":"SS.912.S.2.2","role":"teach"},{"fw":"fl","code":"SS.912.S.4.6","role":"practice"},{"fw":"tx","code":"113.46(c)(3)(A)","role":"teach"},{"fw":"al","code":"4","role":"teach"},{"fw":"ar","code":"SS.2.SOC.8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.10","role":"teach"},{"fw":"mde","code":"SOC.2","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"assess"}],"blocks":{"part-the-nacirema":{"hash":"98742fd357f2","tags":[{"fw":"fl","code":"SS.912.S.2.1","role":"teach"},{"fw":"al","code":"1b","role":"teach"},{"fw":"tx","code":"113.46(c)(3)(A)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.8","role":"teach"},{"fw":"tx","code":"113.46(c)(3)(B)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.10","role":"teach"},{"fw":"mde","code":"SOC.2","role":"teach"}]},"tab-parts-3-4":{"hash":"601ad07f4d5e","tags":[{"fw":"fl","code":"SS.912.S.4.6","role":"teach"}]},"worth-noticing":{"hash":"a97b1cccfe78","tags":[{"fw":"fl","code":"SS.912.S.5.6","role":"teach"}]},"activity":{"hash":"f24aa62d38b5","tags":[{"fw":"fl","code":"SS.912.S.4.6","role":"practice"},{"fw":"fl","code":"SS.912.S.2.2","role":"teach"},{"fw":"al","code":"4a","role":"teach"},{"fw":"al","code":"4","role":"teach"}]},"in-the-box-above-name-one-subculture-you":{"hash":"33c3c9370161","tags":[{"fw":"fl","code":"SS.912.S.2.4","role":"practice"},{"fw":"tx","code":"113.46(c)(3)(C)","role":"practice"}]},"sect-7":{"hash":"9ca4dd2ccbde","tags":[{"fw":"al","code":"8","role":"teach"}]},"your-answers":{"hash":"f67bc1f6ef08","tags":[{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"your-response":{"hash":"236f3cce1c1e","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

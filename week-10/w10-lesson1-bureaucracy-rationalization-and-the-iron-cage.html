@@ -31,41 +31,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 10.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the six features, and what they cost ===== */
-    .bu { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .bu-t { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .bu { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .bu-t { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .bu-s { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .bu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 10px; }
-    .bu-c { background: rgba(85,200,232,0.10); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 12px 14px; }
+    .bu-c { background: rgba(85,200,232,0.10); border-top: 3px solid #E2C277; border-radius: 7px; padding: 12px 14px; }
     .bu-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
     .bu-h { font-size: 15px; color: #ffffff; margin-bottom: 5px; }
     .bu-b { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
@@ -75,75 +75,75 @@
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .card-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; letter-spacing: 0.5px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
-    .ctx { background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px; }
-    .ctx-l { font-size: 11px; color: #1B6A94; margin-bottom: 8px; }
-    .ctx-t { font-size: 17px; color: #0E1C42; line-height: 1.6; }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .card-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; letter-spacing: 0.5px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
+    .ctx { background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px; }
+    .ctx-l { font-size: 11px; color: #6B1F2A; margin-bottom: 8px; }
+    .ctx-t { font-size: 17px; color: #1F3B2D; line-height: 1.6; }
 
     .flow { margin: 6px 0 4px 0; }
     .flow-s { display: flex; gap: 14px; align-items: stretch; }
-    .flow-n { flex: 0 0 190px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 12px; letter-spacing: 0.4px; display: flex; align-items: center; }
-    .flow-n b { font-size: 22px; color: #55C8E8; font-weight: normal; margin-right: 10px; }
-    .flow-b { flex: 1; background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.5; display: flex; align-items: center; }
-    .flow-a { text-align: left; padding: 3px 0 3px 70px; color: #C7922C; font-size: 14px; line-height: 1; }
+    .flow-n { flex: 0 0 190px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 12px; letter-spacing: 0.4px; display: flex; align-items: center; }
+    .flow-n b { font-size: 22px; color: #E2C277; font-weight: normal; margin-right: 10px; }
+    .flow-b { flex: 1; background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.5; display: flex; align-items: center; }
+    .flow-a { text-align: left; padding: 3px 0 3px 70px; color: #B8923A; font-size: 14px; line-height: 1; }
 
     .dist { width: 100%; border-collapse: collapse; margin: 10px 0 4px 0; font-size: 15px; }
-    .dist th { background: #0E1C42; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .dist td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .dist tr:nth-child(even) td { background: #F8FAFD; }
-    .dist td:first-child { color: #0E1C42; width: 28%; }
+    .dist th { background: #1F3B2D; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .dist td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .dist tr:nth-child(even) td { background: #FAF4E4; }
+    .dist td:first-child { color: #1F3B2D; width: 28%; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-    .step-h { font-size: 20px; color: #0e1c42; margin: 0 0 12px 0; display: flex; gap: 12px; align-items: center; }
-    .step-h b { min-width: 30px; height: 30px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; font-weight: normal; }
-    .tag { display: inline-block; font-size: 11px; letter-spacing: 0.5px; color: #1B6A94; background: #E8F6FB; border-radius: 4px; padding: 2px 8px; margin-right: 8px; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .step-h { font-size: 20px; color: #1F3B2D; margin: 0 0 12px 0; display: flex; gap: 12px; align-items: center; }
+    .step-h b { min-width: 30px; height: 30px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; font-weight: normal; }
+    .tag { display: inline-block; font-size: 11px; letter-spacing: 0.5px; color: #6B1F2A; background: #FFFCF3; border-radius: 4px; padding: 2px 8px; margin-right: 8px; }
     @media (max-width: 640px) { .flow-n { flex-basis: 120px; font-size: 10px; } }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -155,65 +155,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Bureaucracy, Rationalization, and the Iron Cage</h1><div class="ox-sub">Lesson 10.01 &middot; Weber on Bureaucracy and Marx on Industrial Society</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 10</div>
-        <div style="font-size: 12px; color: #666;">Weber on Bureaucracy and Marx on Industrial Society</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 10.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Bureaucracy, Rationalization, and the Iron Cage</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Weber on Bureaucracy and Marx on Industrial Society</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -397,20 +371,20 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="explore">3 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-context">4 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">5 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">6 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">7 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 10.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Weber: Bureaucracy, Rationalization, and the Iron Cage</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 10.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Weber: Bureaucracy, Rationalization, and the Iron Cage</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -428,56 +402,56 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What if the most efficient way of organising human beings is also the most dangerous?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Weber's argument about bureaucracy is not the complaint you expect. He does not think it is wasteful or absurd. He thinks it works, better than anything else we have devised, and that this is precisely the problem.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">What if the most efficient way of organising human beings is also the most dangerous?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Weber's argument about bureaucracy is not the complaint you expect. He does not think it is wasteful or absurd. He thinks it works, better than anything else we have devised, and that this is precisely the problem.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> test an organisation against Weber's ideal type and say which features it has and which it lacks.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> test an organisation against Weber's ideal type and say which features it has and which it lacks.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why the same features that make bureaucracy efficient also make it frustrating, and show that this is one fact rather than two.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain why the same features that make bureaucracy efficient also make it frustrating, and show that this is one fact rather than two.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> state what Weber means by disenchantment, and say why he offers no solution to it.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> state what Weber means by disenchantment, and say why he offers no solution to it.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE OFFICE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE OFFICE</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">What comes to mind at the word <em>bureaucracy</em>? Weber's argument starts from that reaction.</div>
             <div class="widget-options">
-                <button data-response="The ordinary association, and Weber knew it. He is going to argue the opposite: that bureaucracy is technically superior to every alternative. Hold your irritation and see whether he changes it.">&#128203; Forms, delays, red tape</button>
-                <button data-response="A fair reading of the word's use, though not of Weber's. He treats impersonality as a feature rather than a fault, because the alternative is being judged on who you know.">&#129335; Faceless people who cannot help you</button>
-                <button data-response="Closer to Weber than most first answers. He is describing an organisational form, not a mood, and the form is genuinely an achievement.">&#127970; A way of running something large</button>
-                <button data-response="Worth holding on to. Weber's claim is that bureaucracy has spread into places we no longer notice it, which is part of why it is hard to think about clearly.">&#129300; Something I have never really examined</button>
+                <button data-response="The ordinary association, and Weber knew it. He is going to argue the opposite: that bureaucracy is technically superior to every alternative. Hold your irritation and see whether he changes it."> Forms, delays, red tape</button>
+                <button data-response="A fair reading of the word's use, though not of Weber's. He treats impersonality as a feature rather than a fault, because the alternative is being judged on who you know."> Faceless people who cannot help you</button>
+                <button data-response="Closer to Weber than most first answers. He is describing an organisational form, not a mood, and the form is genuinely an achievement."> A way of running something large</button>
+                <button data-response="Worth holding on to. Weber's claim is that bureaucracy has spread into places we no longer notice it, which is part of why it is hard to think about clearly."> Something I have never really examined</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Max Weber spent much of his career analysing what he considered the defining feature of modern Western civilisation, which is the tendency to organise every domain of life according to principles of rationality, efficiency, and calculability. He called this tendency <em>rationalisation</em>, and he saw its most characteristic institutional expression in the bureaucracy: an administrative organisation built on formal rules, hierarchical authority, specialised expertise, impersonal procedures, and written records.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Max Weber spent much of his career analysing what he considered the defining feature of modern Western civilisation, which is the tendency to organise every domain of life according to principles of rationality, efficiency, and calculability. He called this tendency <em>rationalisation</em>, and he saw its most characteristic institutional expression in the bureaucracy: an administrative organisation built on formal rules, hierarchical authority, specialised expertise, impersonal procedures, and written records.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Bureaucracy in Weber's account is not a symptom of dysfunction, whatever the word has come to mean in ordinary speech. It is the most efficient form of large-scale organisation human beings have yet devised. That is exactly what makes it dangerous, and the sentence is not a paradox. A form of organisation that did not work would not spread.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Bureaucracy in Weber's account is not a symptom of dysfunction, whatever the word has come to mean in ordinary speech. It is the most efficient form of large-scale organisation human beings have yet devised. That is exactly what makes it dangerous, and the sentence is not a paradox. A form of organisation that did not work would not spread.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Writing in the early twentieth century, he watched bureaucratic organisation spread out of the Prussian military and state administration into every sector of modern life: corporations, universities, hospitals, political parties, churches. He predicted the spread would continue until it produced what he called an <em>iron cage</em>, a social order in which instrumental rationality had crowded out every other human value, efficiency had become an end rather than a means, and the fully bureaucratised human being was, in his line <em>Fachmenschen ohne Geist, Genussmenschen ohne Herz</em>, an expert with no inner vision and a pleasure-seeker with no feeling.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Writing in the early twentieth century, he watched bureaucratic organisation spread out of the Prussian military and state administration into every sector of modern life: corporations, universities, hospitals, political parties, churches. He predicted the spread would continue until it produced what he called an <em>iron cage</em>, a social order in which instrumental rationality had crowded out every other human value, efficiency had become an end rather than a means, and the fully bureaucratised human being was, in his line <em>Fachmenschen ohne Geist, Genussmenschen ohne Herz</em>, an expert with no inner vision and a pleasure-seeker with no feeling.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE IDEAL TYPE, FEATURE BY FEATURE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE IDEAL TYPE, FEATURE BY FEATURE</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="bu">
@@ -497,12 +471,12 @@
             </div>
         </div>
 
-        <figure data-pd="w10-gov-clerks-a.jpg" style="margin: 24px 0; text-align: center;"><img src="../media/w10-gov-clerks-a.jpg" alt="A mounted sheet of sixteen studio portraits of men in suits, titled Government Clerks, with a handwritten note that they were appointed to United States civil service departments through competitive examinations." style="max-width: 100%; width: 560px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Appointment by examination rather than patronage: Weber&rsquo;s third feature, technical qualification, in the United States civil service, about 1900. <span style="font-size: 12px; color: #6b7a99;">African American Photographs Assembled for the 1900 Paris Exposition, Library of Congress, 1900. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w10-gov-clerks-a.jpg" style="margin: 24px 0; text-align: center;"><img src="../media/w10-gov-clerks-a.jpg" alt="A mounted sheet of sixteen studio portraits of men in suits, titled Government Clerks, with a handwritten note that they were appointed to United States civil service departments through competitive examinations." style="max-width: 100%; width: 560px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Appointment by examination rather than patronage: Weber&rsquo;s third feature, technical qualification, in the United States civil service, about 1900. <span style="font-size: 12px; color: #5F5340;">African American Photographs Assembled for the 1900 Paris Exposition, Library of Congress, 1900. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Those characteristics make bureaucracy extraordinarily good at certain tasks: large-scale coordination, consistent application of rules, and the processing of many standardised cases. They also make it inflexible, impersonal, and resistant to change. The very features that produce the efficiency are the ones that frustrate anyone who needs unusual treatment, and they tend to produce officials whose first loyalty is to the rules and to their position rather than to the human purposes the organisation exists to serve.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Those characteristics make bureaucracy extraordinarily good at certain tasks: large-scale coordination, consistent application of rules, and the processing of many standardised cases. They also make it inflexible, impersonal, and resistant to change. The very features that produce the efficiency are the ones that frustrate anyone who needs unusual treatment, and they tend to produce officials whose first loyalty is to the rules and to their position rather than to the human purposes the organisation exists to serve.</p>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHICH FEATURE IS MISSING?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHICH FEATURE IS MISSING?</div>
             <div class="widget-question">Each organisation below departs from the ideal type in one specific way. Name the feature it lacks. Weber's point is that real organisations are always partial cases; the ideal type is a measuring stick, not a description.</div>
 
             <div class="widget-row" data-correct="1" data-fb="Hierarchy. Without a defined chain of authority, nobody can be answerable to anybody, and a dispute has nowhere to go. Weber treats this as the feature that makes the others enforceable." data-hint="Two people give contradictory instructions and neither outranks the other. Which of the six is absent?">
@@ -544,25 +518,26 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; THE IRON CAGE, AND WHAT IT COSTS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; THE IRON CAGE, AND WHAT IT COSTS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Weber's deepest concern about bureaucratisation was never its inefficiency. It was the possibility of its crowding out everything that is not efficient. Rationalisation carried to its conclusion produces a world in which every action is a means to a measurable end, in which tradition and spirit and beauty register as obstacles to efficiency rather than as dimensions of a fully human life, and in which the question <em>what is good?</em> has quietly been replaced by the question <em>what works?</em></p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Weber's deepest concern about bureaucratisation was never its inefficiency. It was the possibility of its crowding out everything that is not efficient. Rationalisation carried to its conclusion produces a world in which every action is a means to a measurable end, in which tradition and spirit and beauty register as obstacles to efficiency rather than as dimensions of a fully human life, and in which the question <em>what is good?</em> has quietly been replaced by the question <em>what works?</em></p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This is what he means by <em>disenchantment</em> (<em>Entzauberung</em>, literally the removal of magic). He is not claiming that people stop holding religious beliefs. He is claiming that the categories of rational calculation become so dominant that the magical and spiritual dimensions of existence can find no purchase in the institutions organising modern life. A person may believe whatever she likes in private; the hospital, the ministry, and the firm will still run as though she did not.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">This is what he means by <em>disenchantment</em> (<em>Entzauberung</em>, literally the removal of magic). He is not claiming that people stop holding religious beliefs. He is claiming that the categories of rational calculation become so dominant that the magical and spiritual dimensions of existence can find no purchase in the institutions organising modern life. A person may believe whatever she likes in private; the hospital, the ministry, and the firm will still run as though she did not.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Weber feared this as a genuine human loss, and he had no confident solution to offer. That is one of the features that makes him so unsettling a thinker. He is not withholding an answer for effect. He appears not to have had one.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Weber feared this as a genuine human loss, and he had no confident solution to offer. That is one of the features that makes him so unsettling a thinker. He is not withholding an answer for effect. He appears not to have had one.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook: is Weber&#x27;s refusal to offer a remedy a weakness in his account?"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above: is Weber's refusal to offer a remedy a weakness in his account?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above: is Weber's refusal to offer a remedy a weakness in his account?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Both answers are defensible. Against him: a diagnosis with no prescription can look like sophisticated resignation, and other major thinkers do propose something. Tocqueville has associations, Durkheim has occupational groups, Marx has revolution. For him: Weber's whole method separates the question of what is the case from the question of what ought to be done, and he is consistent in refusing to smuggle a preference into an analysis. Notice too that his diagnosis makes an easy remedy unlikely by its own logic. If rationalisation is the growth of the most effective way of organising things, then any solution efficient enough to be adopted will itself be an instance of the problem. That is not despair; it is a claim about the shape of the difficulty.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w10_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>Weber's concept of "rationalization" refers to:</span></div><div class="ox-opts"><button>The use of reason to solve social problems</button><button>The tendency of individuals to justify their selfish behavior with rational-sounding arguments</button><button data-ok="1">The historical process by which modern societies increasingly organize social life according to calculation, efficiency, and formal rules</button><button>The spread of scientific thinking into previously religious domains</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w10_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>In Weber's ideal type, bureaucratic officials are appointed on the basis of:</span></div><div class="ox-opts"><button data-ok="1">Technical qualifications and certified expertise</button><button>Hereditary status and family connections</button><button>Personal charisma and popular appeal</button><button>Seniority within the organization</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w10_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>The "iron cage" is Weber's image for:</span></div><div class="ox-opts"><button>Prison systems in modern bureaucratic states</button><button>The rigidity of traditional authority in modern societies</button><button>Economic inequality produced by industrial capitalism</button><button data-ok="1">The condition of modern life in which instrumental rationality has become inescapable and the spiritual dimensions of life have been excluded</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w10_reading-4" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>"Disenchantment" in Weber's usage means:</span></div><div class="ox-opts"><button>Loss of romantic love in modern societies</button><button data-ok="1">The process by which the world loses its magical and spiritual character as rational organization replaces traditional and religious worldviews</button><button>Citizens' loss of confidence in their governments</button><button>The spread of atheism in European societies</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w10_reading-5" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>Which of the following is NOT a characteristic of bureaucracy as Weber defines it?</span></div><div class="ox-opts"><button data-ok="1">Officials are selected on the basis of personal loyalty to the leader</button><button>Officials operate according to explicit, formally stated rules</button><button>Authority is hierarchical</button><button>Decisions are documented in writing</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w10_reading-6" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>Weber's line <em>Fachmenschen ohne Geist, Genussmenschen ohne Herz</em> (experts with no inner vision, pleasure-seekers with no feeling) describes:</span></div><div class="ox-opts"><button>The charismatic leader who has lost his vision</button><button>The traditional authority figure who has lost the respect of his community</button><button data-ok="1">The fully bureaucratized human being produced by a completely rationalized social order</button><button>The intellectual who pursues knowledge without practical application</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w10_reading-7" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>The German word "Entzauberung" (disenchantment) literally means:</span></div><div class="ox-opts"><button>Breaking of chains</button><button data-ok="1">Loss of magic</button><button>Death of God</button><button>Removal from the garden</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w10_reading-8" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>Weber's assessment of bureaucracy is best described as:</span></div><div class="ox-opts"><button>Purely positive: bureaucracy is an unambiguous improvement over traditional organization</button><button>Purely negative: bureaucracy is essentially dehumanizing and should be resisted</button><button>Neutral: Weber aims only to describe, not evaluate</button><button data-ok="1">Ambivalent: bureaucracy is the most efficient form of large-scale organization and precisely for that reason poses a danger to human flourishing</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -574,19 +549,19 @@
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 10A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Bureaucracy as an Ideal Type</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 10A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Bureaucracy as an Ideal Type</div>
         <div style="font-size: 16px; color: #444;">Max Weber, <em>Wirtschaft und Gesellschaft</em> (1922), the section on bureaucratic administration within the sociology of domination (<em>Herrschaft</em>)</div>
     </div>
 
     <div class="ctx">
-        <div class="ctx-l">&#128161; CONTEXT</div>
+        <div class="ctx-l"> CONTEXT</div>
         <div class="ctx-t">Weber drafted this section around 1910 to 1914 and died in 1920, before the book appeared. It develops the rational-legal type of authority, one of his three types of legitimate rule, and it works out what that authority looks like as an administrative machine. His evidence is the Prussian state, large armies, modern firms, and the long history of rulers who ran their realms through favorites and household servants instead.</div>
     </div>
 
     <div class="card">
-        <div class="card-l">&#127919; THE ARGUMENT AT A GLANCE</div>
+        <div class="card-l"> THE ARGUMENT AT A GLANCE</div>
         <div class="flow">
 <div class="flow-s"><div class="flow-n"><b>1</b>HOW IT OPERATES</div><div class="flow-b">Fixed duties, delimited authority, rules, rank, and trained staff.</div></div>
 <div class="flow-a">&#9660;</div>
@@ -611,7 +586,7 @@
     </div>
 
     <div class="card" style="padding-top:8px;">
-        <figure data-pd="w10-census-card-puncher.jpg" style="margin: 22px 0 6px 0; text-align: center;"><img src="../media/w10-census-card-puncher.jpg" alt="Black-and-white photograph of a woman at an office desk punching holes in a census card with a hand punch, a stack of filled-in schedules beside her and a rolled tally sheet on a wooden stand." style="max-width: 100%; width: 360px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Every case reduced to the same fields, recorded the same way, kept in the files: administration by rule, independent of who the clerk or the citizen happens to be. <span style="font-size: 12px; color: #6b7a99;">U.S. National Archives, about 1950. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w10-census-card-puncher.jpg" style="margin: 22px 0 6px 0; text-align: center;"><img src="../media/w10-census-card-puncher.jpg" alt="Black-and-white photograph of a woman at an office desk punching holes in a census card with a hand punch, a stack of filled-in schedules beside her and a rolled tally sheet on a wooden stand." style="max-width: 100%; width: 360px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Every case reduced to the same fields, recorded the same way, kept in the files: administration by rule, independent of who the clerk or the citizen happens to be. <span style="font-size: 12px; color: #5F5340;">U.S. National Archives, about 1950. Public domain, via Wikimedia Commons.</span></figcaption></figure>
     </div>
 
     <div class="card">
@@ -643,7 +618,7 @@
     </div>
 
     <div class="card">
-        <div class="card-l">&#128269; KEY DISTINCTIONS</div>
+        <div class="card-l"> KEY DISTINCTIONS</div>
         <table class="dist">
             <tr><th>Distinction</th><th>What separates the two sides</th></tr>
             <tr><td>Bureaucratic authority vs bureaucratic management</td><td>The same three elements, in public government or in private economic enterprise.</td></tr>
@@ -654,7 +629,7 @@
     </div>
 
     <div class="card">
-        <div class="card-l">&#9878;&#65039; THE STRONGEST OBJECTION</div>
+        <div class="card-l">&#9878; THE STRONGEST OBJECTION</div>
         <p class="p">The central premise, technical superiority, is asserted more than demonstrated. The sociologist Robert K. Merton, in a 1940 essay on bureaucratic structure and personality, argued that the rule-following discipline Weber praises can produce what Merton, borrowing Thorstein Veblen&rsquo;s phrase, called <em>trained incapacity</em>: officials so schooled in procedure that they apply it where it defeats the purpose it was written for, and come to treat the rules as ends in themselves. If that is common, the same features that give precision also give rigidity, and the ranking of bureaucracy above every alternative depends on the task and the setting.</p>
         <p class="p" style="margin-bottom:0;">Weber can answer in part. He builds a pure type to measure real cases against, so a clerk bound to the rule at the wrong moment is a departure that the type helps to describe. The objection still lands on the claim that bureaucracy always wins. Whether it wins depends on what is counted: speed and consistency on standard cases, or fit to the unusual one.</p>
     </div>
@@ -662,27 +637,27 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top-color:#0E1C42;">
+    <div class="card" style="border-top-color:#1F3B2D;">
         <div class="card-l">&#10067; QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Weber treats bureaucracy as rational-legal authority at work. How does the administrative apparatus itself express the principles of rational-legal legitimacy?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Which advantages does Weber identify, and why does he judge bureaucracy technically superior to every other form of administration?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Weber judges bureaucracy, from a purely technical standpoint, the most rational known way of exercising authority over people. Does that make it good? What is the word <em>rational</em> doing in that claim, and what is it not doing?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>Weber argues that a fully established bureaucracy is among the structures hardest to destroy. Why is that true, and what does it imply for democratic attempts to reform or dismantle bureaucratic institutions?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 18px 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 3: is <em>rational</em> a compliment?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 18px 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 3: is <em>rational</em> a compliment?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Weber&rsquo;s <em>rational</em> is a description of a relationship between means and ends, not a judgment about whether the ends are worth pursuing. Calling bureaucracy the most rational means of exercising authority says it is unmatched at translating a decision into a consistent, predictable, executed outcome. It says nothing about whether the decisions being executed are wise, humane, or good. That gap between doing something efficiently and doing the right thing is exactly what the iron cage names, and it is why Weber can call bureaucracy rational and still treat it as a genuine danger in the same breath.
             </div>
         </details>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 4: why is it so hard to destroy?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 4: why is it so hard to destroy?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Weber&rsquo;s reasoning is that a bureaucracy&rsquo;s power lies in the apparatus itself, not in whoever happens to be giving orders at the top. Change the officials and the machine keeps running, which is exactly what makes it so hard to destroy: there is no single figure whose removal ends it. For a democracy, the implication is uncomfortable. A democratic government needs administrative machinery to carry out its decisions at all, but the same machinery that makes those decisions executable also outlasts elections, resists reversal, and does not particularly care which party is nominally in charge. Reforming a bureaucracy from outside is much harder than replacing the people who lead it.
             </div>
         </details>
@@ -692,19 +667,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">What if the most efficient way of organising human beings is also the most dangerous?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; AN ARGUMENT WITH NO VILLAIN</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Nobody designed the iron cage, nobody profits from it as such, and every individual step toward it was a reasonable decision to do something more effectively. The shape recurs: it is the same shape as Tocqueville's chain and Durkheim's anomie. Modern social theory keeps arriving at outcomes nobody chose. Marx disagrees sharply: he says the outcome has beneficiaries and can be named.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> AN ARGUMENT WITH NO VILLAIN</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Nobody designed the iron cage, nobody profits from it as such, and every individual step toward it was a reasonable decision to do something more effectively. The shape recurs: it is the same shape as Tocqueville's chain and Durkheim's anomie. Modern social theory keeps arriving at outcomes nobody chose. Marx disagrees sharply: he says the outcome has beneficiaries and can be named.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -713,8 +688,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 10.01 &middot; Bureaucracy, Rationalization, and the Iron Cage</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -765,12 +740,15 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-10-w10-lesson1-bureaucracy-rationalization-and-the-iron-cage", "title": "Lesson 10.01 · Bureaucracy, Rationalization, and the Iron Cage", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-10-w10-lesson1-bureaucracy-rationalization-and-the-iron-cage", "title": "Lesson 10.01 · Bureaucracy, Rationalization, and the Iron Cage", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-10-w10-lesson1-bureaucracy-rationalization-and-the-iron-cage", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"fl","code":"SS.912.S.4.9","role":"teach"}],"blocks":{"part-the-office":{"hash":"5d090d0b7838","tags":[{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"feature-3":{"hash":"d23659d722e2","tags":[{"fw":"fl","code":"SS.912.S.4.9","role":"teach"}]},"why-it-persists":{"hash":"3d31c0cb2aa0","tags":[{"fw":"fl","code":"SS.912.S.4.9","role":"teach"}]},"your-response":{"hash":"fa313e07e1f2","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"fl","code":"SS.912.S.4.9","role":"teach"}],"blocks":{"part-the-office":{"hash":"27c48e8bb281","tags":[{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"feature-3":{"hash":"d23659d722e2","tags":[{"fw":"fl","code":"SS.912.S.4.9","role":"teach"}]},"why-it-persists":{"hash":"3d31c0cb2aa0","tags":[{"fw":"fl","code":"SS.912.S.4.9","role":"teach"}]},"your-response":{"hash":"e297bcd79454","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

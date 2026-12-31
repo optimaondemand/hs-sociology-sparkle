@@ -24,49 +24,49 @@
 <title>Sociology &middot; Watch the Room</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 14px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; font-size: 16px; }
-  .optima-widget { background: #EEF1F8; border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
-  .widget-kicker { font-size:12px; color: #1B6A94; letter-spacing: .4px; margin-bottom: 8px; }
-  .setup { font-size: 17px; color: #0E1C42; line-height: 1.5; margin: 0 0 12px; }
+  body { margin: 0; padding: 14px; font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; background: #FFFCF3; color: #1E1A16; font-size: 16px; }
+  .optima-widget { background: #F0E6CC; border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
+  .widget-kicker { font-size:12px; color: #6B1F2A; letter-spacing: .4px; margin-bottom: 8px; }
+  .setup { font-size: 17px; color: #1F3B2D; line-height: 1.5; margin: 0 0 12px; }
   .cols { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 12px; align-items: start; }
-  .panel { background: #fff; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; min-width: 0; }
-  .stopline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 14px; color: #1B6A94; margin-bottom: 8px; }
-  .room { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: repeat(3, 66px); gap: 4px; background: #F4F9FC; border: 2px solid #0E1C42; border-radius: 8px; padding: 8px; }
+  .panel { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  .stopline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 14px; color: #6B1F2A; margin-bottom: 8px; }
+  .room { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: repeat(3, 66px); gap: 4px; background: #FFFCF3; border: 2px solid #1F3B2D; border-radius: 8px; padding: 8px; }
   .fig { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 8px; border: 2px solid transparent; font-size: 13px; line-height: 1.15; }
-  .fig i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #0E1C42; }
-  .fig u { display: block; width: 28px; height: 16px; border-radius: 12px 12px 3px 3px; background: #0E1C42; margin: 2px 0 3px; }
-  .fig.you i, .fig.you u { background: #2196D0; }
-  .fig.speak { border-color: #2196D0; background: #E2F4FB; }
-  .fig.mark { border-color: #C7922C; background: #FDF3E3; }
-  .roomkey { font-size: 13px; color: #4a5a78; margin: 6px 0 10px; min-height: 36px; line-height: 1.4; }
+  .fig i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #1F3B2D; }
+  .fig u { display: block; width: 28px; height: 16px; border-radius: 12px 12px 3px 3px; background: #1F3B2D; margin: 2px 0 3px; }
+  .fig.you i, .fig.you u { background: #6B1F2A; }
+  .fig.speak { border-color: #6B1F2A; background: #E2F4FB; }
+  .fig.mark { border-color: #B8923A; background: #FBF4DF; }
+  .roomkey { font-size: 13px; color: #5F5340; margin: 6px 0 10px; min-height: 36px; line-height: 1.4; }
   .scene { font-size: 16px; line-height: 1.55; margin: 0 0 10px; }
   .opts { display: flex; flex-direction: column; gap: 8px; }
-  button.opt { font: inherit; font-size: 16px; text-align: left; background: #fff; color: #0E1C42; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 10px 12px; cursor: pointer; line-height: 1.4; }
-  button.opt:hover { border-color: #2196D0; background: #F4F9FC; }
-  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
-  h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: #0E1C42; display: flex; justify-content: space-between; gap: 8px; }
-  .book { border-top: 4px solid #2196D0; padding: 8px 0 10px; }
-  .book.b2 { border-top-color: #C7922C; }
-  .book.b3 { border-top-color: #0E1C42; border-top-style: dashed; padding-bottom: 0; }
+  button.opt { font: inherit; font-size: 16px; text-align: left; background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 10px 12px; cursor: pointer; line-height: 1.4; }
+  button.opt:hover { border-color: #6B1F2A; background: #FFFCF3; }
+  button:focus-visible { outline: 3px solid #B8923A; outline-offset: 2px; }
+  h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: #1F3B2D; display: flex; justify-content: space-between; gap: 8px; }
+  .book { border-top: 4px solid #6B1F2A; padding: 8px 0 10px; }
+  .book.b2 { border-top-color: #B8923A; }
+  .book.b3 { border-top-color: #1F3B2D; border-top-style: dashed; padding-bottom: 0; }
   .book ol { margin: 0; padding: 0; list-style: none; }
-  .book li { font-size: 14px; line-height: 1.4; padding: 4px 0; border-bottom: 1px solid #EEF1F8; }
-  .book li.none { color: #6b7a99; font-style: italic; }
+  .book li { font-size: 14px; line-height: 1.4; padding: 4px 0; border-bottom: 1px solid #F0E6CC; }
+  .book li.none { color: #5F5340; font-style: italic; }
   .meter { display: grid; grid-template-columns: repeat(5,1fr); gap: 3px; margin-bottom: 6px; }
   .meter span { height: 8px; border-radius: 3px; background: #E3E8F2; }
-  .book.b1 .meter span.on { background: #2196D0; }
-  .book.b2 .meter span.on { background: #C7922C; }
-  .book.b3 .meter span.on { background: #0E1C42; }
-  .read { background: #fff; border: 1px solid #D0D9E8; border-top: 4px solid #C7922C; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  .book.b1 .meter span.on { background: #6B1F2A; }
+  .book.b2 .meter span.on { background: #B8923A; }
+  .book.b3 .meter span.on { background: #1F3B2D; }
+  .read { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 4px solid #B8923A; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
   .read-l { font-size: 12px; color: #8a6418; margin-bottom: 4px; }
-  .read-t { font-size: 18px; color: #0E1C42; margin-bottom: 4px; }
+  .read-t { font-size: 18px; color: #1F3B2D; margin-bottom: 4px; }
   .read-b { font-size: 16px; line-height: 1.55; }
-  .widget-reset { font: inherit; font-size: 14px; background: #fff; border: 1px solid #C7922C; color: #7d5a14; border-radius: 6px; padding: 7px 14px; cursor: pointer; margin-top: 10px; }
+  .widget-reset { font: inherit; font-size: 14px; background: #FFFCF3; border: 1px solid #B8923A; color: #7d5a14; border-radius: 6px; padding: 7px 14px; cursor: pointer; margin-top: 10px; }
   @media (max-width: 700px) { body { padding: 8px; } .optima-widget { padding: 12px 10px; } .cols { grid-template-columns: minmax(0,1fr); } }
 </style>
 </head>
 <body>
 <div class="optima-widget">
-  <div class="widget-kicker">&#9889; TRY IT &middot; THE SOCIOLOGIST AT THE PARTY</div>
+  <div class="widget-kicker"> TRY IT &middot; THE SOCIOLOGIST AT THE PARTY</div>
   <p class="setup">You are a guest at a cocktail party given by a charity that feeds hungry families. You have one notebook and can attend to only one thing at each of five moments. What you attend to is what your account of the evening is made of.</p>
   <div class="cols">
     <div class="panel">

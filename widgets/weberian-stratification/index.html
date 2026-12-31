@@ -31,45 +31,45 @@
 <title>Sociology &middot; Class, Status, Party</title>
 <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 16px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; color: #0E1C42; }
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 0 auto; max-width: 940px; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 6px; line-height: 1.55; }
-    .widget-help { font-size: 14px; color: #4a5a78; margin-bottom: 16px; line-height: 1.55; }
+    body { margin: 0; padding: 16px; font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; background: #F6EFDD; color: #1F3B2D; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 0 auto; max-width: 940px; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 6px; line-height: 1.55; }
+    .widget-help { font-size: 14px; color: #5F5340; margin-bottom: 16px; line-height: 1.55; }
 
-    .ws-axes { background: #0E1C42; border-radius: 9px; padding: 20px 22px; margin-bottom: 14px; }
+    .ws-axes { background: #1F3B2D; border-radius: 9px; padding: 20px 22px; margin-bottom: 14px; }
     .ws-axis { margin-bottom: 18px; }
     .ws-axis:last-child { margin-bottom: 0; }
     .ws-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
     .ws-name { font-size: 16px; color: #ffffff; }
-    .ws-val { font-size: 13px; color: #55C8E8; }
+    .ws-val { font-size: 13px; color: #E2C277; }
     .ws-def { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.45; margin-bottom: 9px; }
-    .ws-axis input[type=range] { width: 100%; accent-color: #55C8E8; }
+    .ws-axis input[type=range] { width: 100%; accent-color: #E2C277; }
     .ws-ends { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
 
-    .ws-read { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 16px 20px; margin-bottom: 14px; }
-    .ws-read-l { font-size: 11px; color: #c7922c; letter-spacing: 0.4px; margin-bottom: 8px; }
-    .ws-shape { font-size: 18px; color: #0E1C42; margin-bottom: 8px; }
-    .ws-body { font-size: 16px; color: #1a2340; line-height: 1.6; }
-    .ws-verdict { margin-top: 12px; padding-top: 11px; border-top: 1px solid #EEF1F8; font-size: 15px; line-height: 1.6; }
+    .ws-read { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 16px 20px; margin-bottom: 14px; }
+    .ws-read-l { font-size: 11px; color: #B8923A; letter-spacing: 0.4px; margin-bottom: 8px; }
+    .ws-shape { font-size: 18px; color: #1F3B2D; margin-bottom: 8px; }
+    .ws-body { font-size: 16px; color: #1E1A16; line-height: 1.6; }
+    .ws-verdict { margin-top: 12px; padding-top: 11px; border-top: 1px solid #F0E6CC; font-size: 15px; line-height: 1.6; }
     .ws-verdict.align { color: #1A6B3D; }
     .ws-verdict.diverge { color: #8A1F16; }
 
     .ws-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; margin-bottom: 6px; }
-    .ws-preset { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 7px; padding: 11px 13px; cursor: pointer; text-align: left; font-family: inherit; transition: all 0.15s; }
-    .ws-preset:hover { border-color: #55C8E8; background: #FCFDFF; }
-    .ws-preset.active { border-color: #0E1C42; background: #EEF1F8; }
-    .ws-preset b { display: block; font-size: 14px; color: #0E1C42; margin-bottom: 3px; font-weight: 600; }
-    .ws-preset span { font-size: 12px; color: #4a5a78; line-height: 1.45; }
+    .ws-preset { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 7px; padding: 11px 13px; cursor: pointer; text-align: left; font-family: inherit; transition: all 0.15s; }
+    .ws-preset:hover { border-color: #E2C277; background: #FCFDFF; }
+    .ws-preset.active { border-color: #1F3B2D; background: #F0E6CC; }
+    .ws-preset b { display: block; font-size: 14px; color: #1F3B2D; margin-bottom: 3px; font-weight: 600; }
+    .ws-preset span { font-size: 12px; color: #5F5340; line-height: 1.45; }
 
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 12px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 12px; }
+    .widget-reset:hover { background: #FBF4DF; }
 </style>
 </head>
 <body>
 
 <div class="optima-widget" id="ws">
-    <div class="widget-kicker">&#9889; TRY IT &middot; CLASS, STATUS, PARTY</div>
+    <div class="widget-kicker"> TRY IT &middot; CLASS, STATUS, PARTY</div>
     <div class="widget-question">Weber says a person's position in society has three separate dimensions. Move each one and watch what happens.</div>
     <div class="widget-help">Marx measured stratification on a single axis: whether you own the means of production. Weber's claim is that this is one axis of three, and that the three can pull apart. Try to build a person the single-axis model cannot describe.</div>
 
@@ -95,7 +95,7 @@
     </div>
 
     <div class="ws-read">
-        <div class="ws-read-l">&#128269; WHAT THIS COMBINATION MEANS</div>
+        <div class="ws-read-l"> WHAT THIS COMBINATION MEANS</div>
         <div class="ws-shape" id="ws-shape"></div>
         <div class="ws-body" id="ws-body"></div>
         <div class="ws-verdict" id="ws-verdict"></div>

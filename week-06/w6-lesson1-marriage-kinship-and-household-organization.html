@@ -61,39 +61,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 6.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: what marriage regulates ===== */
-    .fam { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .fam-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .fam { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .fam-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .fam-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .fam-row { display: flex; align-items: stretch; gap: 10px; }
-    .fam-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 14px 15px; }
+    .fam-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 14px 15px; }
     .fam-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
     .fam-h { font-size: 15px; color: #ffffff; margin-bottom: 6px; }
     .fam-b { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
@@ -102,8 +102,8 @@
     /* ===== Visual: permitted versus practiced (Part 4) ===== */
     .pp-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 600px; margin: 6px auto 14px auto; }
     .pp-man { width: 54px; height: 54px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,0.07); border-top: 3px solid rgba(255,255,255,0.3); }
-    .pp-man.one { border-top-color: #C7922C; }
-    .pp-man.many { border-top-color: #55C8E8; }
+    .pp-man.one { border-top-color: #B8923A; }
+    .pp-man.many { border-top-color: #E2C277; }
     .pp-num { font-size: 20px; color: #ffffff; line-height: 1; }
     .pp-lab { font-size: 9px; color: rgba(255,255,255,0.55); letter-spacing: 0.4px; margin-top: 4px; }
     .pp-legend { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 14px; }
@@ -114,71 +114,71 @@
     .pp-stat-t { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.45; margin-top: 4px; }
 
     .two { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .two th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .two td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .two tr:nth-child(even) td { background: #F8FAFD; }
-    .two td:first-child { color: #0E1C42; width: 26%; }
+    .two th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .two td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .two tr:nth-child(even) td { background: #FAF4E4; }
+    .two td:first-child { color: #1F3B2D; width: 26%; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .sect { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
     .src .ed { font-family: "Segoe UI", sans-serif; font-size: 14px; color: #7a6a45; font-style: italic; background: #F5F2E8; border-radius: 5px; padding: 10px 14px; line-height: 1.55; margin-bottom: 15px; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     .oldnew { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
-    .oldnew th { background: #0E1C42; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .oldnew td { border: 1px solid #D0D9E8; padding: 9px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .oldnew tr:nth-child(even) td { background: #F8FAFD; }
-    .oldnew td:first-child { color: #0E1C42; width: 22%; }
+    .oldnew th { background: #1F3B2D; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .oldnew td { border: 1px solid #D9CBA6; padding: 9px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .oldnew tr:nth-child(even) td { background: #FAF4E4; }
+    .oldnew td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -190,65 +190,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-6" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Marriage, Kinship, and Household Organization</h1><div class="ox-sub">Lesson 6.01 &middot; Marriage, Kinship, and Religion</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 6</div>
-        <div style="font-size: 12px; color: #666;">Marriage, Kinship, and Religion</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 6.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Marriage, Kinship, and Household Organization</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Marriage, Kinship, and Religion</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -432,21 +406,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-6">3 Parts 4&ndash;6</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-before">5 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">6 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">7 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-6"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–6</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 6.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Marriage, Kinship, and Household Organization</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 6.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Marriage, Kinship, and Household Organization</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -464,72 +438,72 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Why does every known society regulate marriage, when the rules vary so widely?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Marriage feels like the most personal decision a person makes. It is also, in every society ever studied, one of the most heavily regulated. Holding both of those facts at once, rather than picking the comfortable one, is the whole task of this lesson.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Why does every known society regulate marriage, when the rules vary so widely?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Marriage feels like the most personal decision a person makes. It is also, in every society ever studied, one of the most heavily regulated. Holding both of those facts at once, rather than picking the comfortable one, is the whole task of this lesson.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct the functions anthropologists attribute to marriage as a social institution, and explain why each one is social rather than merely personal.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct the functions anthropologists attribute to marriage as a social institution, and explain why each one is social rather than merely personal.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish patrilineal from matrilineal descent and endogamy from exogamy, and distinguish what a society's marriage rules permit from what most of its members practice.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish patrilineal from matrilineal descent and endogamy from exogamy, and distinguish what a society's marriage rules permit from what most of its members practice.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> evaluate Tocqueville's claim that democratic equality changes marriage from a formal bond into an emotional one, and identify the cost he attaches to that gain.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> evaluate Tocqueville's claim that democratic equality changes marriage from a formal bond into an emotional one, and identify the cost he attaches to that gain.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; WHO COUNTS AS FAMILY?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; WHO COUNTS AS FAMILY?</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">Every known human society has some institution recognized as marriage, however different the specific rules. Before reading on: what is your best guess for why?</div>
             <div class="widget-options">
-                <button data-response="Partly right, and the most common first guess. But most marriages across human history were not primarily about romantic affection at all, so love alone cannot be what makes the institution universal. Keep reading for what anthropologists actually find in common across cases.">&#10084;&#65039; Humans fall in love and want to formalize it</button>
-                <button data-response="This is close to the anthropological consensus. A society needs some reliable way to say whose child is whose, because inheritance, legal identity, and belonging to a kin group all depend on it. Watch for this function developed below.">&#128118; It gives society a reliable way to say whose child is whose</button>
-                <button data-response="Also close to the mark. Marriage bundles two people's labor, land, and possessions into a single household economy in nearly every society on record, which is a genuinely social function and not an incidental side effect.">&#128176; It manages who owns and inherits what</button>
+                <button data-response="Partly right, and the most common first guess. But most marriages across human history were not primarily about romantic affection at all, so love alone cannot be what makes the institution universal. Keep reading for what anthropologists actually find in common across cases.">&#10084; Humans fall in love and want to formalize it</button>
+                <button data-response="This is close to the anthropological consensus. A society needs some reliable way to say whose child is whose, because inheritance, legal identity, and belonging to a kin group all depend on it. Watch for this function developed below."> It gives society a reliable way to say whose child is whose</button>
+                <button data-response="Also close to the mark. Marriage bundles two people's labor, land, and possessions into a single household economy in nearly every society on record, which is a genuinely social function and not an incidental side effect."> It manages who owns and inherits what</button>
                 <button data-response="Religious traditions certainly codify marriage, often elaborately. But codification is not the same as origin: religious rules regulate marriage rather than create the underlying social need for it, which is the deeper question this lesson is actually asking.">&#9962; Religious tradition requires it</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In 1831, when Tocqueville arrived in America, he was struck by the quality of American marriages. Compared to the arranged marriages of the French aristocracy, American marriages were freely chosen and, in his observation, genuinely affectionate. He attributed this partly to the condition of equality. In a society where no one held hereditary rank, there was less reason to marry for status and more freedom to marry for affection. He also noted, however, that the very freedom of American marriage placed an unusual moral burden on women, who were expected to be simultaneously free choosers and guardians of domestic virtue in a way that older, more structured arrangements had not required.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In 1831, when Tocqueville arrived in America, he was struck by the quality of American marriages. Compared to the arranged marriages of the French aristocracy, American marriages were freely chosen and, in his observation, genuinely affectionate. He attributed this partly to the condition of equality. In a society where no one held hereditary rank, there was less reason to marry for status and more freedom to marry for affection. He also noted, however, that the very freedom of American marriage placed an unusual moral burden on women, who were expected to be simultaneously free choosers and guardians of domestic virtue in a way that older, more structured arrangements had not required.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Tocqueville's observation points to a basic sociological truth. The form that marriage takes in any society reflects and reinforces that society's broader values and structures. Marriage is never merely a private arrangement between two individuals; it is a social institution that manages property, establishes kinship, determines inheritance, and organizes the care of children in ways that affect the entire community. To understand a society's marriage practices is to understand something fundamental about how it organizes power, love, and obligation. You will read Tocqueville's own account of this shift in the reading in this lesson, from <em>Democracy in America</em> II.3, Chapters VIII to X.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Tocqueville's observation points to a basic sociological truth. The form that marriage takes in any society reflects and reinforces that society's broader values and structures. Marriage is never merely a private arrangement between two individuals; it is a social institution that manages property, establishes kinship, determines inheritance, and organizes the care of children in ways that affect the entire community. To understand a society's marriage practices is to understand something fundamental about how it organizes power, love, and obligation. You will read Tocqueville's own account of this shift in the reading in this lesson, from <em>Democracy in America</em> II.3, Chapters VIII to X.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; KEY TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; KEY TERMS</div>
         <div class="key-terms">
             <dl style="margin: 0;">
-                <dt style="font-size: 17px; color: #0E1C42; margin-bottom: 4px;">Marriage</dt>
-                <dd style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0 0 14px 0;">A socially recognized and legally or ritually sanctioned union between persons that establishes rights and obligations regarding sexual access, reproduction, domestic labor, property, and the parentage of children. Every known society has some form of marriage institution.</dd>
-                <dt style="font-size: 17px; color: #0E1C42; margin-bottom: 4px;">Monogamy</dt>
-                <dd style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0 0 14px 0;">From the Greek <em>monos</em> (one) and <em>gamos</em> (marriage). Marriage between one man and one woman at a time. Required by law in most modern states, and the most common form of marriage in practice even in most societies whose rules permit other forms.</dd>
-                <dt style="font-size: 17px; color: #0E1C42; margin-bottom: 4px;">Polygamy</dt>
-                <dd style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0 0 14px 0;">From the Greek <em>polys</em> (many) and <em>gamos</em>. Marriage to more than one spouse at a time. Polygyny (one husband, multiple wives) is permitted by the rules of most societies in the anthropological record, though practiced by a minority of men even where it is allowed (Part 4). Polyandry (one wife, multiple husbands) is rare but documented, and often involves brothers marrying the same wife.</dd>
-                <dt style="font-size: 17px; color: #0E1C42; margin-bottom: 4px;">Endogamy / Exogamy</dt>
-                <dd style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0 0 14px 0;">Endogamy requires marriage within a defined group (clan, caste, religion, ethnicity); exogamy requires marriage outside the group. Both serve to regulate social boundaries and manage alliances between groups.</dd>
-                <dt style="font-size: 17px; color: #0E1C42; margin-bottom: 4px;">Patrilineal / Matrilineal</dt>
-                <dd style="font-size: 16px; color: #1a2340; line-height: 1.6; margin: 0;">Systems of descent and inheritance traced through the father's line (patrilineal) or the mother's line (matrilineal). Which line matters determines who is kin to whom and what is inherited by whom.</dd>
+                <dt style="font-size: 17px; color: #1F3B2D; margin-bottom: 4px;">Marriage</dt>
+                <dd style="font-size: 16px; color: #1E1A16; line-height: 1.6; margin: 0 0 14px 0;">A socially recognized and legally or ritually sanctioned union between persons that establishes rights and obligations regarding sexual access, reproduction, domestic labor, property, and the parentage of children. Every known society has some form of marriage institution.</dd>
+                <dt style="font-size: 17px; color: #1F3B2D; margin-bottom: 4px;">Monogamy</dt>
+                <dd style="font-size: 16px; color: #1E1A16; line-height: 1.6; margin: 0 0 14px 0;">From the Greek <em>monos</em> (one) and <em>gamos</em> (marriage). Marriage between one man and one woman at a time. Required by law in most modern states, and the most common form of marriage in practice even in most societies whose rules permit other forms.</dd>
+                <dt style="font-size: 17px; color: #1F3B2D; margin-bottom: 4px;">Polygamy</dt>
+                <dd style="font-size: 16px; color: #1E1A16; line-height: 1.6; margin: 0 0 14px 0;">From the Greek <em>polys</em> (many) and <em>gamos</em>. Marriage to more than one spouse at a time. Polygyny (one husband, multiple wives) is permitted by the rules of most societies in the anthropological record, though practiced by a minority of men even where it is allowed (Part 4). Polyandry (one wife, multiple husbands) is rare but documented, and often involves brothers marrying the same wife.</dd>
+                <dt style="font-size: 17px; color: #1F3B2D; margin-bottom: 4px;">Endogamy / Exogamy</dt>
+                <dd style="font-size: 16px; color: #1E1A16; line-height: 1.6; margin: 0 0 14px 0;">Endogamy requires marriage within a defined group (clan, caste, religion, ethnicity); exogamy requires marriage outside the group. Both serve to regulate social boundaries and manage alliances between groups.</dd>
+                <dt style="font-size: 17px; color: #1F3B2D; margin-bottom: 4px;">Patrilineal / Matrilineal</dt>
+                <dd style="font-size: 16px; color: #1E1A16; line-height: 1.6; margin: 0;">Systems of descent and inheritance traced through the father's line (patrilineal) or the mother's line (matrilineal). Which line matters determines who is kin to whom and what is inherited by whom.</dd>
             </dl>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; THE SOCIAL FUNCTIONS OF MARRIAGE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; THE SOCIAL FUNCTIONS OF MARRIAGE</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="fam">
@@ -560,20 +534,21 @@
             <div class="fam-note">The first three functions appear almost everywhere. The fourth is real, but its priority is historically recent, which is worth remembering before the reading in this lesson.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Anthropologists identify several recurring functions that marriage institutions perform. The regulation of sexual access is the most basic: by specifying who may have sexual relations with whom, marriage prevents the sexual competition that would otherwise threaten social order. The determination of parentage is closely related: in societies where inheritance, succession, and social identity depend on knowing one's father and mother, marriage provides the institutional framework for establishing legally recognized parentage. The pooling of resources and labor is a third function: married households are, in most societies, economic as well as affective units, and the division of labor between spouses reflects and reinforces broader social structures.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Anthropologists identify several recurring functions that marriage institutions perform. The regulation of sexual access is the most basic: by specifying who may have sexual relations with whom, marriage prevents the sexual competition that would otherwise threaten social order. The determination of parentage is closely related: in societies where inheritance, succession, and social identity depend on knowing one's father and mother, marriage provides the institutional framework for establishing legally recognized parentage. The pooling of resources and labor is a third function: married households are, in most societies, economic as well as affective units, and the division of labor between spouses reflects and reinforces broader social structures.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The emotional and companionate functions of marriage have been differently weighted at different periods. In pre-modern Europe, marriage among the nobility was primarily a political and economic arrangement between families; affection might follow, or might not, but it was not the primary purpose. Among the urban middle classes of the nineteenth century, the Romantic conception of marriage as a union of souls became increasingly influential, eventually producing the modern Western ideal of companionate marriage in which emotional compatibility is the primary criterion for partner selection.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The emotional and companionate functions of marriage have been differently weighted at different periods. In pre-modern Europe, marriage among the nobility was primarily a political and economic arrangement between families; affection might follow, or might not, but it was not the primary purpose. Among the urban middle classes of the nineteenth century, the Romantic conception of marriage as a union of souls became increasingly influential, eventually producing the modern Western ideal of companionate marriage in which emotional compatibility is the primary criterion for partner selection.</p>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w6_reading-2" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>"Endogamy" requires marriage:</span></div><div class="ox-opts"><button data-ok="1">Within the defined social group</button><button>Outside the defined social group</button><button>Before a certain age</button><button>With approval of civil authorities</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w6_reading-5" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>A "matrilineal" descent system traces inheritance and descent through:</span></div><div class="ox-opts"><button data-ok="1">The mother's line</button><button>The father's line</button><button>Both lines equally</button><button>The line determined by the dominant partner</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w6_reading-6" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>In pre-modern European noble marriages, what was the primary purpose of marriage?</span></div><div class="ox-opts"><button>Emotional compatibility and romantic love</button><button>Religious requirement</button><button data-ok="1">Political and economic arrangement between families</button><button>Personal happiness of the individuals involved</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-6">
 <!-- Tab Parts 4-6 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; WHICH FORM IS MOST COMMON?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; WHICH FORM IS MOST COMMON?</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Ask which form of marriage has been most common across human history and a quick answer offers itself: polygyny. The anthropological record supports that answer up to a point. George Murdock's <em>Ethnographic Atlas</em>, a coded record of more than 1,200 societies (Murdock et al., <em>World Cultures</em> 10, 1999), is the standard reference. A widely cited tally of it counts 186 societies as monogamous, 453 as permitting occasional polygyny, 588 as practicing polygyny more frequently, and 4 as polyandrous. Roughly 85 percent of the societies on record allow a man more than one wife.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Ask which form of marriage has been most common across human history and a quick answer offers itself: polygyny. The anthropological record supports that answer up to a point. George Murdock's <em>Ethnographic Atlas</em>, a coded record of more than 1,200 societies (Murdock et al., <em>World Cultures</em> 10, 1999), is the standard reference. A widely cited tally of it counts 186 societies as monogamous, 453 as permitting occasional polygyny, 588 as practicing polygyny more frequently, and 4 as polyandrous. Roughly 85 percent of the societies on record allow a man more than one wife.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">That tally answers a narrower question than it first appears to. It records what each society's rules permit, not what most of its members do. A rule allowing several wives does not supply them. Men and women are born in roughly equal numbers, so every man with two wives leaves another man with none, and polygyny in practice is confined to men of unusual wealth or standing. Henrich, Boyd, and Richerson report that among tropical African foraging peoples whose rules permit polygyny, the share of polygynous marriages runs from 3 to 20 percent (<em>The Puzzle of Monogamous Marriage</em>, 2012, section 3). Even where polygyny is allowed, most marriages are between one husband and one wife. "Most societies permit polygyny" and "most marriages are polygynous" are different claims, and the record supports only the first.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">That tally answers a narrower question than it first appears to. It records what each society's rules permit, not what most of its members do. A rule allowing several wives does not supply them. Men and women are born in roughly equal numbers, so every man with two wives leaves another man with none, and polygyny in practice is confined to men of unusual wealth or standing. Henrich, Boyd, and Richerson report that among tropical African foraging peoples whose rules permit polygyny, the share of polygynous marriages runs from 3 to 20 percent (<em>The Puzzle of Monogamous Marriage</em>, 2012, section 3). Even where polygyny is allowed, most marriages are between one husband and one wife. "Most societies permit polygyny" and "most marriages are polygynous" are different claims, and the record supports only the first.</p>
 
         <!-- ===== VISUAL: permitted versus practiced ===== -->
         <div class="fam">
@@ -602,8 +577,8 @@
                 <div class="pp-man"><div class="pp-num">0</div><div class="pp-lab">NONE</div></div>
             </div>
             <div class="pp-legend">
-                <span><span class="pp-sw" style="background: #55C8E8;"></span>Two or more wives: 5 men</span>
-                <span><span class="pp-sw" style="background: #C7922C;"></span>One wife: 7 men</span>
+                <span><span class="pp-sw" style="background: #E2C277;"></span>Two or more wives: 5 men</span>
+                <span><span class="pp-sw" style="background: #B8923A;"></span>One wife: 7 men</span>
                 <span><span class="pp-sw" style="background: rgba(255,255,255,0.3);"></span>No wife: 8 men</span>
             </div>
             <div class="pp-stats">
@@ -614,33 +589,33 @@
             <div class="fam-note">Counted by marriages, monogamy is still the most common form in this society. Counted by men, two in five are excluded. Both counts describe the same rules.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The distinction matters for more than accuracy. In the example above, most marriages remain monogamous, yet a moderate degree of polygyny leaves two men in five with no possibility of marrying. Henrich, Boyd, and Richerson review cross-national, historical, and longitudinal evidence that large pools of unmarried low-status men are associated with higher rates of crime and violence, and they concede that the cross-sectional data alone cannot prove that being unmarried causes crime, since men who are less likely to commit crimes may also be more likely to marry. The longitudinal studies they cite, which follow the same men through married and unmarried periods of their lives, are what carry the causal claim.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">The distinction matters for more than accuracy. In the example above, most marriages remain monogamous, yet a moderate degree of polygyny leaves two men in five with no possibility of marrying. Henrich, Boyd, and Richerson review cross-national, historical, and longitudinal evidence that large pools of unmarried low-status men are associated with higher rates of crime and violence, and they concede that the cross-sectional data alone cannot prove that being unmarried causes crime, since men who are less likely to commit crimes may also be more likely to marry. The longitudinal studies they cite, which follow the same men through married and unmarried periods of their lives, are what carry the causal claim.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Their conclusion is that societies enforcing monogamy by norm or law keep that pool small, and that this group-level advantage explains why monogamous marriage, rare in the record, spread with the growth of large and complex societies. They trace the roots of the modern form to classical Greece and Rome and note that laws prohibiting polygyny arrived in Japan in 1880, China in 1953, India in 1955, and Nepal in 1963. The 15 percent of societies with monogamous marriage fall into two groups: small societies in marginal environments with little difference in status among men, and some of the largest and most successful ancient states, which imposed monogamy by law. A reader who wants to test the argument should ask what it would predict about a society that permits polygyny but in which almost no one practices it, and whether the evidence reviewed can tell that case apart from a strictly monogamous one.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Their conclusion is that societies enforcing monogamy by norm or law keep that pool small, and that this group-level advantage explains why monogamous marriage, rare in the record, spread with the growth of large and complex societies. They trace the roots of the modern form to classical Greece and Rome and note that laws prohibiting polygyny arrived in Japan in 1880, China in 1953, India in 1955, and Nepal in 1963. The 15 percent of societies with monogamous marriage fall into two groups: small societies in marginal environments with little difference in status among men, and some of the largest and most successful ancient states, which imposed monogamy by law. A reader who wants to test the argument should ask what it would predict about a society that permits polygyny but in which almost no one practices it, and whether the evidence reviewed can tell that case apart from a strictly monogamous one.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; KINSHIP BEYOND THE HOUSEHOLD</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; KINSHIP BEYOND THE HOUSEHOLD</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Marriage creates not just a new household but a new web of kinship: in-laws, extended family, and the network of obligations and privileges that come with them. Kinship systems vary enormously in their scope, their obligations, and their rules. In societies organized around clans or lineages, kinship extends to hundreds or thousands of people who share a common ancestor and owe each other significant mutual obligations. In modern individualistic societies, kinship obligations are largely confined to the nuclear family and close relatives.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Marriage creates not just a new household but a new web of kinship: in-laws, extended family, and the network of obligations and privileges that come with them. Kinship systems vary enormously in their scope, their obligations, and their rules. In societies organized around clans or lineages, kinship extends to hundreds or thousands of people who share a common ancestor and owe each other significant mutual obligations. In modern individualistic societies, kinship obligations are largely confined to the nuclear family and close relatives.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">The sociological significance of kinship extends beyond personal obligation. Kinship systems are, among other things, systems for organizing economic life (who inherits, who works together, who can claim support in times of need), political life (who can hold office, who speaks for the group), and religious life (who participates in ancestor rituals, who is spiritually connected to whom). To study kinship is to study the infrastructure of social life in all of its dimensions.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">The sociological significance of kinship extends beyond personal obligation. Kinship systems are, among other things, systems for organizing economic life (who inherits, who works together, who can claim support in times of need), political life (who can hold office, who speaks for the group), and religious life (who participates in ancestor rituals, who is spiritually connected to whom). To study kinship is to study the infrastructure of social life in all of its dimensions.</p>
         <!-- CASE IN POINT id=6-01-american-family | Tocqueville, Democracy in America II.3.8 to 10 -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; THE AMERICAN FAMILY OF THE 1830s</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Tocqueville&rsquo;s report on American kinship begins with an absence: &ldquo;In America the family, in the Roman and aristocratic signification of the word, does not exist.&rdquo; Paternal authority ends early. &ldquo;In America there is, strictly speaking, no adolescence: at the close of boyhood the man appears, and begins to trace out his own path.&rdquo; Daughters are raised to the same independence: &ldquo;Long before an American girl arrives at the age of marriage, her emancipation from maternal control begins.&rdquo; Then the pattern reverses at the wedding: &ldquo;In America the independence of woman is irrevocably lost in the bonds of matrimony.&rdquo;</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">He ties every one of these observations to the condition of equality rather than to American character. The family he describes is the Roman and aristocratic family with its extended lineage and lifelong paternal authority subtracted, and he treats that subtraction as a consequence of the wider social structure. His evidence is his own travel and conversation; the text gives no figures.</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Tocqueville, <em>Democracy in America</em> II.3.8 to 10 (1840), trans. Henry Reeve (public domain).</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; THE AMERICAN FAMILY OF THE 1830s</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Tocqueville&rsquo;s report on American kinship begins with an absence: &ldquo;In America the family, in the Roman and aristocratic signification of the word, does not exist.&rdquo; Paternal authority ends early. &ldquo;In America there is, strictly speaking, no adolescence: at the close of boyhood the man appears, and begins to trace out his own path.&rdquo; Daughters are raised to the same independence: &ldquo;Long before an American girl arrives at the age of marriage, her emancipation from maternal control begins.&rdquo; Then the pattern reverses at the wedding: &ldquo;In America the independence of woman is irrevocably lost in the bonds of matrimony.&rdquo;</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">He ties every one of these observations to the condition of equality rather than to American character. The family he describes is the Roman and aristocratic family with its extended lineage and lifelong paternal authority subtracted, and he treats that subtraction as a consequence of the wider social structure. His evidence is his own travel and conversation; the text gives no figures.</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Tocqueville, <em>Democracy in America</em> II.3.8 to 10 (1840), trans. Henry Reeve (public domain).</div>
         </div>
         <!-- /CASE IN POINT id=6-01-american-family -->
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 6 &middot; WHAT THIS EXPLANATION LEAVES OUT</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 6 &middot; WHAT THIS EXPLANATION LEAVES OUT</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Explaining marriage by the functions it performs is useful, and it is also vulnerable to a real objection. If you explain an arrangement by the social function it serves, you can end up sounding as though you have justified it, including the parts of it that were unjust. Ancient property law that treated a wife as her husband's dependent performed a function too, in the narrow sense that it organized inheritance predictably. A functional explanation on its own cannot tell you whether an arrangement was fair to the people living inside it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Explaining marriage by the functions it performs is useful, and it is also vulnerable to a real objection. If you explain an arrangement by the social function it serves, you can end up sounding as though you have justified it, including the parts of it that were unjust. Ancient property law that treated a wife as her husband's dependent performed a function too, in the narrow sense that it organized inheritance predictably. A functional explanation on its own cannot tell you whether an arrangement was fair to the people living inside it.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A functionalist sociologist has an answer, and it is worth stating precisely rather than dismissing the objection. The claim was never that a function makes an arrangement good. The claim is narrower: that an arrangement persisting across history and across unrelated cultures is unlikely to be arbitrary, and the function it performs is part of any honest explanation of why it persisted. That a marriage system regulated property in ways that disadvantaged women is a separate, and answerable, question of justice. Sociology can show what an institution does without settling whether it should keep doing it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">A functionalist sociologist has an answer, and it is worth stating precisely rather than dismissing the objection. The claim was never that a function makes an arrangement good. The claim is narrower: that an arrangement persisting across history and across unrelated cultures is unlikely to be arbitrary, and the function it performs is part of any honest explanation of why it persisted. That a marriage system regulated property in ways that disadvantaged women is a separate, and answerable, question of justice. Sociology can show what an institution does without settling whether it should keep doing it.</p>
 
         <table class="two">
             <tr><th></th><th>Aristocratic family bond</th><th>Democratic family bond</th></tr>
@@ -648,18 +623,19 @@
             <tr><td>Father's authority</td><td>Political as well as natural. He rules by right, not only by affection.</td><td>Natural only. His advice carries weight; his command may not.</td></tr>
             <tr><td>What Tocqueville expects</td><td>Correct, ceremonious, cold correspondence between fathers and sons.</td><td>Confidence and familiarity, at the cost of formal deference.</td></tr>
         </table>
-        <p style="font-size: 15px; color: #4a5a78; line-height: 1.6; margin: 10px 0 0 0;">Notice that Tocqueville does not simply mourn the aristocratic column or celebrate the democratic one. Decide for yourself, before the reading in this lesson, which trade looks like a net gain to you.</p>
+        <p style="font-size: 15px; color: #5F5340; line-height: 1.6; margin: 10px 0 0 0;">Notice that Tocqueville does not simply mourn the aristocratic column or celebrate the democratic one. Decide for yourself, before the reading in this lesson, which trade looks like a net gain to you.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook, name one arrangement in your own family or community that looks like a s"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above, name one arrangement in your own family or community that looks like a straightforward personal choice but is actually doing one of the four functions above. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above, name one arrangement in your own family or community that looks like a straightforward personal choice but is actually doing one of the four functions above. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 There is no single right answer here, but a useful test is the one Durkheim would apply: would this arrangement have looked different if you had grown up in a different family, or is it something almost every family around you also does, in roughly the same way? An arrangement that varies wildly from household to household is closer to a personal choice. An arrangement that looks strikingly similar across many households you did not grow up in is doing social work, whatever it feels like from the inside.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w6_reading-1" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>What observation about American marriage struck Tocqueville as distinctive when he visited in 1831?</span></div><div class="ox-opts"><button>Americans married younger than Europeans</button><button>Americans had higher divorce rates than Europeans</button><button data-ok="1">American marriages were freely chosen and genuinely affectionate rather than arranged for status</button><button>American women had fewer rights in marriage than European women</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w6_reading-3" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>Murdock's <em>Ethnographic Atlas</em> finds that roughly 85 percent of the societies on record permit polygyny. Which conclusion does the lesson draw from that figure?</span></div><div class="ox-opts"><button>Most marriages in those societies are polygynous</button><button>Monogamy is a recent Western invention with no earlier history</button><button>Polyandry must be nearly as common as polygyny</button><button data-ok="1">Most societies permit polygyny, but most marriages, even in those societies, are between one husband and one wife</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w6_reading-4" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>Which of the following is NOT identified as a social function of marriage in the lesson?</span></div><div class="ox-opts"><button>Regulation of sexual access</button><button data-ok="1">Ensuring economic equality between partners</button><button>Determination of parentage</button><button>Pooling of resources and labor</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w6_reading-7" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>What is the sociological significance of kinship systems beyond personal obligation?</span></div><div class="ox-opts"><button>They serve only emotional and psychological functions</button><button data-ok="1">They organize economic, political, and religious life across societies</button><button>They exist only in pre-modern societies</button><button>They are primarily legal fictions maintained by the state</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w6_reading-8" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>According to the argument the lesson presents from Henrich, Boyd, and Richerson, what is the main social cost of widespread polygyny in a large, complex society?</span></div><div class="ox-opts"><button>It lowers a society's birth rate below the replacement level</button><button>It removes any regulation of sexual access within the household</button><button>It makes legally recognized parentage impossible to establish</button><button data-ok="1">It leaves many low-status men unable to marry, a condition linked to higher crime and instability</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -671,21 +647,21 @@
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 6A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Kindred, Marriage, and the Democratic Family</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 6A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Kindred, Marriage, and the Democratic Family</div>
         <div style="font-size: 16px; color: #444;">Tocqueville, <em>Democracy in America</em>, Volume II, Part III, Chapters VIII&ndash;X. Translated by Henry Reeve.</div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHERE THIS FITS</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">This lesson claims that democratic equality changes marriage and family life from a formal, legal bond into an emotional, personal one. This is Tocqueville making that case himself, with the specific evidence he saw: fathers, sons, and the two very different lives of an unmarried and a married American woman.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHERE THIS FITS</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">This lesson claims that democratic equality changes marriage and family life from a formal, legal bond into an emotional, personal one. This is Tocqueville making that case himself, with the specific evidence he saw: fathers, sons, and the two very different lives of an unmarried and a married American woman.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; WHY YOU ARE READING THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville is comparing two family systems he has personally observed: the aristocratic family of the France he grew up in, and the democratic family he found in America. Watch how he treats the comparison. He does not simply prefer one to the other; he names a specific loss alongside each specific gain.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">The contrast he draws in the opening chapter is worth holding on to before you read the excerpt.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHY YOU ARE READING THIS</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville is comparing two family systems he has personally observed: the aristocratic family of the France he grew up in, and the democratic family he found in America. Watch how he treats the comparison. He does not simply prefer one to the other; he names a specific loss alongside each specific gain.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">The contrast he draws in the opening chapter is worth holding on to before you read the excerpt.</p>
 
         <table class="oldnew">
             <tr><th></th><th>Aristocratic family</th><th>Democratic family</th></tr>
@@ -693,11 +669,11 @@
             <tr><td>Correspondence</td><td>"Correct, ceremonious, stiff," with little warmth reaching the page.</td><td>"Mingled freedom, familiarity, and affection."</td></tr>
             <tr><td>What is gained</td><td>Formal continuity across generations.</td><td>Intimacy and confidence between father and son.</td></tr>
         </table>
-        <p style="font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 10px 0 0 0;">Tocqueville states his own summary of the whole chapter in one sentence near the end. Watch for it.</p>
+        <p style="font-size: 16px; color: #5F5340; line-height: 1.6; margin: 10px 0 0 0;">Tocqueville states his own summary of the whole chapter in one sentence near the end. Watch for it.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
         <ol class="q-list">
             <li>How does Tocqueville say democracy changes the relationship between fathers and sons? What does equality do to paternal authority?</li>
             <li>Tocqueville's account of American women is complex: he sees them as constrained in some ways and as exercising genuine moral influence in others. What is his argument?</li>
@@ -760,31 +736,31 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>How does Tocqueville say democracy changes the relationship between fathers and sons? What does equality do to paternal authority?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Tocqueville's account of American women is complex: he sees them as constrained in some ways and as exercising genuine moral influence in others. What is his argument?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Tocqueville contrasts the aristocratic family, in which ties are formal and legal, with the democratic family, in which ties are emotional and personal. Which type does he think produces stronger bonds, and why?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>What concern does Tocqueville express about the long-term effects of democratic equality on family bonds? Does this concern seem relevant today?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Answer question 1 in its box above first, then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Answer question 1 in its box above first, then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Tocqueville's mechanism runs through a change in what kind of authority the father holds, not through any change in how much either side loves the other. Under aristocracy the father's command carries a political right as well as a natural one: society itself recognizes only him, and governs the household through him. Democracy removes the political layer and leaves only the natural one. The father becomes, in his phrase, only "a member of the community, older and richer than his sons," and his advice now works by being genuinely useful rather than by carrying institutional backing. The son does not win his freedom by a struggle, because there was no political authority left to fight; he simply arrives at manhood and takes up what both sides already expected. Notice what this costs the father: obedience becomes optional, resting entirely on the quality of the relationship rather than on any office he holds.
             </div>
         </details>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Answer question 4 in its box above, then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Answer question 4 in its box above, then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Read closely and you will notice this chapter does not actually voice much concern at all. Tocqueville states plainly that he is "inclined to believe that man individually is a gainer" from the change, and his closing summary treats the loosening of social ties and the tightening of natural ones as a trade he can state without alarm. That is worth sitting with rather than smoothing over: not every Tocqueville chapter on democracy ends in a warning, and this is one of the more affirmative ones in the whole book. His real worry about the long-term erosion of social bonds under equality is argued elsewhere, most sharply in the chapter on the new despotism (<em>Democracy in America</em> II.4.6), where the danger is not the family growing warmer but the wider world of civic association growing colder as people retreat into exactly the small, affectionate family circle this chapter describes approvingly. Read together, the two chapters are not contradictory. The family Tocqueville praises here is the same private refuge whose growth he worries about there. A stronger, warmer household and a weaker public life can be the same social change, seen from two different rooms.
             </div>
         </details>
@@ -794,19 +770,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Why does every known society regulate marriage, when the rules vary so widely?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Marriage looks like the most private decision a person makes, and in every documented society it is also one of the most regulated. Both things are true at once, and the regulation is not evidence against the feeling. It is evidence that even the most intimate human bonds carry social weight: property, descent, obligation, and the shape of the next generation all run through the household.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Marriage looks like the most private decision a person makes, and in every documented society it is also one of the most regulated. Both things are true at once, and the regulation is not evidence against the feeling. It is evidence that even the most intimate human bonds carry social weight: property, descent, obligation, and the shape of the next generation all run through the household.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -815,8 +791,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 6.01 &middot; Marriage, Kinship, and Household Organization</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -867,13 +843,16 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-06-w6-lesson1-marriage-kinship-and-household-organization", "title": "Lesson 6.01 · Marriage, Kinship, and Household Organization", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-06-w6-lesson1-marriage-kinship-and-household-organization", "title": "Lesson 6.01 · Marriage, Kinship, and Household Organization", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-06-w6-lesson1-marriage-kinship-and-household-organization", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-6": {"place": "The Seminar Table", "label": "Parts 4–6", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.5.1","role":"teach"},{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"tx","code":"113.46(c)(12)(A)","role":"assess"},{"fw":"al","code":"9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"tab-parts-1-3":{"hash":"84c7fff5d854","tags":[{"fw":"fl","code":"SS.912.S.5.1","role":"teach"}]},"part-key-terms":{"hash":"9c2f231e4db0","tags":[{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"}]},"function-2":{"hash":"eeae8c6d6b85","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"}]},"none":{"hash":"718df28e252e","tags":[{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"}]},"tab-read":{"hash":"c4ae88c81485","tags":[{"fw":"al","code":"9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"the-wifes-stricter-bonds":{"hash":"cf2f56f75e1b","tags":[{"fw":"tx","code":"113.46(c)(12)(A)","role":"teach"}]},"your-answers":{"hash":"56853d9f4158","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"assess"},{"fw":"tx","code":"113.46(c)(12)(A)","role":"assess"}]},"your-response":{"hash":"885d3eaf96de","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.5.1","role":"teach"},{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"tx","code":"113.46(c)(12)(A)","role":"assess"},{"fw":"al","code":"9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"tab-parts-1-3":{"hash":"b0b022c19863","tags":[{"fw":"fl","code":"SS.912.S.5.1","role":"teach"}]},"part-key-terms":{"hash":"387d78829ee5","tags":[{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"}]},"function-2":{"hash":"3871c5304460","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"}]},"none":{"hash":"1e5dd915c145","tags":[{"fw":"tx","code":"113.46(c)(13)(B)","role":"teach"}]},"tab-read":{"hash":"c4ae88c81485","tags":[{"fw":"al","code":"9","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"the-wifes-stricter-bonds":{"hash":"cf2f56f75e1b","tags":[{"fw":"tx","code":"113.46(c)(12)(A)","role":"teach"}]},"your-answers":{"hash":"6277d33503bb","tags":[{"fw":"tx","code":"113.46(c)(13)(A)","role":"assess"},{"fw":"tx","code":"113.46(c)(12)(A)","role":"assess"}]},"your-response":{"hash":"2856d3056b15","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

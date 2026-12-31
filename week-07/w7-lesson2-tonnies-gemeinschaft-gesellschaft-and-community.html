@@ -56,125 +56,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 7.02</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; min-width: 120px; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: three thinkers, one diagnosis ===== */
-    .tri { background: #0E1C42; border-radius: 10px; padding: 24px 26px 22px 26px; margin: 4px 0 18px 0; }
-    .tri-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .tri { background: #1F3B2D; border-radius: 10px; padding: 24px 26px 22px 26px; margin: 4px 0 18px 0; }
+    .tri-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .tri-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 18px; font-style: italic; }
     .tri-table { width: 100%; border-collapse: collapse; }
-    .tri-table th { font-size: 11px; letter-spacing: 0.4px; color: #55C8E8; text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.2); font-weight: normal; }
+    .tri-table th { font-size: 11px; letter-spacing: 0.4px; color: #E2C277; text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.2); font-weight: normal; }
     .tri-table td { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.5; padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); vertical-align: top; }
     .tri-table td:first-child, .tri-table th:first-child { color: #E0B562; font-size: 11px; letter-spacing: 0.4px; width: 15%; }
     .tri-note { margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
 
-    .kt { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
-    .kt-t { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
-    .kt-d { font-size: 16px; color: #1a2340; line-height: 1.55; }
+    .kt { background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
+    .kt-t { font-size: 16px; color: #1F3B2D; margin-bottom: 4px; }
+    .kt-d { font-size: 16px; color: #1E1A16; line-height: 1.55; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
-    .card { background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .lab { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
+    .card { background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .lab { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
     .p:last-child { margin-bottom: 0; }
     .step { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px 0; }
     .step > div:last-child { flex: 1; min-width: 0; }
-    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-h { font-size: 19px; color: #0E1C42; margin: 3px 0 8px 0; }
-    .step-h small { font-size: 13px; color: #6b7a99; margin-left: 6px; }
-    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1a2340; }
-    .cr b { flex: 0 0 96px; color: #1B6A94; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
+    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-h { font-size: 19px; color: #1F3B2D; margin: 3px 0 8px 0; }
+    .step-h small { font-size: 13px; color: #5F5340; margin-left: 6px; }
+    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1E1A16; }
+    .cr b { flex: 0 0 96px; color: #6B1F2A; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
     .cr span { flex: 1; min-width: 0; }
 
-    .flow { background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
-    .flow-t { font-size: 12px; color: #0E1C42; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
+    .flow { background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
+    .flow-t { font-size: 12px; color: #1F3B2D; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
     .fr { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
-    .fb { flex: 1 1 150px; min-width: 150px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
-    .fb em { display: block; color: #55C8E8; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .fb.gold { background: #C7922C; }
+    .fb { flex: 1 1 150px; min-width: 150px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
+    .fb em { display: block; color: #E2C277; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fb.gold { background: #B8923A; }
     .fb.gold em { color: #FFF3D6; }
-    .fb.soft { background: #E8F6FB; color: #0E1C42; border: 1px solid #C5DCE5; }
-    .fb.soft em { color: #1B6A94; }
-    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #0E1C42; font-size: 20px; }
-    .rowlab { font-size: 11px; letter-spacing: 0.5px; color: #6b7a99; margin: 4px 0 6px 0; }
-    .fnote { font-size: 13px; color: #4a5a78; line-height: 1.5; text-align: center; margin-top: 6px; }
+    .fb.soft { background: #FFFCF3; color: #1F3B2D; border: 1px solid #D9CBA6; }
+    .fb.soft em { color: #6B1F2A; }
+    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #1F3B2D; font-size: 20px; }
+    .rowlab { font-size: 11px; letter-spacing: 0.5px; color: #5F5340; margin: 4px 0 6px 0; }
+    .fnote { font-size: 13px; color: #5F5340; line-height: 1.5; text-align: center; margin-top: 6px; }
     .pair { display: flex; gap: 16px; flex-wrap: wrap; margin: 18px 0 22px 0; }
     .pair figure { flex: 1 1 300px; margin: 0; text-align: center; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -186,65 +186,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Tönnies: Gemeinschaft, Gesellschaft, and Community</h1><div class="ox-sub">Lesson 7.02 &middot; Education and Tönnies on Community</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 7</div>
-        <div style="font-size: 12px; color: #666;">Education and T&ouml;nnies on Community</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 7.02</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Gemeinschaft, Gesellschaft, and Community</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Education and T&ouml;nnies on Community</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -428,21 +402,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-context">5 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">6 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">7 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 7.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">T&ouml;nnies: Gemeinschaft, Gesellschaft, and Community</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 7.02</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">T&ouml;nnies: Gemeinschaft, Gesellschaft, and Community</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -460,105 +434,105 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">A neighbor who owes you a debt neither of you could ever repay, or a stranger who owes you nothing once the invoice clears: which one is your community actually made of?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Ferdinand T&ouml;nnies thought modern life was trading the first for the second on a massive scale, and he was not at all sure it was a good trade. Durkheim offers a version of this argument. Today gives it a second vocabulary, and asks whether the two are really saying the same thing.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">A neighbor who owes you a debt neither of you could ever repay, or a stranger who owes you nothing once the invoice clears: which one is your community actually made of?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Ferdinand T&ouml;nnies thought modern life was trading the first for the second on a massive scale, and he was not at all sure it was a good trade. Durkheim offers a version of this argument. Today gives it a second vocabulary, and asks whether the two are really saying the same thing.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish Gemeinschaft and natural will (<em>Wesenwille</em>) from Gesellschaft and rational will (<em>K&uuml;rwille</em>), and classify an unfamiliar relationship using the pair.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish Gemeinschaft and natural will (<em>Wesenwille</em>) from Gesellschaft and rational will (<em>K&uuml;rwille</em>), and classify an unfamiliar relationship using the pair.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> compare T&ouml;nnies's distinction with Durkheim's mechanical and organic solidarity, and evaluate whether the two pairings cut the same way or diverge.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> compare T&ouml;nnies's distinction with Durkheim's mechanical and organic solidarity, and evaluate whether the two pairings cut the same way or diverge.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> evaluate whether T&ouml;nnies's account of loss is an empirical claim, a normative one, or both, using his own account of Gemeinschaft's restrictiveness as evidence.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> evaluate whether T&ouml;nnies's account of loss is an empirical claim, a normative one, or both, using his own account of Gemeinschaft's restrictiveness as evidence.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE VILLAGE AND THE CITY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE VILLAGE AND THE CITY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Ferdinand T&ouml;nnies was born in 1855 in the duchy of Schleswig, in a rural farming community on the border of Germany and Denmark. He studied philosophy and social science in the great German universities, eventually settling in Kiel. He watched, across his career, the transformation of Germany from a predominantly rural, agricultural society into an urban, industrial one, the same transformation that Durkheim observed in France, Simmel in Berlin, and that Tocqueville had anticipated in America. Like all of them, T&ouml;nnies asked what was lost in this transformation and what, if anything, could be preserved or recovered.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Ferdinand T&ouml;nnies was born in 1855 in the duchy of Schleswig, in a rural farming community on the border of Germany and Denmark. He studied philosophy and social science in the great German universities, eventually settling in Kiel. He watched, across his career, the transformation of Germany from a predominantly rural, agricultural society into an urban, industrial one, the same transformation that Durkheim observed in France, Simmel in Berlin, and that Tocqueville had anticipated in America. Like all of them, T&ouml;nnies asked what was lost in this transformation and what, if anything, could be preserved or recovered.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">His answer, published in 1887 as <em>Community and Society</em> (<em>Gemeinschaft und Gesellschaft</em>), distinguishes two fundamental forms of social life that he believed were in conflict. Gemeinschaft, the German word for community, refers to forms of social organization based on personal bonds, shared tradition, and organic unity. Gesellschaft, the German word for society or association, refers to forms of social organization based on contract, rational calculation, and impersonal exchange. T&ouml;nnies believed that modernity was systematically replacing the first with the second, and that the costs of this replacement were not being adequately counted.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">His answer, published in 1887 as <em>Community and Society</em> (<em>Gemeinschaft und Gesellschaft</em>), distinguishes two fundamental forms of social life that he believed were in conflict. Gemeinschaft, the German word for community, refers to forms of social organization based on personal bonds, shared tradition, and organic unity. Gesellschaft, the German word for society or association, refers to forms of social organization based on contract, rational calculation, and impersonal exchange. T&ouml;nnies believed that modernity was systematically replacing the first with the second, and that the costs of this replacement were not being adequately counted.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE TERMS</div>
 
         <div class="kt"><div class="kt-t">Gemeinschaft</div><div class="kt-d">German for "community." A form of social life based on personal bonds, shared tradition, mutual obligation, and a sense of organic unity. The paradigm cases are the family, the village, and the religious congregation.</div></div>
         <div class="kt"><div class="kt-t">Gesellschaft</div><div class="kt-d">German for "society" or "association." A form of social life based on rational calculation, contractual exchange, and impersonal relationships. The paradigm cases are the corporation, the state bureaucracy, and the modern city.</div></div>
         <div class="kt"><div class="kt-t">Natural Will (<em>Wesenwille</em>)</div><div class="kt-d">T&ouml;nnies's term for the will that operates in Gemeinschaft: intuitive, habitual, oriented toward relationships and shared life as ends in themselves.</div></div>
         <div class="kt"><div class="kt-t">Rational Will (<em>K&uuml;rwille</em>)</div><div class="kt-d">T&ouml;nnies's term for the will that operates in Gesellschaft: calculating, purposive, treating relationships as means toward individual ends.</div></div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 14px 0 6px 0;">Each of these four terms connects to Durkheim's account of solidarity. Tap each card to check your translation, then write all four pairings in your notebook before continuing.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 14px 0 6px 0;">Each of these four terms connects to Durkheim's account of solidarity. Tap each card to check your translation, then write all four pairings in your notebook before continuing.</p>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO TRANSLATE</div>
+            <div class="widget-kicker"> TAP TO TRANSLATE</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Gemeinschaft</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Gemeinschaft</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Durkheim's <strong>mechanical solidarity</strong>: cohesion built on likeness and a strong collective conscience. T&ouml;nnies is describing a close cousin of the bond Durkheim describes, from a different starting question.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO TRANSLATE</div>
+            <div class="widget-kicker"> TAP TO TRANSLATE</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Gesellschaft</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Gesellschaft</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Durkheim's <strong>organic solidarity</strong>: cohesion built on differentiation and interdependence. Watch the difference in tone: Durkheim treats this shift as a genuine, workable form of cohesion with a manageable pathology (anomie). T&ouml;nnies treats it more starkly as a loss.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO TRANSLATE</div>
+            <div class="widget-kicker"> TAP TO TRANSLATE</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Natural will (<em>Wesenwille</em>)</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Natural will (<em>Wesenwille</em>)</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">The disposition underneath Gemeinschaft: acting from habit, feeling, and inherited relationship, treating people and place as ends in themselves rather than instruments. Durkheim has no exact equivalent term; this is T&ouml;nnies working at the level of psychology rather than social structure.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO TRANSLATE</div>
+            <div class="widget-kicker"> TAP TO TRANSLATE</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Rational will (<em>K&uuml;rwille</em>)</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Rational will (<em>K&uuml;rwille</em>)</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">The disposition underneath Gesellschaft: calculating means toward a separately chosen end, evaluating even a relationship by what it is good for. The word's root refers to choosing or selecting, not to reason in the abstract.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; TWO WORLDS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; TWO WORLDS</div>
 
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 0 0 8px 0;">Gemeinschaft: the world we came from</h3>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In a Gemeinschaft, relationships are personal, particular, and total. You do not merely work alongside your neighbor, you know her family, share her festivals, owe her help at harvest time, and receive it in return. Your identity is inseparable from your place in the community: you are someone's child, someone's spouse, someone's neighbor, a member of a particular guild, a parishioner of a particular church. The obligations that come with these identities are not chosen; they are given with the social position itself. To be born in a village is to inherit a set of obligations and a set of claims that were in place before you arrived.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 16px 0;">This is both the strength and the limitation of Gemeinschaft. Its strength is that it provides individuals with a dense web of mutual support, a clear sense of identity, and a moral framework that does not need to be constantly renegotiated. Its limitation is that it is also restrictive: the individual who does not fit the community's expectations faces powerful constraints on her freedom. Gemeinschaft produces solidarity at the cost of individual difference.</p>
+        <h3 style="font-size: 20px; color: #1F3B2D; margin: 0 0 8px 0;">Gemeinschaft: the world we came from</h3>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In a Gemeinschaft, relationships are personal, particular, and total. You do not merely work alongside your neighbor, you know her family, share her festivals, owe her help at harvest time, and receive it in return. Your identity is inseparable from your place in the community: you are someone's child, someone's spouse, someone's neighbor, a member of a particular guild, a parishioner of a particular church. The obligations that come with these identities are not chosen; they are given with the social position itself. To be born in a village is to inherit a set of obligations and a set of claims that were in place before you arrived.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 16px 0;">This is both the strength and the limitation of Gemeinschaft. Its strength is that it provides individuals with a dense web of mutual support, a clear sense of identity, and a moral framework that does not need to be constantly renegotiated. Its limitation is that it is also restrictive: the individual who does not fit the community's expectations faces powerful constraints on her freedom. Gemeinschaft produces solidarity at the cost of individual difference.</p>
 
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 0 0 8px 0;">Gesellschaft: the world we are building</h3>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Gesellschaft is the social form of modernity. In a Gesellschaft, relationships are contractual, impersonal, and partial. You employ a plumber not because he is your cousin or your neighbor but because he has the relevant skill and will perform the work for an agreed price. When the work is done, the relationship is complete. You do not owe him your harvest-time help; he does not owe you his. The relationship is fully specified by the contract and extinguished when the contract is fulfilled.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The advantage of Gesellschaft is freedom: individuals are not bound by inherited obligations; they can choose their associations, their occupations, their partners, and their beliefs to an unprecedented degree. The disadvantage is the thinness of the bonds it creates. Contractual relationships are by definition instrumental: they exist to serve a purpose, and they do not create the kind of ongoing mutual obligation and shared life that Gemeinschaft produces. The result, T&ouml;nnies feared, is a society of individuals who are technically free but effectively isolated.</p>
+        <h3 style="font-size: 20px; color: #1F3B2D; margin: 0 0 8px 0;">Gesellschaft: the world we are building</h3>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Gesellschaft is the social form of modernity. In a Gesellschaft, relationships are contractual, impersonal, and partial. You employ a plumber not because he is your cousin or your neighbor but because he has the relevant skill and will perform the work for an agreed price. When the work is done, the relationship is complete. You do not owe him your harvest-time help; he does not owe you his. The relationship is fully specified by the contract and extinguished when the contract is fulfilled.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The advantage of Gesellschaft is freedom: individuals are not bound by inherited obligations; they can choose their associations, their occupations, their partners, and their beliefs to an unprecedented degree. The disadvantage is the thinness of the bonds it creates. Contractual relationships are by definition instrumental: they exist to serve a purpose, and they do not create the kind of ongoing mutual obligation and shared life that Gemeinschaft produces. The result, T&ouml;nnies feared, is a society of individuals who are technically free but effectively isolated.</p>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; THREE THINKERS, ONE DIAGNOSIS, THREE VOCABULARIES</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; THREE THINKERS, ONE DIAGNOSIS, THREE VOCABULARIES</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">T&ouml;nnies's distinction maps closely onto concepts in Durkheim and Tocqueville. Three writers, working in three countries within about sixty years of each other, converged on strikingly similar diagnoses using three different vocabularies.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">T&ouml;nnies's distinction maps closely onto concepts in Durkheim and Tocqueville. Three writers, working in three countries within about sixty years of each other, converged on strikingly similar diagnoses using three different vocabularies.</p>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="tri">
@@ -588,16 +562,16 @@
             <div class="tri-note">Three thinkers converging this closely, from three different starting questions, is itself evidence worth weighing. Either all three were responding accurately to one real transformation, or European intellectual life in this period shared one very powerful assumption strongly enough to shape three independent inquiries the same way. Both possibilities are worth taking seriously, and the reading in this lesson will not settle which one is correct.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">T&ouml;nnies's analysis anticipates the questions Nisbet and Putnam raise. The Gemeinschaft and Gesellschaft distinction is one of the most durable analytical tools in sociological thinking.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">T&ouml;nnies's analysis anticipates the questions Nisbet and Putnam raise. The Gemeinschaft and Gesellschaft distinction is one of the most durable analytical tools in sociological thinking.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; WHERE DOES THIS RELATIONSHIP SIT?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; WHERE DOES THIS RELATIONSHIP SIT?</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Before deciding whether T&ouml;nnies is right to worry, practice the distinction on cases that resist a clean answer. Place each relationship on the spectrum from purely Gemeinschaft to purely Gesellschaft.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">Before deciding whether T&ouml;nnies is right to worry, practice the distinction on cases that resist a clean answer. Place each relationship on the spectrum from purely Gemeinschaft to purely Gesellschaft.</p>
 
         <div class="optima-widget ow-scale">
-            <div class="widget-kicker">&#9889; PLACE IT ON THE SPECTRUM</div>
+            <div class="widget-kicker"> PLACE IT ON THE SPECTRUM</div>
             <div class="widget-question">Judge each relationship by what actually binds the parties, not by how the relationship began.</div>
 
             <div class="widget-row" data-correct="0" data-fb="Purely Gemeinschaft. T&ouml;nnies opens his own account of community with exactly this relationship: a bond rooted in birth and instinct before either party has made a single choice." data-hint="Has either party chosen anything here, or entered into any agreement at all?">
@@ -639,11 +613,11 @@
         </div>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook: is Tönnies making an empirical claim, a normative one, or both? Then ope"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 16px 0 0 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above: is T&ouml;nnies making an empirical claim, a normative one, or both? Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 16px 0 0 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above: is T&ouml;nnies making an empirical claim, a normative one, or both? Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Both, and the honors move is to keep them separate rather than let one smuggle in the other. The empirical claim is that Gesellschaft has been genuinely displacing Gemeinschaft across modern history, which is a claim evidence could confirm or refute. The normative claim is that this is a loss rather than a trade, which is a value judgment the evidence alone cannot settle. T&ouml;nnies himself supplies the best objection to his own normative claim without meaning to: he is honest that Gemeinschaft is <em>restrictive</em>, that the person who does not fit the community's expectations faces real constraints on her freedom. A defender of Gesellschaft can take that admission and run with it, arguing that what T&ouml;nnies calls a loss of community is, for anyone who did not fit their village's mold, better described as a gain in freedom. Notice this is exactly the tension Durkheim handles differently: he treats the same historical shift as basically successful, purchased at the price of a manageable pathology, anomie, rather than as a straightforward loss. The reading in this lesson and its fourth guide question ask you to decide whose account survives the comparison better.
             </div>
         </details>
@@ -659,19 +633,19 @@
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 7B</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Gemeinschaft, Gesellschaft, and the Two Wills</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 7B</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Gemeinschaft, Gesellschaft, and the Two Wills</div>
         <div style="font-size: 16px; color: #444;">T&ouml;nnies, <em>Gemeinschaft und Gesellschaft</em> (<em>Community and Society</em>), Book I &sect;&sect;1&ndash;5 and Book II &sect;1 (1887)</div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #2196D0; background: #E8F6FB;">
-        <div class="lab" style="color: #1B6A94;">&#128161; CONTEXT</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">T&ouml;nnies grew up on a farm in Schleswig and wrote this book in his early thirties, as Germany was turning from a country of villages into one of cities and factories. Book I builds two concepts, first Gemeinschaft and then Gesellschaft. Book II asks what kind of human will stands underneath each. The two forms are pure concepts, not descriptions of real groups: every actual family, firm, or town mixes them.</div>
+    <div class="card" style="border-left: 5px solid #6B1F2A; background: #FFFCF3;">
+        <div class="lab" style="color: #6B1F2A;"> CONTEXT</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">T&ouml;nnies grew up on a farm in Schleswig and wrote this book in his early thirties, as Germany was turning from a country of villages into one of cities and factories. Book I builds two concepts, first Gemeinschaft and then Gesellschaft. Book II asks what kind of human will stands underneath each. The two forms are pure concepts, not descriptions of real groups: every actual family, firm, or town mixes them.</div>
     </div>
 
     <div class="card">
-        <div class="lab">&#128202; THE ARGUMENT AT A GLANCE</div>
+        <div class="lab"> THE ARGUMENT AT A GLANCE</div>
         <div class="flow">
             <div class="flow-t">TWO KINDS OF WILL, TWO KINDS OF BOND</div>
             <div class="rowlab">BOOK I: WHERE GEMEINSCHAFT GROWS</div>
@@ -699,7 +673,7 @@
 <section class="obl-panel" data-obl-panel="r-argument">
 <!-- Tab The argument -->
     <div class="card">
-        <div class="lab">&#128214; THE ARGUMENT, SECTION BY SECTION</div>
+        <div class="lab"> THE ARGUMENT, SECTION BY SECTION</div>
 
         <div class="step"><div class="step-n">1</div><div>
             <div class="step-h">Community begins as unity, not agreement <small>Book I &sect;1</small></div>
@@ -721,8 +695,8 @@
         </div></div>
 
         <div class="pair">
-            <figure data-pd="w07-bruegel-harvesters.jpg"><img src="../media/w07-bruegel-harvesters.jpg" alt="Painting of a wheat harvest: villagers cut and bundle grain while a group eats a shared meal under a tree, with the village church and houses behind them" style="max-width: 100%; max-height: 340px; width: auto; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Gemeinschaft of place: one village working its fields and sharing its meal. <span style="font-size: 12px; color: #6b7a99;">Pieter Bruegel the Elder, 1565. Public domain, via Wikimedia Commons.</span></figcaption></figure>
-            <figure data-pd="w07-degas-stock-exchange.jpg"><img src="../media/w07-degas-stock-exchange.jpg" alt="Pastel of men in top hats at the Paris stock exchange; one leans in to speak privately into another's ear while a third holds out a slip of paper" style="max-width: 100%; max-height: 340px; width: auto; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Gesellschaft: men joined only by a deal, each pursuing his own end. <span style="font-size: 12px; color: #6b7a99;">Edgar Degas, 1878&ndash;1879. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+            <figure data-pd="w07-bruegel-harvesters.jpg"><img src="../media/w07-bruegel-harvesters.jpg" alt="Painting of a wheat harvest: villagers cut and bundle grain while a group eats a shared meal under a tree, with the village church and houses behind them" style="max-width: 100%; max-height: 340px; width: auto; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Gemeinschaft of place: one village working its fields and sharing its meal. <span style="font-size: 12px; color: #5F5340;">Pieter Bruegel the Elder, 1565. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+            <figure data-pd="w07-degas-stock-exchange.jpg"><img src="../media/w07-degas-stock-exchange.jpg" alt="Pastel of men in top hats at the Paris stock exchange; one leans in to speak privately into another's ear while a third holds out a slip of paper" style="max-width: 100%; max-height: 340px; width: auto; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Gesellschaft: men joined only by a deal, each pursuing his own end. <span style="font-size: 12px; color: #5F5340;">Edgar Degas, 1878&ndash;1879. Public domain, via Wikimedia Commons.</span></figcaption></figure>
         </div>
 
         <div class="step"><div class="step-n">4</div><div>
@@ -747,7 +721,7 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9878;&#65039; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
+        <div class="lab">&#9878; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
         <div class="cr"><b>GIVEN / MADE</b><span>Gemeinschaft is found already in place at birth. Gesellschaft is constructed by agreement.</span></div>
         <div class="cr"><b>WESENWILLE / K&Uuml;RWILLE</b><span>A will that includes thinking versus a thinking that produces a will.</span></div>
         <div class="cr"><b>PAST / FUTURE</b><span>Natural will is explained by habit and memory. Rational will is explained by the goal it aims at.</span></div>
@@ -756,7 +730,7 @@
         <div class="cr"><b>TYPE / ERA</b><span>The pair names pure forms. Modern societies run mostly on Gesellschaft but still contain families and friendships.</span></div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #C7922C;">
+    <div class="card" style="border-left: 5px solid #B8923A;">
         <div class="lab">&#10067; THE STRONGEST OBJECTION</div>
         <p class="p">Natural is not the same as good. T&ouml;nnies&rsquo;s own account of marriage admits that a primal bond can begin as domination, and this lesson notes that Gemeinschaft presses hard on anyone who does not fit. If the bonds that grow from birth and habit can carry subjugation, then the move from Gemeinschaft to Gesellschaft is not simply a loss. For many people, a contract they can enter and leave is a release.</p>
         <p class="p">A second objection comes from Durkheim. Interdependence among different people is a real form of solidarity, not a counterfeit of the old one. T&ouml;nnies can reply that Durkheim answers what still holds society together, not what has been lost, but the reply concedes that his own verdict of loss is a value judgment layered on top of the analysis.</p>
@@ -765,8 +739,8 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top: 3px solid #0E1C42;">
-        <div class="lab">&#127919; FOUR QUESTIONS</div>
+    <div class="card" style="border-top: 3px solid #1F3B2D;">
+        <div class="lab"> FOUR QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Distinguish natural will (<em>Wesenwille</em>) from rational will (<em>K&uuml;rwille</em>). Give one example of each operating in a social relationship.</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Why is the family the paradigm case of Gemeinschaft? Is it because the family bond is the strongest, or because it is the least chosen?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Is T&ouml;nnies&rsquo;s account of Gesellschaft purely a description of loss, or does it allow genuine goods in contractual, impersonal relationships? Support the answer from the argument above.</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
@@ -774,22 +748,22 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9999;&#65039; AFTER THE QUESTIONS</div>
+        <div class="lab"> AFTER THE QUESTIONS</div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 3: does Gesellschaft bring any goods?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 3: does Gesellschaft bring any goods?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Yes, and a fair reading credits T&ouml;nnies with seeing them: freedom from inherited obligation, and the ability to choose associations, occupations, and beliefs that members of a Gemeinschaft could not. Notice how the argument frames those goods, though. Rational will is a construction of thought, and its unity is artificial; natural will is a living whole. On that framing, the goods of Gesellschaft look like compensations for a loss rather than achievements worth wanting for their own sake.
             </div>
         </details>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 4: how would T&ouml;nnies answer Durkheim?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 4: how would T&ouml;nnies answer Durkheim?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Calling the shift a transformation hides what happened. Natural will and rational will are not two settings on one dial; they differ in kind, because they relate will and thought in opposite ways. A society that trades one for the other has not converted community into a new form of community. It has replaced it with something that resembles community only from a distance, held together by contract rather than by shared life. Durkheim answers a real question, what still holds society together, but not T&ouml;nnies&rsquo;s question, what was lost. Whether that means T&ouml;nnies wins the exchange or the two are talking past each other is a judgment for you to make.
             </div>
         </details>
@@ -799,19 +773,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">A neighbor who owes you a debt neither of you could ever repay, or a stranger who owes you nothing once the invoice clears: which one is your community actually made of?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You now hold a second vocabulary for a diagnosis Durkheim also addressed, and you have seen where the two vocabularies line up and where they quietly disagree. Durkheim and T&ouml;nnies are not saying identical things in different languages. One thinks the modern trade was worth making. The other is not sure it was a trade at all, rather than simply a loss. Holding that disagreement open, instead of collapsing it into agreement for the sake of tidiness, is exactly the kind of work sociology asks of you.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">You now hold a second vocabulary for a diagnosis Durkheim also addressed, and you have seen where the two vocabularies line up and where they quietly disagree. Durkheim and T&ouml;nnies are not saying identical things in different languages. One thinks the modern trade was worth making. The other is not sure it was a trade at all, rather than simply a loss. Holding that disagreement open, instead of collapsing it into agreement for the sake of tidiness, is exactly the kind of work sociology asks of you.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -820,8 +794,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 7.02 &middot; T&ouml;nnies: Gemeinschaft, Gesellschaft, and Community</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -872,12 +846,15 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-07-w7-lesson2-tonnies-gemeinschaft-gesellschaft-and-community", "title": "Lesson 7.02 · Tönnies: Gemeinschaft, Gesellschaft, and Community", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-07-w7-lesson2-tonnies-gemeinschaft-gesellschaft-and-community", "title": "Lesson 7.02 · Tönnies: Gemeinschaft, Gesellschaft, and Community", "grading": {"points": 5, "checks": 5}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-07-w7-lesson2-tonnies-gemeinschaft-gesellschaft-and-community", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}],"blocks":{"gesellschaft-the-world-we-are-building":{"hash":"f957657698d8","tags":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"}]},"tab-parts-4-5":{"hash":"c5300bba36ce","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"text-study-b":{"hash":"c0962dcf5c74","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"tab-the-argument":{"hash":"6b8e9ad0f0d0","tags":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"}]},"four-questions":{"hash":"866572a3714b","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"your-response":{"hash":"65174e1df6c0","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}],"blocks":{"gesellschaft-the-world-we-are-building":{"hash":"f957657698d8","tags":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"}]},"tab-parts-4-5":{"hash":"8886546d6a47","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"text-study-b":{"hash":"c1824cd1512e","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"tab-the-argument":{"hash":"539a9837188d","tags":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"}]},"four-questions":{"hash":"391d56605ba9","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"your-response":{"hash":"64696599b55c","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

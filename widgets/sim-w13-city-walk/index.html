@@ -20,45 +20,45 @@
 <title>Sociology &middot; A Walk Through the City</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#1a2340;font-size:16px;line-height:1.5}
-.optima-widget{background:#F4F9FC;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:18px 20px;max-width:960px;margin:0 auto}
-.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:6px}
-.setup{font-size:17px;color:#0E1C42;margin:0 0 12px}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#FFFCF3;color:#1E1A16;font-size:16px;line-height:1.5}
+.optima-widget{background:#FFFCF3;border:1px solid #D9CBA6;border-left:5px solid #6B1F2A;border-radius:8px;padding:18px 20px;max-width:960px;margin:0 auto}
+.widget-kicker{font-size:12px;color:#6B1F2A;letter-spacing:.4px;margin-bottom:6px}
+.setup{font-size:17px;color:#1F3B2D;margin:0 0 12px}
 .route{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
-.r{border:1.5px solid #D0D9E8;background:#fff;border-radius:6px;padding:4px;text-align:center;font-size:13px;line-height:1.3}
-.r.now{border-color:#C7922C;background:#FDF6E6;font-weight:600}
-.r.done{background:#EEF1F8;border-color:#0E1C42}
-.street{background:#fff;border:1px solid #D0D9E8;border-radius:8px;padding:10px 12px}
+.r{border:1.5px solid #D9CBA6;background:#FFFCF3;border-radius:6px;padding:4px;text-align:center;font-size:13px;line-height:1.3}
+.r.now{border-color:#B8923A;background:#FDF6E6;font-weight:600}
+.r.done{background:#F0E6CC;border-color:#1F3B2D}
+.street{background:#FFFCF3;border:1px solid #D9CBA6;border-radius:8px;padding:10px 12px}
 .houses{display:flex;gap:6px;margin-bottom:8px}
-.h{flex:1;background:#0E1C42;color:#fff;border-radius:8px 8px 0 0;font-size:13px;text-align:center;padding:12px 3px 6px;line-height:1.25;min-width:0}
-.crowd{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:#EEF1F8;border-radius:0 0 6px 6px;padding:8px;min-height:104px}
-.p{width:18px;height:28px;border-radius:9px 9px 3px 3px;border:1.5px solid #9AA8C4;background:#fff}
-.p.in{background:#2196D0;border-color:#0E1C42}
-.key{font-size:14px;color:#4a5a78;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.h{flex:1;background:#1F3B2D;color:#fff;border-radius:8px 8px 0 0;font-size:13px;text-align:center;padding:12px 3px 6px;line-height:1.25;min-width:0}
+.crowd{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:#F0E6CC;border-radius:0 0 6px 6px;padding:8px;min-height:104px}
+.p{width:18px;height:28px;border-radius:9px 9px 3px 3px;border:1.5px solid #9AA8C4;background:#FFFCF3}
+.p.in{background:#6B1F2A;border-color:#1F3B2D}
+.key{font-size:14px;color:#5F5340;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px}
 .key i{display:inline-block;width:11px;height:14px;border-radius:5px 5px 2px 2px;border:1.5px solid #9AA8C4;margin-right:5px;vertical-align:-2px}
-.key i.in{background:#2196D0;border-color:#0E1C42}
+.key i.in{background:#6B1F2A;border-color:#1F3B2D}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
-.panel{background:#fff;border:1px solid #D0D9E8;border-radius:8px;padding:12px 14px}
-.scene{margin:0 0 10px;color:#0E1C42;font-size:17px}
-label{display:block;font-weight:600;color:#0E1C42;font-size:15px}
-input[type=range]{width:100%;accent-color:#2196D0;height:30px}
-.ends{display:flex;justify-content:space-between;font-size:13px;color:#4a5a78}
-.go{display:block;width:100%;margin-top:8px;font:inherit;font-size:15px;font-weight:600;background:#FDF6E6;border:1.5px solid #C7922C;border-radius:7px;padding:8px;cursor:pointer;color:#1a2340}
-button:focus-visible,input:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
+.panel{background:#FFFCF3;border:1px solid #D9CBA6;border-radius:8px;padding:12px 14px}
+.scene{margin:0 0 10px;color:#1F3B2D;font-size:17px}
+label{display:block;font-weight:600;color:#1F3B2D;font-size:15px}
+input[type=range]{width:100%;accent-color:#6B1F2A;height:30px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#5F5340}
+.go{display:block;width:100%;margin-top:8px;font:inherit;font-size:15px;font-weight:600;background:#FDF6E6;border:1.5px solid #B8923A;border-radius:7px;padding:8px;cursor:pointer;color:#1E1A16}
+button:focus-visible,input:focus-visible{outline:3px solid #B8923A;outline-offset:2px}
 .meter{margin-bottom:9px}
 .mh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
-.bar{height:11px;background:#EEF1F8;border-radius:6px;overflow:hidden;margin-top:3px}
-.bar div{height:100%;background:#2196D0;transition:width .35s}
-.read{background:#fff;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:12px 16px;margin-top:12px;min-height:130px}
-.read h3{margin:0 0 6px;font-size:18px;color:#0E1C42}
+.bar{height:11px;background:#F0E6CC;border-radius:6px;overflow:hidden;margin-top:3px}
+.bar div{height:100%;background:#6B1F2A;transition:width .35s}
+.read{background:#FFFCF3;border:1px solid #D9CBA6;border-top:3px solid #B8923A;border-radius:8px;padding:12px 16px;margin-top:12px;min-height:130px}
+.read h3{margin:0 0 6px;font-size:18px;color:#1F3B2D}
 .read p{margin:0}
-.widget-reset{background:#fff;border:1px solid #C7922C;color:#7a5a12;border-radius:6px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px}
+.widget-reset{background:#FFFCF3;border:1px solid #B8923A;color:#7a5a12;border-radius:6px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px}
 @media(max-width:700px){.optima-widget{padding:14px 12px}.cols{grid-template-columns:1fr}.r{font-size:12px;padding:3px 1px}.h{font-size:12px}.p{width:14px;height:23px}.crowd{gap:4px}}
 </style>
 </head>
 <body>
 <div class="optima-widget">
-  <div class="widget-kicker">&#127961; SIMULATION &middot; A WALK THROUGH THE CITY</div>
+  <div class="widget-kicker"> SIMULATION &middot; A WALK THROUGH THE CITY</div>
   <p class="setup">You have just moved from a village of six hundred, where you knew nearly everyone, to a great city. Walk home. At each block, set how much of the people and noise you take in.</p>
   <div class="route" id="route"></div>
   <div class="street">

@@ -29,41 +29,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 9.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the Quarter 1 arc ===== */
-    .qarc { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .qarc-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .qarc { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .qarc-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .qarc-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .qarc-row { display: flex; align-items: stretch; gap: 9px; }
-    .qarc-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 13px 13px; }
+    .qarc-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 13px 13px; }
     .qarc-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
     .qarc-h { font-size: 14px; color: #ffffff; margin-bottom: 5px; }
     .qarc-b { font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.5; }
@@ -73,7 +73,7 @@
 
     .kterms { background: #FCFCF8; border: 1px solid #E3DFD2; border-radius: 8px; padding: 18px 22px; margin: 4px 0 16px 0; }
     .kterms dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin: 0; }
-    .kterms dt { font-size: 15px; color: #0E1C42; margin-bottom: 3px; }
+    .kterms dt { font-size: 15px; color: #1F3B2D; margin-bottom: 3px; }
     .kterms dd { font-size: 14px; color: #4a4030; line-height: 1.5; margin: 0; }
     @media (max-width: 640px) { .kterms dl { grid-template-columns: 1fr; } }
 
@@ -81,61 +81,61 @@
     .flipgrid2 .optima-widget { margin: 0; padding: 14px 16px; }
     @media (max-width: 700px) { .flipgrid2 { grid-template-columns: 1fr; } }
     .qlist { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .qlist li { background: #F4F6FA; border-left: 4px solid #55C8E8; border-radius: 6px; padding: 10px 14px; font-size: 16px; color: #0E1C42; line-height: 1.5; }
+    .qlist li { background: #F6EFDD; border-left: 4px solid #E2C277; border-radius: 6px; padding: 10px 14px; font-size: 16px; color: #1F3B2D; line-height: 1.5; }
     @media (max-width: 700px) { .qlist { grid-template-columns: 1fr; } }
 
     /* ===== Bridge visual: Quarter 1 to Quarter 2 ===== */
-    .bridge { background: #0E1C42; border-radius: 10px; padding: 24px 26px 20px 26px; margin: 4px 0 18px 0; }
-    .bridge-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 18px; }
+    .bridge { background: #1F3B2D; border-radius: 10px; padding: 24px 26px 20px 26px; margin: 4px 0 18px 0; }
+    .bridge-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 18px; }
     .bridge-head { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 8px; margin-bottom: 8px; }
     .bridge-head div { font-size: 11px; letter-spacing: 0.5px; text-align: center; }
     .bridge-row { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 8px; align-items: stretch; margin-bottom: 10px; }
-    .bridge-l { background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 12px 14px; font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.5; }
-    .bridge-r { background: rgba(199,146,44,0.14); border-top: 3px solid #C7922C; border-radius: 7px; padding: 12px 14px; font-size: 14px; color: #ffffff; line-height: 1.5; }
+    .bridge-l { background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 12px 14px; font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.5; }
+    .bridge-r { background: rgba(199,146,44,0.14); border-top: 3px solid #B8923A; border-radius: 7px; padding: 12px 14px; font-size: 14px; color: #ffffff; line-height: 1.5; }
     .bridge-a { color: rgba(255,255,255,0.45); font-size: 22px; display: flex; align-items: center; justify-content: center; }
     .bridge-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16); }
-    .bridge-pill { border: 1.5px solid #C7922C; color: #ffffff; border-radius: 20px; padding: 6px 18px; font-size: 13px; letter-spacing: 0.6px; }
+    .bridge-pill { border: 1.5px solid #B8923A; color: #ffffff; border-radius: 20px; padding: 6px 18px; font-size: 13px; letter-spacing: 0.6px; }
     @media (max-width: 700px) { .bridge-head { display: none; } .bridge-row { grid-template-columns: 1fr; } .bridge-a { transform: rotate(90deg); height: 20px; } }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -147,65 +147,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-2" data-ox-tabs="parts-1-2 parts-3-4" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="respond" data-ox-tabs="respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Quarter 1 Recap: From Social Bonds to Social Institutions</h1><div class="ox-sub">Lesson 9.01 &middot; Quarter 1 Recap and the Origins of Political Authority</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Module 9</div>
-        <div style="font-size: 12px; color: #666;">Quarter 1 Recap and the Origins of Political Authority</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 9.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Quarter 1 Recap: From Social Bonds to Social Institutions</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Quarter 1 Recap and the Origins of Political Authority</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -389,17 +363,17 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-2">2 Parts 1&ndash;2</button>
-    <button class="obl-tab" data-obl-tab="parts-3-4">3 Parts 3&ndash;4</button>
-    <button class="obl-tab" data-obl-tab="respond">4 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-2"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–2</button>
+    <button class="obl-tab" data-obl-tab="parts-3-4"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 3–4</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 9.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Quarter 1 Recap: From Social Bonds to Social Institutions</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 9.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Quarter 1 Recap: From Social Bonds to Social Institutions</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -417,33 +391,33 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Eleven thinkers, one question. What has been established so far, and what does it leave open?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Aristotle through Putnam, across twenty-three centuries, argued about what holds a person to the people around her and what happens when that hold weakens. The next question is who governs the bonds that remain.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Eleven thinkers, one question. What has been established so far, and what does it leave open?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Aristotle through Putnam, across twenty-three centuries, argued about what holds a person to the people around her and what happens when that hold weakens. The next question is who governs the bonds that remain.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct the single question that runs from Aristotle through Putnam, and state where each thinker enters the argument.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct the single question that runs from Aristotle through Putnam, and state where each thinker enters the argument.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> apply one of these thinkers' concepts to a scenario I have not seen before, and distinguish it from a near-neighbor concept a careless reader would confuse it with.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> apply one of these thinkers' concepts to a scenario I have not seen before, and distinguish it from a near-neighbor concept a careless reader would confuse it with.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain what the question of authority adds to the framework these thinkers have built.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain what the question of authority adds to the framework these thinkers have built.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-2">
 <!-- Tab Parts 1-2 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE QUESTION THAT CONNECTS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE QUESTION THAT CONNECTS</div>
         <!-- ===== CORE VISUAL ===== -->
         <div class="qarc">
             <div class="qarc-title">THE ARC OF THE ARGUMENT</div>
@@ -477,7 +451,7 @@
                     <div class="qarc-t">Institutions under pressure</div>
                 </div>
                 <div class="qarc-arrow">&#8594;</div>
-                <div class="qarc-box" style="border-top-color:#C7922C;">
+                <div class="qarc-box" style="border-top-color:#B8923A;">
                     <div class="qarc-n">THE OPEN QUESTION</div>
                     <div class="qarc-h">Who holds authority over the bonds that remain?</div>
                     <div class="qarc-b">Government, law, and legitimate authority, then the institutions of modern life.</div>
@@ -496,53 +470,53 @@
 
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; WHO ARGUED WHAT</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; WHO ARGUED WHAT</div>
         <div class="flipgrid2">
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Aristotle</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Aristotle</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Gave the argument its foundational claim, that human beings are social animals who cannot fully flourish outside a political community.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
             </div>
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Hobbes</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Hobbes</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Challenged Aristotle directly: without an external constraint, he argued, social life dissolves into a war of every man against every man.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
             </div>
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Tocqueville</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Tocqueville</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Traced equality of conditions forward to individualism and then to soft despotism, and located the remedy in voluntary association.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
             </div>
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Durkheim</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Durkheim</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Established, against every intuition, that society is a reality with its own forces and its own forms of solidarity, not just an agreement among individuals.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
             </div>
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Simmel</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Simmel</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Explored the texture of modern life rather than its structure: the blase attitude, the money economy, the figure of the stranger.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
             </div>
             <div class="optima-widget">
-                <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+                <div class="widget-kicker"> TAP TO REVEAL</div>
                 <div class="ow-flip" tabindex="0">
-                    <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Nisbet and Putnam</div>
+                    <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Nisbet and Putnam</div>
                     <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Writing a half-century apart, both documented the decline of the intermediate institutions between individual and state, and the costs of that decline for democracy and personal meaning.</div>
                 </div>
                 <button class="widget-reset">Reset</button>
@@ -553,10 +527,10 @@
 
 <section class="obl-panel" data-obl-panel="parts-3-4">
 <!-- Tab Parts 3-4 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; APPLY THE CONCEPTS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; APPLY THE CONCEPTS</div>
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHICH CONCEPT IS THIS?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHICH CONCEPT IS THIS?</div>
             <div class="widget-question">Each scenario is new. Decide which concept it illustrates.</div>
 
             <div class="widget-row" data-correct="2" data-fb="Bridging social capital, in Putnam's sense. It connects people across lines of difference rather than reinforcing bonds among people who already resemble one another, which is what bonding capital does." data-hint="Ask whether the tie connects people who are alike or people who are different from one another. That distinction is exactly what separates Putnam's two kinds of capital.">
@@ -591,11 +565,11 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; THE NEXT QUESTION</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; THE NEXT QUESTION</div>
         <div class="bridge">
             <div class="bridge-title">FROM SOCIAL BONDS TO INSTITUTIONS</div>
-            <div class="bridge-head"><div style="color:#55C8E8;">WHAT IS ESTABLISHED</div><div></div><div style="color:#C7922C;">WHAT REMAINS TO ASK</div></div>
+            <div class="bridge-head"><div style="color:#E2C277;">WHAT IS ESTABLISHED</div><div></div><div style="color:#B8923A;">WHAT REMAINS TO ASK</div></div>
             <div class="bridge-row">
                 <div class="bridge-l">Society is a real force that constrains the individual through social facts (Durkheim).</div>
                 <div class="bridge-a">&#8594;</div>
@@ -613,21 +587,21 @@
             </div>
             <div class="bridge-pills"><span class="bridge-pill">INSTITUTIONS</span><span class="bridge-pill">AUTHORITY</span><span class="bridge-pill">MODERNITY</span></div>
         </div>
-<figure data-pd="w09-bastille-houel.jpg" style="margin: 18px 0 20px 0; text-align: center;"><img src="../media/w09-bastille-houel.jpg" alt="Watercolor of the Bastille in Paris on 14 July 1789, its two round towers wreathed in smoke, with a crowd and soldiers in the courtyard below and a building burning at right." style="max-width: 100%; width: 760px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">The storming of the Bastille, 14 July 1789: a claim to rightful rule collapses in a day. Sociology was born in the aftermath of this revolution; The question that follows is what makes such a claim hold. <span style="font-size: 12px; color: #6b7a99;">Jean-Pierre Hou&euml;l, 1789. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+<figure data-pd="w09-bastille-houel.jpg" style="margin: 18px 0 20px 0; text-align: center;"><img src="../media/w09-bastille-houel.jpg" alt="Watercolor of the Bastille in Paris on 14 July 1789, its two round towers wreathed in smoke, with a crowd and soldiers in the courtyard below and a building burning at right." style="max-width: 100%; width: 760px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">The storming of the Bastille, 14 July 1789: a claim to rightful rule collapses in a day. Sociology was born in the aftermath of this revolution; The question that follows is what makes such a claim hold. <span style="font-size: 12px; color: #5F5340;">Jean-Pierre Hou&euml;l, 1789. Public domain, via Wikimedia Commons.</span></figcaption></figure>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Eleven thinkers, one question. What has been established so far, and what does it leave open?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -636,8 +610,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Module 9 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Module 9 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 9.01 &middot; Quarter 1 Recap: From Social Bonds to Social Institutions</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -687,12 +661,15 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-09-w9-lesson1-quarter-1-recap-from-social-bonds-to-social-inst", "title": "Lesson 9.01 · Quarter 1 Recap: From Social Bonds to Social Institutions", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-09-w9-lesson1-quarter-1-recap-from-social-bonds-to-social-inst", "title": "Lesson 9.01 · Quarter 1 Recap: From Social Bonds to Social Institutions", "grading": {"points": 6, "checks": 4}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-09-w9-lesson1-quarter-1-recap-from-social-bonds-to-social-inst", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-2": {"place": "The Seminar Table", "label": "Parts 1–2", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-3-4": {"place": "The Seminar Table", "label": "Parts 3–4", "x": 0.47, "y": 0.62, "s": 1.6}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}],"blocks":{"tap-to-reveal-2":{"hash":"1586950005da","tags":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"tap-to-reveal-4":{"hash":"cec21162e175","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"your-response":{"hash":"060958904f26","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}],"blocks":{"tap-to-reveal-2":{"hash":"926ce8dd4a21","tags":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"tap-to-reveal-4":{"hash":"f06a351de936","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"your-response":{"hash":"41d68544624f","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

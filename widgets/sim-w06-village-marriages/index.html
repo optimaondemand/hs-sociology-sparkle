@@ -26,56 +26,56 @@
 <title>Sociology &middot; Twenty Households</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 14px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; font-size: 16px; }
-  .optima-widget { background: #EEF1F8; border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
-  .widget-kicker { font-size:12px; color: #1B6A94; letter-spacing: .4px; margin-bottom: 8px; }
-  .setup { font-size: 17px; color: #0E1C42; line-height: 1.5; margin: 0 0 12px; }
+  body { margin: 0; padding: 14px; font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; background: #FFFCF3; color: #1E1A16; font-size: 16px; }
+  .optima-widget { background: #F0E6CC; border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
+  .widget-kicker { font-size:12px; color: #6B1F2A; letter-spacing: .4px; margin-bottom: 8px; }
+  .setup { font-size: 17px; color: #1F3B2D; line-height: 1.5; margin: 0 0 12px; }
   .cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap: 12px; align-items: start; }
-  .panel { background: #fff; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; min-width: 0; }
-  h3 { font-size: 16px; font-weight: 600; color: #0E1C42; margin: 0 0 8px; }
+  .panel { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  h3 { font-size: 16px; font-weight: 600; color: #1F3B2D; margin: 0 0 8px; }
   button { font: inherit; cursor: pointer; }
-  button:focus-visible, input:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #B8923A; outline-offset: 2px; }
   .rule { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-  .rule button { font-size: 15px; line-height: 1.3; background: #fff; color: #0E1C42; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 9px 8px; }
-  .rule button[aria-pressed="true"] { background: #0E1C42; border-color: #0E1C42; color: #fff; }
+  .rule button { font-size: 15px; line-height: 1.3; background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 9px 8px; }
+  .rule button[aria-pressed="true"] { background: #1F3B2D; border-color: #1F3B2D; color: #fff; }
   .sl { margin-bottom: 8px; }
   .sl label { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
-  .sl input { width: 100%; accent-color: #2196D0; }
+  .sl input { width: 100%; accent-color: #6B1F2A; }
   .sl input:disabled { opacity: .4; }
-  .note { font-size: 14px; color: #4a5a78; line-height: 1.4; min-height: 40px; margin: 0 0 8px; }
+  .note { font-size: 14px; color: #5F5340; line-height: 1.4; min-height: 40px; margin: 0 0 8px; }
   .pre { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pre button { font-size: 14px; background: #F4F9FC; border: 1px solid #2196D0; color: #0E1C42; border-radius: 6px; padding: 7px 10px; }
+  .pre button { font-size: 14px; background: #FFFCF3; border: 1px solid #6B1F2A; color: #1F3B2D; border-radius: 6px; padding: 7px 10px; }
   .grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; }
-  .man { border-radius: 6px; border: 1px solid #D0D9E8; border-top-width: 5px; padding: 3px 2px 4px; text-align: center; background: #fff; min-height: 68px; }
-  .man.many { border-color: #2196D0; background: #E2F4FB; }
-  .man.one { border-color: #C7922C; background: #FDF3E3; }
-  .man.none { border-style: dashed; border-color: #8894ad; background: #EEF1F8; }
-  .man small { display: block; font-size: 12px; color: #4a5a78; }
-  .man b { display: block; font-size: 15px; font-weight: 600; color: #0E1C42; }
+  .man { border-radius: 6px; border: 1px solid #D9CBA6; border-top-width: 5px; padding: 3px 2px 4px; text-align: center; background: #FFFCF3; min-height: 68px; }
+  .man.many { border-color: #6B1F2A; background: #E2F4FB; }
+  .man.one { border-color: #B8923A; background: #FBF4DF; }
+  .man.none { border-style: dashed; border-color: #8894ad; background: #F0E6CC; }
+  .man small { display: block; font-size: 12px; color: #5F5340; }
+  .man b { display: block; font-size: 15px; font-weight: 600; color: #1F3B2D; }
   .dots { display: flex; justify-content: center; gap: 3px; margin-top: 3px; min-height: 9px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #0E1C42; }
-  .legend { font-size: 13px; color: #4a5a78; margin: 6px 0 10px; line-height: 1.4; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #1F3B2D; }
+  .legend { font-size: 13px; color: #5F5340; margin: 6px 0 10px; line-height: 1.4; }
   .count { margin-bottom: 8px; }
   .count .t { font-size: 15px; margin-bottom: 3px; }
-  .bar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: #EEF1F8; }
+  .bar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: #F0E6CC; }
   .bar span { display: block; height: 100%; }
-  .c-many { background: #2196D0; } .c-one { background: #C7922C; }
+  .c-many { background: #6B1F2A; } .c-one { background: #B8923A; }
   .c-none { background: repeating-linear-gradient(45deg, #8894ad 0 4px, #c3cbdc 4px 8px); }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
-  .stat { background: #0E1C42; color: #fff; border-radius: 7px; padding: 8px 6px; text-align: center; }
+  .stat { background: #1F3B2D; color: #fff; border-radius: 7px; padding: 8px 6px; text-align: center; }
   .stat b { display: block; font-size: 22px; font-weight: 600; }
   .stat span { font-size: 13px; line-height: 1.3; display: block; }
-  .read { background: #fff; border: 1px solid #D0D9E8; border-top: 4px solid #C7922C; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  .read { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 4px solid #B8923A; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
   .read-l { font-size: 12px; color: #8a6418; margin-bottom: 4px; }
-  .read-t { font-size: 18px; color: #0E1C42; margin-bottom: 4px; }
+  .read-t { font-size: 18px; color: #1F3B2D; margin-bottom: 4px; }
   .read-b { font-size: 16px; line-height: 1.55; }
-  .widget-reset { font-size: 14px; background: #fff; border: 1px solid #C7922C; color: #7d5a14; border-radius: 6px; padding: 7px 14px; margin-top: 10px; }
+  .widget-reset { font-size: 14px; background: #FFFCF3; border: 1px solid #B8923A; color: #7d5a14; border-radius: 6px; padding: 7px 14px; margin-top: 10px; }
   @media (max-width: 700px) { body { padding: 8px; } .optima-widget { padding: 12px 10px; } .cols { grid-template-columns: minmax(0,1fr); } .panel { padding: 10px; } }
 </style>
 </head>
 <body>
 <div class="optima-widget">
-  <div class="widget-kicker">&#9889; TRY IT &middot; PERMITTED AND PRACTICED</div>
+  <div class="widget-kicker"> TRY IT &middot; PERMITTED AND PRACTICED</div>
   <p class="setup">You keep the household register of a model village: 20 men and 20 women, and every woman marries. You set the rule and how many men take more than one wife. The highest-status men take them first.</p>
   <div class="cols">
     <div class="panel">

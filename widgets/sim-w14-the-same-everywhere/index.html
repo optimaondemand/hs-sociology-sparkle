@@ -27,50 +27,50 @@
 <title>Sociology &middot; The Same Everywhere</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#F4F9FC;color:#1a2340;font-size:16px}
-.optima-widget{max-width:1060px;margin:0 auto;background:#fff;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:16px 18px}
-.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:4px}
-.setup{margin:0 0 8px;line-height:1.4;color:#0E1C42;font-size:17px}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#FFFCF3;color:#1E1A16;font-size:16px}
+.optima-widget{max-width:1060px;margin:0 auto;background:#FFFCF3;border:1px solid #D9CBA6;border-left:5px solid #6B1F2A;border-radius:8px;padding:16px 18px}
+.widget-kicker{font-size:12px;color:#6B1F2A;letter-spacing:.4px;margin-bottom:4px}
+.setup{margin:0 0 8px;line-height:1.4;color:#1F3B2D;font-size:17px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-.dec{border:1px solid #D0D9E8;border-radius:7px;padding:2px 8px 6px;margin:0 0 4px}
-.dec legend{font-size:16px;color:#0E1C42;font-weight:600;padding:0 4px}
+.dec{border:1px solid #D9CBA6;border-radius:7px;padding:2px 8px 6px;margin:0 0 4px}
+.dec legend{font-size:16px;color:#1F3B2D;font-weight:600;padding:0 4px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.opts button{font-family:inherit;font-size:16px;line-height:1.3;color:#0E1C42;background:#fff;border:1.5px solid #D0D9E8;border-radius:7px;padding:4px 6px;cursor:pointer;min-height:36px}
-.opts button:hover{border-color:#55C8E8}
-.opts button[aria-pressed="true"]{background:#0E1C42;border-color:#0E1C42;color:#fff}
-button:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
-.street{background:#EEF1F8;border-radius:8px;padding:10px}
+.opts button{font-family:inherit;font-size:16px;line-height:1.3;color:#1F3B2D;background:#FFFCF3;border:1.5px solid #D9CBA6;border-radius:7px;padding:4px 6px;cursor:pointer;min-height:36px}
+.opts button:hover{border-color:#E2C277}
+.opts button[aria-pressed="true"]{background:#1F3B2D;border-color:#1F3B2D;color:#fff}
+button:focus-visible{outline:3px solid #B8923A;outline-offset:2px}
+.street{background:#F0E6CC;border-radius:8px;padding:10px}
 .tbl{width:100%;border-collapse:separate;border-spacing:0 3px;table-layout:fixed}
-.tbl th{font-size:16px;color:#0E1C42;text-align:left;padding:0 8px;font-weight:600}
-.tbl td{background:#fff;padding:3px 8px;vertical-align:top;font-size:16px;line-height:1.3;border-top:3px solid #D0D9E8;overflow-wrap:break-word}
-.tbl td.chain{border-top-color:#0E1C42}
-.tbl td.c0{border-top-color:#C7922C}
-.tbl td.c1{border-top-color:#55C8E8;background:#F4F9FC}
-.tbl td.c2{border-top-color:#0E1C42;background:#dfe4f0}
-.tag{display:block;font-size:13px;color:#1B6A94;line-height:1.2}
+.tbl th{font-size:16px;color:#1F3B2D;text-align:left;padding:0 8px;font-weight:600}
+.tbl td{background:#FFFCF3;padding:3px 8px;vertical-align:top;font-size:16px;line-height:1.3;border-top:3px solid #D9CBA6;overflow-wrap:break-word}
+.tbl td.chain{border-top-color:#1F3B2D}
+.tbl td.c0{border-top-color:#B8923A}
+.tbl td.c1{border-top-color:#E2C277;background:#FFFCF3}
+.tbl td.c2{border-top-color:#1F3B2D;background:#dfe4f0}
+.tag{display:block;font-size:13px;color:#6B1F2A;line-height:1.2}
 .meter{margin-top:4px}
-.meter .l{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:#0E1C42}
-.track{height:10px;background:#fff;border-radius:5px;overflow:hidden;border:1px solid #D0D9E8}
-.fill{height:100%;width:0;background:#2196D0;transition:width .3s}
-.fill.g{background:#C7922C}
+.meter .l{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:#1F3B2D}
+.track{height:10px;background:#FFFCF3;border-radius:5px;overflow:hidden;border:1px solid #D9CBA6}
+.fill{height:100%;width:0;background:#6B1F2A;transition:width .3s}
+.fill.g{background:#B8923A}
 .ties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.tie{border:1px solid #D0D9E8;border-top:4px solid #C7922C;border-radius:7px;padding:8px 10px;line-height:1.35}
-.tie b{display:block;color:#0E1C42;font-weight:600}
+.tie{border:1px solid #D9CBA6;border-top:4px solid #B8923A;border-radius:7px;padding:8px 10px;line-height:1.35}
+.tie b{display:block;color:#1F3B2D;font-weight:600}
 .tie.open{border-top-color:#8A1F16}
-.tie.new{border-top-color:#2196D0}
-.read{margin-top:8px;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:8px 14px}
-.read h2{font-size:19px;color:#0E1C42;margin:0 0 6px;font-weight:600}
+.tie.new{border-top-color:#6B1F2A}
+.read{margin-top:8px;border:1px solid #D9CBA6;border-top:3px solid #B8923A;border-radius:8px;padding:8px 14px}
+.read h2{font-size:19px;color:#1F3B2D;margin:0 0 6px;font-weight:600}
 .read p{margin:0 0 4px;line-height:1.4}
 .read p:last-child{margin:0}
-.widget-reset{margin-top:8px;background:#fff;border:1px solid #C7922C;color:#7d5a14;border-radius:6px;padding:6px 16px;font-size:16px;cursor:pointer;font-family:inherit}
+.widget-reset{margin-top:8px;background:#FFFCF3;border:1px solid #B8923A;color:#7d5a14;border-radius:6px;padding:6px 16px;font-size:16px;cursor:pointer;font-family:inherit}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.ties{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){body{padding:6px}.optima-widget{padding:12px 10px}.opts,.opts.two{grid-template-columns:minmax(0,1fr)}.tbl td,.tbl th{padding-left:6px;padding-right:6px}}
 </style>
 </head>
 <body>
 <div class="optima-widget">
-  <div class="widget-kicker">&#127860; SIMULATION &middot; THE SAME EVERYWHERE</div>
+  <div class="widget-kicker"> SIMULATION &middot; THE SAME EVERYWHERE</div>
   <p class="setup">You run a small eating house in a town a large chain has just reached. Each choice below reorganises one part of your house. Change them in any order and as often as you like.</p>
   <div class="cols">
     <div id="controls"></div>

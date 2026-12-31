@@ -40,44 +40,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 4.02</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the screening mechanism ===== */
-    .scr { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .scr-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .scr { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .scr-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .scr-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .scr-flow { display: flex; align-items: stretch; gap: 10px; }
     .scr-b { flex: 1; border-radius: 8px; padding: 14px 15px; }
     .scr-1 { background: rgba(255,255,255,0.07); border-top: 3px solid rgba(255,255,255,0.3); }
-    .scr-2 { background: rgba(85,200,232,0.12); border-top: 3px solid #55C8E8; }
-    .scr-3 { background: rgba(199,146,44,0.16); border-top: 3px solid #C7922C; }
+    .scr-2 { background: rgba(85,200,232,0.12); border-top: 3px solid #E2C277; }
+    .scr-3 { background: rgba(199,146,44,0.16); border-top: 3px solid #B8923A; }
     .scr-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
     .scr-h { font-size: 15px; color: #ffffff; margin-bottom: 5px; }
     .scr-t { font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.5; }
@@ -89,86 +89,86 @@
     .scr-led b { color: #ffffff; }
 
     .mt { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .mt th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .mt td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .mt tr:nth-child(even) td { background: #F8FAFD; }
-    .mt td:first-child { color: #0E1C42; width: 22%; }
+    .mt th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .mt td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .mt tr:nth-child(even) td { background: #FAF4E4; }
+    .mt td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
-    .card { background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .lab { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
+    .card { background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .lab { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
     .p:last-child { margin-bottom: 0; }
     .step { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px 0; }
     .step > div:last-child { flex: 1; min-width: 0; }
-    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-h { font-size: 19px; color: #0E1C42; margin: 3px 0 8px 0; }
-    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1a2340; }
-    .cr b { flex: 0 0 96px; color: #1B6A94; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
+    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-h { font-size: 19px; color: #1F3B2D; margin: 3px 0 8px 0; }
+    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1E1A16; }
+    .cr b { flex: 0 0 96px; color: #6B1F2A; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
     .cr span { flex: 1; min-width: 0; }
 
-    .flow { background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
-    .flow-t { font-size: 12px; color: #0E1C42; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
+    .flow { background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
+    .flow-t { font-size: 12px; color: #1F3B2D; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
     .fr { display: flex; align-items: center; gap: 0; flex-wrap: wrap; justify-content: center; }
-    .fb { flex: 1 1 150px; min-width: 150px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
-    .fb em { display: block; color: #55C8E8; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .fb.gold { background: #C7922C; }
+    .fb { flex: 1 1 150px; min-width: 150px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
+    .fb em { display: block; color: #E2C277; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fb.gold { background: #B8923A; }
     .fb.gold em { color: #FFF3D6; }
-    .fb.soft { background: #E8F6FB; color: #0E1C42; border: 1px solid #C5DCE5; }
-    .fb.soft em { color: #1B6A94; }
-    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #0E1C42; font-size: 20px; }
+    .fb.soft { background: #FFFCF3; color: #1F3B2D; border: 1px solid #D9CBA6; }
+    .fb.soft em { color: #6B1F2A; }
+    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #1F3B2D; font-size: 20px; }
     .fsplit { display: flex; flex-direction: column; gap: 8px; flex: 1.4 1 220px; }
     .fsplit .fb { flex: 0 0 auto; min-width: 0; }
-    .fnote { font-size: 13px; color: #4a5a78; line-height: 1.5; text-align: center; margin-top: 12px; }
-    .dn { text-align: center; color: #0E1C42; font-size: 20px; line-height: 1; margin: 8px 0; }
+    .fnote { font-size: 13px; color: #5F5340; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .dn { text-align: center; color: #1F3B2D; font-size: 20px; line-height: 1; margin: 8px 0; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -180,65 +180,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Interaction, Money, and the Metropolitan Mind</h1><div class="ox-sub">Lesson 4.02 &middot; Durkheim on Solidarity and Simmel on Modern Life</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 4</div>
-        <div style="font-size: 12px; color: #666;">Durkheim on Solidarity and Simmel on Modern Life</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 4.02</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Interaction, Money, and the Metropolitan Mind</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Durkheim on Solidarity and Simmel on Modern Life</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -422,20 +396,20 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="r-context">4 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">5 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">6 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">7 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 4.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Simmel: Interaction, Money, and the Metropolitan Mind</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 4.02</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Simmel: Interaction, Money, and the Metropolitan Mind</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -453,37 +427,37 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What does a city do to the mind of the person living in it?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Durkheim asked what holds a society together. Simmel, born the same year, asked something narrower and stranger: what is it actually like in there? His answers are unusually hard to summarise, because he refuses to say whether the modern city is good or bad for us. Resist the urge to make him choose.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">What does a city do to the mind of the person living in it?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Durkheim asked what holds a society together. Simmel, born the same year, asked something narrower and stranger: what is it actually like in there? His answers are unusually hard to summarise, because he refuses to say whether the modern city is good or bad for us. Resist the urge to make him choose.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain the mechanism producing the blasé attitude, and state both what it protects and what it costs.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain the mechanism producing the blasé attitude, and state both what it protects and what it costs.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> analyse how a money economy changes the character of a relationship, not merely its convenience.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> analyse how a money economy changes the character of a relationship, not merely its convenience.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish Simmel's questions from Durkheim's, and say why two contemporaries studying the same society produced such different disciplines.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish Simmel's questions from Durkheim's, and say why two contemporaries studying the same society produced such different disciplines.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; A CITY THAT GREW ELEVEN TIMES OVER</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; A CITY THAT GREW ELEVEN TIMES OVER</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Georg Simmel was born in Berlin in 1858, the same year as Durkheim, and spent most of his career in that city. Berlin in the late nineteenth century was expanding at a rate with no precedent in human history. In 1800 it held 170,000 people. By 1900 it held 1.9 million. Within a single lifetime the city had gone from a modest Prussian capital to one of the great industrial metropolises of the world. Simmel watched the transformation and asked what it was doing to the human beings living through it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Georg Simmel was born in Berlin in 1858, the same year as Durkheim, and spent most of his career in that city. Berlin in the late nineteenth century was expanding at a rate with no precedent in human history. In 1800 it held 170,000 people. By 1900 it held 1.9 million. Within a single lifetime the city had gone from a modest Prussian capital to one of the great industrial metropolises of the world. Simmel watched the transformation and asked what it was doing to the human beings living through it.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">His answer, published as "The Metropolis and Mental Life" in 1903, turns on what he calls the <em>blasé attitude</em>. A person in a modern city is met at every moment with more stimulation, impression, and demand for response than any nervous system was built to handle. To survive it, the urban person learns to screen. She becomes selective, detached, reserved. She does not respond to the face of every stranger she passes, because she cannot. The personality that results is shaped by the city itself: quick, guarded, competent, and cool.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">His answer, published as "The Metropolis and Mental Life" in 1903, turns on what he calls the <em>blasé attitude</em>. A person in a modern city is met at every moment with more stimulation, impression, and demand for response than any nervous system was built to handle. To survive it, the urban person learns to screen. She becomes selective, detached, reserved. She does not respond to the face of every stranger she passes, because she cannot. The personality that results is shaped by the city itself: quick, guarded, competent, and cool.</p>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="scr">
@@ -515,52 +489,52 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; FOUR TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; FOUR TERMS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Tap each to check yourself, then write all four into your notebook in your own words.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Tap each to check yourself, then write all four into your notebook in your own words.</p>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Blasé attitude</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Blasé attitude</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">The emotional detachment characteristic of urban life. An incapacity for strong emotional response to city stimuli, produced by the need to manage an overwhelming volume of impressions.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Money economy</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Money economy</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">An economic system in which goods and services are exchanged through money rather than through direct barter or obligation. For Simmel it transforms social relationships by making them calculable, impersonal, and abstract.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Formal sociology</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Formal sociology</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">Simmel's distinctive approach. Rather than studying particular societies or institutions, he studies the recurring <em>forms</em> of social interaction, such as competition, conflict, exchange, domination, and subordination, which appear across quite different historical contexts.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">The stranger</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">The stranger</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">From Simmel's 1908 essay. A person simultaneously near and far, part of a group but not of it. The stranger sees clearly what insiders cannot, because she has not been absorbed into the group's unexamined assumptions.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; TWO CONTEMPORARIES, TWO DISCIPLINES</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; TWO CONTEMPORARIES, TWO DISCIPLINES</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Simmel and Durkheim are exact contemporaries and in some ways rivals. Both ask what happens to individuals and communities in modern industrial society. They ask it differently, and the difference produced two distinct traditions.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Simmel and Durkheim are exact contemporaries and in some ways rivals. Both ask what happens to individuals and communities in modern industrial society. They ask it differently, and the difference produced two distinct traditions.</p>
 
         <table class="mt">
             <tr><th></th><th>Durkheim</th><th>Simmel</th></tr>
@@ -570,23 +544,23 @@
             <tr><td>Characteristic move</td><td>Find a rate and explain it socially.</td><td>Find a form and describe it precisely.</td></tr>
         </table>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 14px 0 0 0;">The tragedy of culture is worth pausing on. Simmel means that the objective products of human culture, meaning cities, institutions, technologies, and art forms, grow so complex and so autonomous that they outrun any individual's capacity to absorb them or be genuinely animated by them. The modern person is surrounded by achievements she did not make and cannot fully understand. She is, in a real sense, a stranger inside her own civilisation.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 14px 0 0 0;">The tragedy of culture is worth pausing on. Simmel means that the objective products of human culture, meaning cities, institutions, technologies, and art forms, grow so complex and so autonomous that they outrun any individual's capacity to absorb them or be genuinely animated by them. The modern person is surrounded by achievements she did not make and cannot fully understand. She is, in a real sense, a stranger inside her own civilisation.</p>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; WHAT MONEY DOES TO A RELATIONSHIP</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; WHAT MONEY DOES TO A RELATIONSHIP</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">One of Simmel's most important contributions is his analysis of the money economy in <em>The Philosophy of Money</em> (1900). Money is not merely a convenient medium of exchange. He argues that it is a force which transforms the character of social life itself.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">One of Simmel's most important contributions is his analysis of the money economy in <em>The Philosophy of Money</em> (1900). Money is not merely a convenient medium of exchange. He argues that it is a force which transforms the character of social life itself.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In a society organised by personal obligation and local relationship, exchanging goods is inseparable from the social bond between the parties. You give your neighbour a bushel of grain and she gives you a day of labour. The exchange is personal, qualitative, and embedded in an ongoing web of relationship. Money dissolves all of that. With money, every good and service becomes quantifiable and comparable, every transaction is between equivalents, and the parties need no relationship to each other beyond the transaction itself. Money is the great leveller and the great depersonaliser.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In a society organised by personal obligation and local relationship, exchanging goods is inseparable from the social bond between the parties. You give your neighbour a bushel of grain and she gives you a day of labour. The exchange is personal, qualitative, and embedded in an ongoing web of relationship. Money dissolves all of that. With money, every good and service becomes quantifiable and comparable, every transaction is between equivalents, and the parties need no relationship to each other beyond the transaction itself. Money is the great leveller and the great depersonaliser.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The consequence is psychological as well as economic. People living in a money economy come to think quantitatively, asking of everything what it is worth in money. That habit is extraordinarily useful for coordinating complex social life. Simmel also thinks it corrodes the qualitative dimensions of experience, because the things that cannot be priced are progressively displaced from the centre of social life by the things that can. Beauty, loyalty, love, and sacred obligation do not disappear. They simply stop being what the society is organised around.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">The consequence is psychological as well as economic. People living in a money economy come to think quantitatively, asking of everything what it is worth in money. That habit is extraordinarily useful for coordinating complex social life. Simmel also thinks it corrodes the qualitative dimensions of experience, because the things that cannot be priced are progressively displaced from the centre of social life by the things that can. Beauty, loyalty, love, and sacred obligation do not disappear. They simply stop being what the society is organised around.</p>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHICH CONCEPT IS AT WORK?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHICH CONCEPT IS AT WORK?</div>
             <div class="widget-question">Each situation below is best explained by one of Simmel's four ideas. Choose the one that does the most explanatory work, not merely one that could apply.</div>
 
             <div class="widget-row" data-correct="2" data-fb="Money economy. The complaint is not about the amount. It is that putting a price on the thing changed what kind of thing it was, which is exactly Simmel's claim in The Philosophy of Money." data-hint="Nothing here is about crowds or outsiders. Ask what changed when a number got attached.">
@@ -627,28 +601,28 @@
             <button class="widget-reset">Reset</button>
         </div>
         <!-- CASE IN POINT id=4-02-simmel-berlin | Simmel, &ldquo -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; BERLIN AND LONDON AROUND 1900</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Simmel wrote about the city he lived in. His test of how far the money economy had reorganized daily life is a thought experiment about clocks: if every watch in Berlin drifted out of step, even by as little as an hour, the city&rsquo;s whole economic and commercial life would stall for a time. Punctuality, in his account, is not a personal virtue of Berliners but a requirement of a place where millions of differentiated interests intertwine and must mesh on schedule.</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">For London he borrows a remark from an English constitutional historian he does not name: that across English history London has served less as the nation&rsquo;s heart than as its mind, and at every period as its purse. He offers it as illustration rather than proof. What in the Berlin example depends on money specifically, and what would hold in any large city?</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Simmel, &ldquo;The Metropolis and Mental Life&rdquo; (1903), opening sections; paraphrased from the German original.</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; BERLIN AND LONDON AROUND 1900</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Simmel wrote about the city he lived in. His test of how far the money economy had reorganized daily life is a thought experiment about clocks: if every watch in Berlin drifted out of step, even by as little as an hour, the city&rsquo;s whole economic and commercial life would stall for a time. Punctuality, in his account, is not a personal virtue of Berliners but a requirement of a place where millions of differentiated interests intertwine and must mesh on schedule.</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">For London he borrows a remark from an English constitutional historian he does not name: that across English history London has served less as the nation&rsquo;s heart than as its mind, and at every period as its purse. He offers it as illustration rather than proof. What in the Berlin example depends on money specifically, and what would hold in any large city?</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Simmel, &ldquo;The Metropolis and Mental Life&rdquo; (1903), opening sections; paraphrased from the German original.</div>
         </div>
         <!-- /CASE IN POINT id=4-02-simmel-berlin -->
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; THE STRANGER, AND THE SOCIOLOGIST</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; THE STRANGER, AND THE SOCIOLOGIST</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Simmel's essay "The Stranger" (1908) shows his method at its best. He is not analysing any particular historical stranger but the social form of strangeness itself, meaning the structural position of a person who is simultaneously inside and outside a group. The stranger brings goods from a distance the group cannot produce for itself. She sees what insiders cannot, because she has not been formed by the group's unexamined assumptions. For both reasons she is useful and threatening at once. Many historical groups assigned strangers to particular occupations, among them trading, money-lending, and medicine, precisely because outsider status gave useful access to what insiders could not see.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Simmel's essay "The Stranger" (1908) shows his method at its best. He is not analysing any particular historical stranger but the social form of strangeness itself, meaning the structural position of a person who is simultaneously inside and outside a group. The stranger brings goods from a distance the group cannot produce for itself. She sees what insiders cannot, because she has not been formed by the group's unexamined assumptions. For both reasons she is useful and threatening at once. Many historical groups assigned strangers to particular occupations, among them trading, money-lending, and medicine, precisely because outsider status gave useful access to what insiders could not see.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">The concept matters beyond the history of particular marginalised groups, because it describes the position of the sociologist. Like Simmel's stranger, the sociologist's task is to see what insiders take for granted and to make visible the social forms organising everyday life that participants never recognise as forms at all. In this respect Simmel, Durkheim, and Tocqueville are all describing one intellectual posture: the deliberate cultivation of distance from your own social world as the condition of understanding it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">The concept matters beyond the history of particular marginalised groups, because it describes the position of the sociologist. Like Simmel's stranger, the sociologist's task is to see what insiders take for granted and to make visible the social forms organising everyday life that participants never recognise as forms at all. In this respect Simmel, Durkheim, and Tocqueville are all describing one intellectual posture: the deliberate cultivation of distance from your own social world as the condition of understanding it.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="Decide in your notebook: is the modern city, on balance, liberating or imprisoning? Then o"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Decide in the box above: is the modern city, on balance, liberating or imprisoning? Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Decide in the box above: is the modern city, on balance, liberating or imprisoning? Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Simmel ends the essay by raising this question and declining to settle it, and that is a position rather than an evasion. The city grants a freedom no village could: anonymity, the possibility of becoming someone other than who your neighbours expect, access to people and ideas a small community cannot supply. It exacts a price in the same motion, because the anonymity that frees you also means nobody is watching out for you, and the blasé attitude that makes the crowd bearable also dulls the responsiveness a full life needs. Simmel's discipline is to hold both without collapsing into either nostalgia or celebration. If your answer came out cleanly one way, check whether you reached it by ignoring half the evidence. That check is the skill this lesson is really teaching.
             </div>
         </details>
@@ -657,19 +631,19 @@
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 4B</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">City Nerves, Money, and the Calculating Mind</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 4B</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">City Nerves, Money, and the Calculating Mind</div>
         <div style="font-size: 16px; color: #444;">Simmel, <em>Die Gro&szlig;st&auml;dte und das Geistesleben</em> (<em>The Metropolis and Mental Life</em>), opening sections (1903)</div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #2196D0; background: #E8F6FB;">
-        <div class="lab" style="color: #1B6A94;">&#128161; CONTEXT</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Simmel gave this essay as a lecture and printed it in 1903, in a Berlin that had grown more than tenfold in a century. It opens on the problem it will close on: the individual&rsquo;s effort to keep an independent, particular existence against the weight of society, inherited tradition, and the technique of modern life. That struggle, Simmel says, is the modern form of the old struggle with nature for bodily survival. The opening half, studied here, explains how the city person defends against the city. The closing half asks what freedom and individuality that defence makes possible.</div>
+    <div class="card" style="border-left: 5px solid #6B1F2A; background: #FFFCF3;">
+        <div class="lab" style="color: #6B1F2A;"> CONTEXT</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Simmel gave this essay as a lecture and printed it in 1903, in a Berlin that had grown more than tenfold in a century. It opens on the problem it will close on: the individual&rsquo;s effort to keep an independent, particular existence against the weight of society, inherited tradition, and the technique of modern life. That struggle, Simmel says, is the modern form of the old struggle with nature for bodily survival. The opening half, studied here, explains how the city person defends against the city. The closing half asks what freedom and individuality that defence makes possible.</div>
     </div>
 
     <div class="card">
-        <div class="lab">&#128202; THE ARGUMENT AT A GLANCE</div>
+        <div class="lab"> THE ARGUMENT AT A GLANCE</div>
         <div class="flow">
             <div class="flow-t">HOW THE CITY BUILDS A MIND</div>
             <div class="fr">
@@ -698,7 +672,7 @@
 <section class="obl-panel" data-obl-panel="r-argument">
 <!-- Tab The argument -->
     <div class="card">
-        <div class="lab">&#128214; THE ARGUMENT, SECTION BY SECTION</div>
+        <div class="lab"> THE ARGUMENT, SECTION BY SECTION</div>
 
         <div class="step"><div class="step-n">1</div><div>
             <div class="step-h">The city intensifies nervous stimulation</div>
@@ -707,7 +681,7 @@
             <div class="cr"><b>EXAMPLE</b><span>Every street crossing, and the sheer pace and variety of economic, working, and social life. Small-town and rural life moves to a slower, more habitual rhythm that demands far less conscious attention.</span></div>
         </div></div>
 
-        <figure data-pd="w04-friedrichstrasse-1900.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w04-friedrichstrasse-1900.jpg" alt="Black and white photograph looking down a busy Berlin street around 1900: horse-drawn omnibuses and carriages, crowds on both pavements, an advertising column covered in posters, and shop signs on every building" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Friedrichstra&szlig;e, Berlin, about 1900: traffic, posters, signs, and strangers competing for attention at a single crossing. This is the stream of impressions Simmel argues the city mind must learn to manage. <span style="font-size: 12px; color: #6b7a99;">F. Albert, c. 1900. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w04-friedrichstrasse-1900.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w04-friedrichstrasse-1900.jpg" alt="Black and white photograph looking down a busy Berlin street around 1900: horse-drawn omnibuses and carriages, crowds on both pavements, an advertising column covered in posters, and shop signs on every building" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Friedrichstra&szlig;e, Berlin, about 1900: traffic, posters, signs, and strangers competing for attention at a single crossing. This is the stream of impressions Simmel argues the city mind must learn to manage. <span style="font-size: 12px; color: #5F5340;">F. Albert, c. 1900. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <div class="step"><div class="step-n">2</div><div>
             <div class="step-h">The intellect becomes a protective organ</div>
@@ -746,7 +720,7 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9878;&#65039; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
+        <div class="lab">&#9878; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
         <div class="cr"><b>FEELING / INTELLECT</b><span>The deep, slow, custom-bound layer of the mind, versus the conscious, adaptable surface.</span></div>
         <div class="cr"><b>QUALITY / QUANTITY</b><span>What makes a person or thing unique, versus what can be counted and priced.</span></div>
         <div class="cr"><b>ORDERED / MARKET</b><span>Production for a known customer, versus production for unseen buyers.</span></div>
@@ -754,7 +728,7 @@
         <div class="cr"><b>CAUSE / EFFECT</b><span>Simmel declines to say whether money produced the calculating mind or the reverse. The city nourishes both.</span></div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #C7922C;">
+    <div class="card" style="border-left: 5px solid #B8923A;">
         <div class="lab">&#10067; THE STRONGEST OBJECTION</div>
         <p class="p">The argument moves from the nervous system to the personality to a whole civilization, and the middle steps are asserted more than shown. No measurement establishes that city stimulation exhausts the nerves, or that rural people are in fact more emotional in their dealings. A critic can say Simmel reads a cultural mood off a few vivid images, the street crossing and the pocket watch, and then treats it as a law.</p>
         <p class="p">A second objection concerns the village. The warm small circle Simmel sets against the city may be idealized. Small communities have their own coldness: surveillance, feuds, and the exclusion of anyone who differs. If the village was never as personal as the contrast needs, the city&rsquo;s reserve may be less a loss than a trade.</p>
@@ -763,8 +737,8 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top: 3px solid #0E1C42;">
-        <div class="lab">&#127919; FOUR QUESTIONS</div>
+    <div class="card" style="border-top: 3px solid #1F3B2D;">
+        <div class="lab"> FOUR QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>What is the intensification of nervous stimulation that Simmel describes, and why does he think it produces the blas&eacute; attitude?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Simmel argues that the money economy and the intellect have a natural affinity. What does he mean? Why would a money-based society tend to produce intellectually oriented rather than emotionally oriented personalities?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>The modern city produces for buyers the producer never sees. What changes about an economic relationship when the two parties do not know each other, and what does Simmel think is lost?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
@@ -772,23 +746,23 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9999;&#65039; AFTER THE QUESTIONS</div>
+        <div class="lab"> AFTER THE QUESTIONS</div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 4: the clocks of Berlin
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 4: the clocks of Berlin
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 The thought experiment works because its answer is obvious once posed. It shows that a metropolis is not a large village but a system whose parts mesh so tightly that a small, shared, invisible convention holds it up. Simmel then reads the pocket watch as evidence about the mind: a society that demands that much exactness produces people who think in terms of exactness and calculation. That is his method in miniature, reading a civilization off its most trivial surface. Whether the inference is legitimate is the fair question to put to him.
             </div>
         </details>
 
         <div class="sp-box"><label for="nb2">Your answer</label><textarea id="nb2" rows="5" data-obl-label="Is the blasé attitude a bad thing?"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Is the blas&eacute; attitude a bad thing?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Is the blas&eacute; attitude a bad thing?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Not straightforwardly. Simmel calls the intellect a protective organ, the language of biology rather than of complaint. An organ that grows in response to a real threat is not a defect. The cost lies in where the protection sits: furthest from the core of the personality, so that something is kept safe by being kept at a distance from experience. Simmel leaves the reader to weigh that, and he declines a verdict again at the end of the essay.
             </div>
         </details>
@@ -798,19 +772,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">What does a city do to the mind of the person living in it?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Durkheim gave you a structure and Simmel has given you a texture. Both were looking at the same Europe in the same decades and they built different disciplines out of it, which is worth remembering whenever a single framework starts to feel like the whole truth. Simmel's particular gift is his refusal to resolve. The city liberates and it costs, the blasé attitude protects and it dulls, money coordinates and it flattens. Holding two true things that pull against each other is harder than picking one, and it is closer to how social life actually works.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Durkheim gave you a structure and Simmel has given you a texture. Both were looking at the same Europe in the same decades and they built different disciplines out of it, which is worth remembering whenever a single framework starts to feel like the whole truth. Simmel's particular gift is his refusal to resolve. The city liberates and it costs, the blasé attitude protects and it dulls, money coordinates and it flattens. Holding two true things that pull against each other is harder than picking one, and it is closer to how social life actually works.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -819,8 +793,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 4.02 &middot; Interaction, Money, and the Metropolitan Mind</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -870,12 +844,15 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-04-w4-lesson2-interaction-money-and-the-metropolitan-mind", "title": "Lesson 4.02 · Interaction, Money, and the Metropolitan Mind", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-04-w4-lesson2-interaction-money-and-the-metropolitan-mind", "title": "Lesson 4.02 · Interaction, Money, and the Metropolitan Mind", "grading": {"points": 5, "checks": 5}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-04-w4-lesson2-interaction-money-and-the-metropolitan-mind", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.1.7","role":"assess"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.12","role":"teach"}],"blocks":{"the-result":{"hash":"3e20e4a5fd32","tags":[{"fw":"fl","code":"SS.912.S.1.7","role":"teach"}]},"tap-to-reveal-3":{"hash":"39ad8d1f4ec9","tags":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"tab-parts-4-5":{"hash":"7c13b7b97c8f","tags":[{"fw":"mde","code":"SOC.10","role":"teach"}]},"activity":{"hash":"5fb4fbf2f7ba","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"practice"}]},"tab-the-argument":{"hash":"17376101798b","tags":[{"fw":"fl","code":"SS.912.S.1.7","role":"teach"},{"fw":"fl","code":"SS.912.S.4.12","role":"teach"},{"fw":"fl","code":"SS.912.S.4.11","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"}]},"four-questions":{"hash":"ca13dfa514ed","tags":[{"fw":"fl","code":"SS.912.S.1.7","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"}]},"your-response":{"hash":"f0de10e8aa66","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.1.7","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.1.7","role":"assess"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.4.12","role":"teach"}],"blocks":{"the-result":{"hash":"3e20e4a5fd32","tags":[{"fw":"fl","code":"SS.912.S.1.7","role":"teach"}]},"tap-to-reveal-3":{"hash":"79ee1a0605bc","tags":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"tab-parts-4-5":{"hash":"30219ca79810","tags":[{"fw":"mde","code":"SOC.10","role":"teach"}]},"activity":{"hash":"2742a301e72f","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"practice"}]},"tab-the-argument":{"hash":"71d11f54f880","tags":[{"fw":"fl","code":"SS.912.S.1.7","role":"teach"},{"fw":"fl","code":"SS.912.S.4.12","role":"teach"},{"fw":"fl","code":"SS.912.S.4.11","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"}]},"four-questions":{"hash":"e546c4469019","tags":[{"fw":"fl","code":"SS.912.S.1.7","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"}]},"your-response":{"hash":"d3915017f085","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"fl","code":"SS.912.S.1.7","role":"assess"}]}}}</script>
 </body>
 </html>

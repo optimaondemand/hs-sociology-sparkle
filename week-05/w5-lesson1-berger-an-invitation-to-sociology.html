@@ -70,38 +70,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 5.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the debunking motif ===== */
-    .db { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .db-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .db { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .db-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .db-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .db-cols { display: flex; gap: 14px; }
     .db-c { flex: 1; border-radius: 8px; padding: 16px 18px; background: rgba(255,255,255,0.06); }
@@ -109,90 +109,90 @@
     .db-r { margin-bottom: 10px; }
     .db-r:last-child { margin-bottom: 0; }
     .db-rl { font-size: 10px; letter-spacing: 0.5px; margin-bottom: 3px; }
-    .db-rl.off { color: #55C8E8; }
+    .db-rl.off { color: #E2C277; }
     .db-rl.beneath { color: #E0B562; }
     .db-rv { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.5; }
     .db-note { margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
 
-    .kt { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
-    .kt-t { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
-    .kt-d { font-size: 16px; color: #1a2340; line-height: 1.55; }
+    .kt { background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
+    .kt-t { font-size: 16px; color: #1F3B2D; margin-bottom: 4px; }
+    .kt-d { font-size: 16px; color: #1E1A16; line-height: 1.55; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
-    .card { background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .lab { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
+    .card { background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .lab { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
     .p:last-child { margin-bottom: 0; }
     .step { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px 0; }
     .step > div:last-child { flex: 1; min-width: 0; }
-    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-h { font-size: 19px; color: #0E1C42; margin: 3px 0 8px 0; }
-    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1a2340; }
-    .cr b { flex: 0 0 96px; color: #1B6A94; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
+    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-h { font-size: 19px; color: #1F3B2D; margin: 3px 0 8px 0; }
+    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1E1A16; }
+    .cr b { flex: 0 0 96px; color: #6B1F2A; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
     .cr span { flex: 1; min-width: 0; }
 
-    .flow { background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
-    .flow-t { font-size: 12px; color: #0E1C42; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
+    .flow { background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
+    .flow-t { font-size: 12px; color: #1F3B2D; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
     .fr { display: flex; align-items: center; gap: 0; flex-wrap: wrap; justify-content: center; }
-    .fb { flex: 1 1 150px; min-width: 150px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
-    .fb em { display: block; color: #55C8E8; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .fb.gold { background: #C7922C; }
+    .fb { flex: 1 1 150px; min-width: 150px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
+    .fb em { display: block; color: #E2C277; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fb.gold { background: #B8923A; }
     .fb.gold em { color: #FFF3D6; }
-    .fb.soft { background: #E8F6FB; color: #0E1C42; border: 1px solid #C5DCE5; }
-    .fb.soft em { color: #1B6A94; }
-    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #0E1C42; font-size: 20px; }
+    .fb.soft { background: #FFFCF3; color: #1F3B2D; border: 1px solid #D9CBA6; }
+    .fb.soft em { color: #6B1F2A; }
+    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #1F3B2D; font-size: 20px; }
     .fsplit { display: flex; flex-direction: column; gap: 8px; flex: 1.4 1 220px; }
     .fsplit .fb { flex: 0 0 auto; min-width: 0; }
-    .fnote { font-size: 13px; color: #4a5a78; line-height: 1.5; text-align: center; margin-top: 12px; }
-    .dn { text-align: center; color: #0E1C42; font-size: 20px; line-height: 1; margin: 8px 0; }
+    .fnote { font-size: 13px; color: #5F5340; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .dn { text-align: center; color: #1F3B2D; font-size: 20px; line-height: 1; margin: 8px 0; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -204,65 +204,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Berger: An Invitation to Sociology</h1><div class="ox-sub">Lesson 5.01 &middot; The Sociological Imagination and the Historical Family</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 5</div>
-        <div style="font-size: 12px; color: #666;">The Sociological Imagination and the Historical Family</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 5.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Berger: An Invitation to Sociology</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">The Sociological Imagination and the Historical Family</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -446,21 +420,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-context">5 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">6 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">7 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 5.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Berger: An Invitation to Sociology</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 5.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Berger: An Invitation to Sociology</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -478,64 +452,64 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">If a sociologist is not a gossip, a reformer, or a bureaucrat, what exactly is left?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Peter Berger's answer is a way of looking, not a job description. He calls it the sociological consciousness, and he thinks it changes what a person notices in a room for the rest of their life. Today you are learning to see the way he describes, before you watch a different thinker practice a version of the same habit in the reading in this lesson.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">If a sociologist is not a gossip, a reformer, or a bureaucrat, what exactly is left?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Peter Berger's answer is a way of looking, not a job description. He calls it the sociological consciousness, and he thinks it changes what a person notices in a room for the rest of their life. Today you are learning to see the way he describes, before you watch a different thinker practice a version of the same habit in the reading in this lesson.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Berger's account of the sociological consciousness and explain what "double vision" adds to ordinary curiosity.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Berger's account of the sociological consciousness and explain what "double vision" adds to ordinary curiosity.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> apply the debunking motif to an institution I choose, and defend which unofficial function is doing the most work in it.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> apply the debunking motif to an institution I choose, and defend which unofficial function is doing the most work in it.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> evaluate whether Berger's claimed detachment is compatible with the obligation to honesty he says comes with it.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> evaluate whether Berger's claimed detachment is compatible with the obligation to honesty he says comes with it.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE SOCIOLOGIST AT THE PARTY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE SOCIOLOGIST AT THE PARTY</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">Picture the last crowded room you were in that you did not fully choose to be in. What would a person watching only for social patterns, not conversation, have noticed that you did not? (No wrong answer.)</div>
             <div class="widget-options">
-                <button data-response="That is a real finding and Berger would take it seriously. Who is standing near whom, and who is not, is rarely random.">&#128101; Who stood near whom</button>
-                <button data-response="Berger would agree this is exactly the kind of thing that is happening constantly and almost never gets said out loud.">&#127908; What people avoided saying</button>
-                <button data-response="This is close to what Berger means by social control operating quietly, through approval and disapproval rather than rules.">&#128064; Who seemed to be in charge</button>
-                <button data-response="Honest, and it is the harder answer. Berger's whole argument is that most people, most of the time, are not watching for this at all. That is exactly the gap his book is trying to close.">&#129300; Nothing, I was not looking for that</button>
+                <button data-response="That is a real finding and Berger would take it seriously. Who is standing near whom, and who is not, is rarely random."> Who stood near whom</button>
+                <button data-response="Berger would agree this is exactly the kind of thing that is happening constantly and almost never gets said out loud."> What people avoided saying</button>
+                <button data-response="This is close to what Berger means by social control operating quietly, through approval and disapproval rather than rules."> Who seemed to be in charge</button>
+                <button data-response="Honest, and it is the harder answer. Berger's whole argument is that most people, most of the time, are not watching for this at all. That is exactly the gap his book is trying to close."> Nothing, I was not looking for that</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Peter Berger opens his 1963 book <em>Invitation to Sociology</em> with a memorable image. The sociologist, he says, is someone consumed by curiosity about other people. Not a professional gossip, not a bureaucrat collecting data, not a reformer out to improve the world, but someone who genuinely wants to know what is going on, what people are actually doing, what structures organize their lives beneath the surface of polite appearances. Berger suggests that a sociologist at a cocktail party is not attending to the witty conversation or the social posturing. She is watching the room, observing the patterns of movement, the implied hierarchies, the social choreography that everyone is performing without being asked. She is asking not just what people say but what they are doing by saying it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Peter Berger opens his 1963 book <em>Invitation to Sociology</em> with a memorable image. The sociologist, he says, is someone consumed by curiosity about other people. Not a professional gossip, not a bureaucrat collecting data, not a reformer out to improve the world, but someone who genuinely wants to know what is going on, what people are actually doing, what structures organize their lives beneath the surface of polite appearances. Berger suggests that a sociologist at a cocktail party is not attending to the witty conversation or the social posturing. She is watching the room, observing the patterns of movement, the implied hierarchies, the social choreography that everyone is performing without being asked. She is asking not just what people say but what they are doing by saying it.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">This image captures something essential about the sociological perspective: it is a way of seeing through surfaces. The sociologist treats every social situation as a text to be read, a set of patterns, structures, and meanings that are not immediately obvious but are nonetheless real and discoverable. This capacity for deliberate double vision, seeing the familiar as strange and the strange as familiar, is what Berger means by the sociological consciousness.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">This image captures something essential about the sociological perspective: it is a way of seeing through surfaces. The sociologist treats every social situation as a text to be read, a set of patterns, structures, and meanings that are not immediately obvious but are nonetheless real and discoverable. This capacity for deliberate double vision, seeing the familiar as strange and the strange as familiar, is what Berger means by the sociological consciousness.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE TERMS, AND WHO WAS TALKING</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE TERMS, AND WHO WAS TALKING</div>
 
         <div class="kt"><div class="kt-t">Sociological Consciousness</div><div class="kt-d">Berger's term for the distinctive intellectual posture of the sociologist: a capacity for seeing through the official versions of social reality to the structures and processes that actually organize social life. It requires cultivating detachment from one's own social assumptions.</div></div>
         <div class="kt"><div class="kt-t">Debunking</div><div class="kt-d">One of the recurring motifs of sociology, as Berger describes it: the discovery that things are not what they seem, that official explanations conceal as much as they reveal, and that the real forces shaping social life are often different from the ones officially acknowledged.</div></div>
         <div class="kt"><div class="kt-t">Social Control</div><div class="kt-d">The mechanisms by which societies ensure conformity to norms and role expectations. Social control is not always coercive; it includes the subtle pressures of approval and disapproval, belonging and exclusion, that operate in every social situation.</div></div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 14px 0 0 0;">Peter L. Berger (1929 to 2017) was born in Vienna and left Europe as a young man in the years after the Second World War. He built his career in the United States as a sociologist of religion and modern culture, spending much of it at Boston University, and remained a public voice on questions of secularization and modernity for the rest of his life. <em>Invitation to Sociology</em>, published in 1963, was written for readers outside the discipline and became one of the most widely read explanations of what sociology is actually for.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 14px 0 0 0;">Peter L. Berger (1929 to 2017) was born in Vienna and left Europe as a young man in the years after the Second World War. He built his career in the United States as a sociologist of religion and modern culture, spending much of it at Boston University, and remained a public voice on questions of secularization and modernity for the rest of his life. <em>Invitation to Sociology</em>, published in 1963, was written for readers outside the discipline and became one of the most widely read explanations of what sociology is actually for.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; SOCIOLOGY AS DEBUNKING</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; SOCIOLOGY AS DEBUNKING</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="db">
@@ -556,12 +530,12 @@
             <div class="db-note">Debunking finds the second row without denying the first. Cynicism denies the first row exists at all. That difference is the whole distinction, and it is easy to lose in practice.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Berger argues that one of sociology's recurring discoveries is that things are not what they seem. This is what he calls the debunking motif. The sociologist who examines a charitable organization finds, alongside genuine benevolence, also prestige-seeking, social networking, and the exercise of influence. The sociologist who examines a religious institution finds, alongside genuine faith, also social control, community enforcement, and the management of status. This is not cynicism. It is not the claim that nothing is genuine or that all motives are selfish. It is the claim that every social institution serves multiple functions, not all of them announced, and that understanding an institution requires examining all of its functions, not just the ones it presents to the public.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Berger argues that one of sociology's recurring discoveries is that things are not what they seem. This is what he calls the debunking motif. The sociologist who examines a charitable organization finds, alongside genuine benevolence, also prestige-seeking, social networking, and the exercise of influence. The sociologist who examines a religious institution finds, alongside genuine faith, also social control, community enforcement, and the management of status. This is not cynicism. It is not the claim that nothing is genuine or that all motives are selfish. It is the claim that every social institution serves multiple functions, not all of them announced, and that understanding an institution requires examining all of its functions, not just the ones it presents to the public.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The debunking motif makes sociology uncomfortable for institutions. It tends to reveal what they would prefer not to display. But it is also, Berger insists, ultimately in the service of human dignity. A society that cannot examine itself honestly, that insists on the official story even when the evidence contradicts it, is a society in which real problems cannot be addressed because they cannot be named. The sociologist's discomfort-inducing habit of looking behind the scenes is a prerequisite for social self-knowledge.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The debunking motif makes sociology uncomfortable for institutions. It tends to reveal what they would prefer not to display. But it is also, Berger insists, ultimately in the service of human dignity. A society that cannot examine itself honestly, that insists on the official story even when the evidence contradicts it, is a society in which real problems cannot be addressed because they cannot be named. The sociologist's discomfort-inducing habit of looking behind the scenes is a prerequisite for social self-knowledge.</p>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; DEBUNKING, OR SOMETHING ELSE?</div>
+            <div class="widget-kicker"> TRY IT &middot; DEBUNKING, OR SOMETHING ELSE?</div>
             <div class="widget-question">Sort each case using Berger's own distinctions, not by whether you approve of anyone in it.</div>
 
             <div class="widget-row" data-correct="1" data-fb="Debunking. A genuine function (relief) and a second, unannounced function (status and networking) coexist. Naming both is exactly what Berger means by the motif." data-hint="Does this claim that hunger relief is fake, or that something real is happening alongside it?">
@@ -602,35 +576,37 @@
             <button class="widget-reset">Reset</button>
         </div>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w5_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>Peter Berger describes the sociologist as someone primarily motivated by:</span></div><div class="ox-opts"><button>A desire to improve society</button><button>A commitment to exposing social injustice</button><button data-ok="1">Genuine curiosity about what is actually going on in social life</button><button>The collection and analysis of government data</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w5_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>What does Berger mean by the "debunking motif" in sociology?</span></div><div class="ox-opts"><button data-ok="1">Discovering that social reality is often different from official explanations and appearances</button><button>Proving that all social institutions are corrupt</button><button>Criticizing religious and political authority</button><button>Exposing the hypocrisy of individuals in positions of power</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w5_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>"Social control" as Berger uses the term includes:</span></div><div class="ox-opts"><button>Only formal legal enforcement by the state</button><button>Only punishment for crime</button><button>Only economic incentives and disincentives</button><button data-ok="1">The full range of mechanisms by which societies ensure conformity, including subtle pressures of approval and exclusion</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w5_reading-4" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>When Berger says sociology requires "double vision," he means:</span></div><div class="ox-opts"><button>Studying two societies simultaneously</button><button data-ok="1">The ability to see the familiar as strange and to read social situations as texts with layers of meaning</button><button>Using both quantitative and qualitative methods</button><button>Studying both the present and the past</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w5_reading-5" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>Berger argues that sociological debunking is not cynicism. What is the distinction?</span></div><div class="ox-opts"><button data-ok="1">Debunking reveals multiple functions of institutions without claiming that no genuine motive exists; cynicism dismisses all motives as dishonest</button><button>Cynicism assumes people are evil; debunking assumes they are merely selfish</button><button>Debunking applies only to political institutions; cynicism applies to all human behavior</button><button>They are essentially the same; Berger uses different terms for rhetorical effect</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w5_reading-7" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>Berger's "Invitation to Sociology" was published in what decade?</span></div><div class="ox-opts"><button>1940s</button><button data-ok="1">1960s</button><button>1950s</button><button>1970s</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w5_reading-8" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>How does the sociological consciousness relate to Durkheim's instruction to "treat social facts as things"?</span></div><div class="ox-opts"><button>They are opposed: Durkheim wants objectivity; Berger wants engagement</button><button>Berger rejects Durkheim's approach as too scientific</button><button>Durkheim is concerned with structure; Berger is concerned only with individual experience</button><button data-ok="1">Both involve cultivating deliberate detachment from one's own social world in order to see it clearly</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; THE SOCIOLOGIST'S RESPONSIBILITY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; THE SOCIOLOGIST'S RESPONSIBILITY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Berger also insists on the responsibility that comes with sociological knowledge. The sociologist who has learned to see through appearances has an obligation to honesty: to reporting what she finds even when it is inconvenient, and to distinguishing what she observes from what she believes ought to be. The capacity for sociological detachment does not require the sociologist to have no values. It requires her to keep her values and her observations analytically separate.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Berger also insists on the responsibility that comes with sociological knowledge. The sociologist who has learned to see through appearances has an obligation to honesty: to reporting what she finds even when it is inconvenient, and to distinguishing what she observes from what she believes ought to be. The capacity for sociological detachment does not require the sociologist to have no values. It requires her to keep her values and her observations analytically separate.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">This is a demanding standard. It is also, Berger argues, the basis of sociology's claim to be a science rather than a form of advocacy or propaganda. A discipline that sees only what its practitioners wish to see has abandoned the scientific enterprise. A discipline that honestly reports what it finds, even at the cost of cherished beliefs, has a genuine claim to knowledge.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">This is a demanding standard. It is also, Berger argues, the basis of sociology's claim to be a science rather than a form of advocacy or propaganda. A discipline that sees only what its practitioners wish to see has abandoned the scientific enterprise. A discipline that honestly reports what it finds, even at the cost of cherished beliefs, has a genuine claim to knowledge.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook: can a sociologist be genuinely detached and still be obligated to honest"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above: can a sociologist be genuinely detached and still be obligated to honesty, or does detachment quietly become indifference? Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above: can a sociologist be genuinely detached and still be obligated to honesty, or does detachment quietly become indifference? Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Berger's answer depends on keeping two things apart that are easy to collapse: what a person values and what a person reports. Detachment, on his account, governs only the second. A sociologist can care intensely about the outcome of her research and still be bound to describe accurately what the evidence shows, the way a doctor can want a patient to recover and still be obligated to report an accurate diagnosis. The harder case is a finding that cuts against something the sociologist herself values. Berger's honesty obligation only means something if it survives exactly that case. If it only holds when the evidence is convenient, it was never really an obligation.
             </div>
         </details>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; A DIFFERENT OUTSIDER</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; A DIFFERENT OUTSIDER</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Berger's sociologist earns her double vision by an act of will: she chooses to stand back from her own society and look at it as a stranger would. Georg Simmel described a figure who occupies that position without choosing it. Simmel calls this figure the stranger, meaning someone who is part of a group without being fully formed by it, close enough to belong and far enough to see what belonging has made invisible to everyone else.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Berger's sociologist earns her double vision by an act of will: she chooses to stand back from her own society and look at it as a stranger would. Georg Simmel described a figure who occupies that position without choosing it. Simmel calls this figure the stranger, meaning someone who is part of a group without being fully formed by it, close enough to belong and far enough to see what belonging has made invisible to everyone else.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The reading in this lesson explains Simmel's short essay on exactly that figure. It is worth reading Berger and Simmel side by side, because they arrive at the same vantage point from opposite directions. Berger describes a method a trained observer adopts. Simmel describes a social position some people simply occupy, whether or not anyone ever trained them to see from it. Ask which account better explains why outsiders so often notice what insiders cannot.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The reading in this lesson explains Simmel's short essay on exactly that figure. It is worth reading Berger and Simmel side by side, because they arrive at the same vantage point from opposite directions. Berger describes a method a trained observer adopts. Simmel describes a social position some people simply occupy, whether or not anyone ever trained them to see from it. Ask which account better explains why outsiders so often notice what insiders cannot.</p>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w5_reading-6" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>What obligation does Berger say comes with sociological knowledge?</span></div><div class="ox-opts"><button>The obligation to use knowledge to reform society</button><button>The obligation to share findings only with qualified scholars</button><button data-ok="1">The obligation to report findings honestly and to keep observations analytically separate from personal values</button><button>The obligation to advocate for marginalized groups</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -642,19 +618,19 @@
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 5A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">The Stranger: Near and Far at Once</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 5A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">The Stranger: Near and Far at Once</div>
         <div style="font-size: 16px; color: #444;">Simmel, <em>Exkurs &uuml;ber den Fremden</em> (<em>Excursus on the Stranger</em>), in <em>Soziologie</em>, ch. IX (1908)</div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #2196D0; background: #E8F6FB;">
-        <div class="lab" style="color: #1B6A94;">&#128161; CONTEXT</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Simmel&rsquo;s large <em>Soziologie</em> of 1908 studies the recurring forms of social interaction, wherever they appear. Its ninth chapter treats space and how groups arrange themselves in it, and it carries several short digressions. One of them, only a few pages long, describes a single social position: the person who is inside a group without having been formed by it. Simmel is not writing about any one people or period. He is describing a form, and the form explains what this lesson calls the outsider&rsquo;s vantage point.</div>
+    <div class="card" style="border-left: 5px solid #6B1F2A; background: #FFFCF3;">
+        <div class="lab" style="color: #6B1F2A;"> CONTEXT</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Simmel&rsquo;s large <em>Soziologie</em> of 1908 studies the recurring forms of social interaction, wherever they appear. Its ninth chapter treats space and how groups arrange themselves in it, and it carries several short digressions. One of them, only a few pages long, describes a single social position: the person who is inside a group without having been formed by it. Simmel is not writing about any one people or period. He is describing a form, and the form explains what this lesson calls the outsider&rsquo;s vantage point.</div>
     </div>
 
     <div class="card">
-        <div class="lab">&#128202; THE ARGUMENT AT A GLANCE</div>
+        <div class="lab"> THE ARGUMENT AT A GLANCE</div>
         <div class="flow">
             <div class="flow-t">THREE POSITIONS TOWARD A GROUP</div>
             <div class="fr">
@@ -681,7 +657,7 @@
 <section class="obl-panel" data-obl-panel="r-argument">
 <!-- Tab The argument -->
     <div class="card">
-        <div class="lab">&#128214; THE ARGUMENT, SECTION BY SECTION</div>
+        <div class="lab"> THE ARGUMENT, SECTION BY SECTION</div>
 
         <div class="step"><div class="step-n">1</div><div>
             <div class="step-h">Neither wanderer nor native</div>
@@ -696,7 +672,7 @@
             <div class="cr"><b>REASON</b><span>The stranger lives among the group and deals with its members constantly, yet he does not share the history, kinship, and loyalties that bind them. That combination makes him a specific social type, and Simmel treats him as an element of the group itself, much as the poor are, rather than an outsider looking in.</span></div>
         </div></div>
 
-        <figure data-pd="w05-holbein-merchant-gisze.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w05-holbein-merchant-gisze.jpg" alt="Renaissance portrait of a young merchant in a black cap and red silk sleeves at a desk covered with a patterned rug, opening a letter, surrounded by scales, a seal, coins, and letters pinned to the wooden wall" style="max-width: 100%; width: 520px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Georg Gisze, a German merchant of the Hanseatic League, painted at his trading house in London: a foreigner settled for years in a city not his own, surrounded by scales, coins, and letters from distant partners. The stranger as trader, near and far at once. <span style="font-size: 12px; color: #6b7a99;">Hans Holbein the Younger, 1532. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w05-holbein-merchant-gisze.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w05-holbein-merchant-gisze.jpg" alt="Renaissance portrait of a young merchant in a black cap and red silk sleeves at a desk covered with a patterned rug, opening a letter, surrounded by scales, a seal, coins, and letters pinned to the wooden wall" style="max-width: 100%; width: 520px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Georg Gisze, a German merchant of the Hanseatic League, painted at his trading house in London: a foreigner settled for years in a city not his own, surrounded by scales, coins, and letters from distant partners. The stranger as trader, near and far at once. <span style="font-size: 12px; color: #5F5340;">Hans Holbein the Younger, 1532. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <div class="step"><div class="step-n">3</div><div>
             <div class="step-h">The stranger as trader</div>
@@ -726,7 +702,7 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9878;&#65039; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
+        <div class="lab">&#9878; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
         <div class="cr"><b>WANDERER / STRANGER</b><span>Passing through, versus settling while remaining unabsorbed.</span></div>
         <div class="cr"><b>OUTSIDER / MEMBER</b><span>The stranger is both: an element of the group, defined by not having been one from the start.</span></div>
         <div class="cr"><b>OBJECTIVE / INDIFFERENT</b><span>Involvement without partisanship, versus no involvement at all.</span></div>
@@ -734,7 +710,7 @@
         <div class="cr"><b>POSITION / TRAIT</b><span>A place in a social structure, versus a quality of a person or people.</span></div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #C7922C;">
+    <div class="card" style="border-left: 5px solid #B8923A;">
         <div class="lab">&#10067; THE STRONGEST OBJECTION</div>
         <p class="p">Simmel&rsquo;s stranger is free of the host group&rsquo;s loyalties, but real strangers carry loyalties of their own: to a home country, a family network, a religious community, trading partners elsewhere. Their judgment is not neutral. It is partial in a different direction. If so, the stranger&rsquo;s objectivity is better described as a different set of blind spots, useful mainly because it does not coincide with the insiders&rsquo; set.</p>
         <p class="p">A modern reader may also resist the trader example, since linking a people to a role risks stereotype. Simmel&rsquo;s defence is his method: he describes a position that exclusion created, and the position, not the people, is his subject. Whether a form can be studied apart from the history that produced it is a fair question to press.</p>
@@ -743,8 +719,8 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top: 3px solid #0E1C42;">
-        <div class="lab">&#127919; FOUR QUESTIONS</div>
+    <div class="card" style="border-top: 3px solid #1F3B2D;">
+        <div class="lab"> FOUR QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Simmel&rsquo;s stranger is neither a total outsider nor a full member. How does his account of nearness and distance held together explain that middle position, and how is it different from simple foreignness?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Simmel notes that many societies historically assigned trading, moneylending, or similar roles specifically to outsiders. Why would a group deliberately keep such functions in the hands of people who are not fully its own?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Simmel describes the stranger&rsquo;s judgment as more objective than an insider&rsquo;s. What does he mean by objectivity here, and is it purchased at any cost to the stranger himself?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
@@ -752,13 +728,13 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9999;&#65039; AFTER THE QUESTIONS</div>
+        <div class="lab"> AFTER THE QUESTIONS</div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 3: what kind of objectivity?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 3: what kind of objectivity?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 The point is structural, not moral. The stranger is not a better or more virtuous observer. He was not raised inside the group&rsquo;s history of grudges, loyalties, and unstated assumptions, so he has less at stake in defending any one account of how things are done here. That freedom suits him for roles a member could not perform impartially, such as settling a dispute between two established families. The cost is real: the distance that yields objectivity also yields suspicion, because the group cannot fully predict someone whose loyalties were formed elsewhere. Objectivity and vulnerability come from the same fact about his position.
             </div>
         </details>
@@ -768,19 +744,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">If a sociologist is not a gossip, a reformer, or a bureaucrat, what exactly is left?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Sociology, on Berger's account, begins with a discipline of attention rather than a body of facts. You have practiced telling debunking apart from cynicism, and you have seen why Berger thinks the sociologist's detachment has to coexist with an obligation to report honestly, not replace it.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Sociology, on Berger's account, begins with a discipline of attention rather than a body of facts. You have practiced telling debunking apart from cynicism, and you have seen why Berger thinks the sociologist's detachment has to coexist with an obligation to report honestly, not replace it.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -789,8 +765,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 5.01 &middot; Berger: An Invitation to Sociology</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -841,12 +817,15 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-05-w5-lesson1-berger-an-invitation-to-sociology", "title": "Lesson 5.01 · Berger: An Invitation to Sociology", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-05-w5-lesson1-berger-an-invitation-to-sociology", "title": "Lesson 5.01 · Berger: An Invitation to Sociology", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-05-w5-lesson1-berger-an-invitation-to-sociology", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"al","code":"2b","role":"teach"},{"fw":"mde","code":"SOC.1","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"ar","code":"SS.2.SOC.13","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}],"blocks":{"tab-parts-1-3":{"hash":"c1abaaf4817c","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"official-function-2":{"hash":"2b47b759b7eb","tags":[{"fw":"al","code":"2b","role":"teach"}]},"tab-parts-4-5":{"hash":"995b84c87811","tags":[{"fw":"mde","code":"SOC.1","role":"teach"}]},"text-study-a":{"hash":"a43c8cf365da","tags":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"}]},"tab-the-argument":{"hash":"08e30c4a0d2b","tags":[{"fw":"ar","code":"SS.2.SOC.13","role":"teach"}]},"four-questions":{"hash":"1ba9366f8351","tags":[{"fw":"ar","code":"SS.2.SOC.13","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"your-response":{"hash":"ff0fd17b5ef0","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"al","code":"2b","role":"teach"},{"fw":"mde","code":"SOC.1","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"ar","code":"SS.2.SOC.13","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}],"blocks":{"tab-parts-1-3":{"hash":"ce048b31afa9","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"}]},"official-function-2":{"hash":"2b47b759b7eb","tags":[{"fw":"al","code":"2b","role":"teach"}]},"tab-parts-4-5":{"hash":"bc45ba3aa054","tags":[{"fw":"mde","code":"SOC.1","role":"teach"}]},"text-study-a":{"hash":"698e0d11dfa7","tags":[{"fw":"fl","code":"SS.912.S.1.2","role":"teach"}]},"tab-the-argument":{"hash":"67940c1a53f9","tags":[{"fw":"ar","code":"SS.2.SOC.13","role":"teach"}]},"four-questions":{"hash":"72c5285236a1","tags":[{"fw":"ar","code":"SS.2.SOC.13","role":"assess"},{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"your-response":{"hash":"90ac0c3bc60d","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

@@ -56,44 +56,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 13.02</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
     .flipgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
-    .ow-flip .fcard-front { font-size: 16px; color: #0E1C42; }
-    .ow-flip .fcard-back { font-size: 14px; color: #1a2340; line-height: 1.55; }
+    .ow-flip .fcard-front { font-size: 16px; color: #1F3B2D; }
+    .ow-flip .fcard-back { font-size: 14px; color: #1E1A16; line-height: 1.55; }
 
     /* ===== Core visual: the mediation gap ===== */
-    .med { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .med-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .med { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .med-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .med-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .med-row { display: flex; align-items: center; gap: 10px; }
-    .med-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 13px 14px; text-align: center; }
+    .med-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 13px 14px; text-align: center; }
     .med-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
     .med-h { font-size: 15px; color: #ffffff; margin-bottom: 5px; }
     .med-b { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
@@ -101,84 +101,84 @@
     .med-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; text-align: center; font-style: italic; }
 
     .exg { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; margin: 14px 0; }
-    .exc { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #55C8E8; border-radius: 7px; padding: 14px 16px; }
-    .exc-h { font-size: 16px; color: #0E1C42; margin-bottom: 6px; }
-    .exc-b { font-size: 15px; color: #1a2340; line-height: 1.55; }
+    .exc { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #E2C277; border-radius: 7px; padding: 14px 16px; }
+    .exc-h { font-size: 16px; color: #1F3B2D; margin-bottom: 6px; }
+    .exc-b { font-size: 15px; color: #1E1A16; line-height: 1.55; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
-    .card { background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .lab { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
+    .card { background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .lab { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
     .p:last-child { margin-bottom: 0; }
     .step { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px 0; }
     .step > div:last-child { flex: 1; min-width: 0; }
-    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-h { font-size: 19px; color: #0E1C42; margin: 3px 0 8px 0; }
-    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1a2340; }
-    .cr b { flex: 0 0 96px; color: #1B6A94; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
+    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-h { font-size: 19px; color: #1F3B2D; margin: 3px 0 8px 0; }
+    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1E1A16; }
+    .cr b { flex: 0 0 96px; color: #6B1F2A; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
     .cr span { flex: 1; min-width: 0; }
 
-    .flow { background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
-    .flow-t { font-size: 12px; color: #0E1C42; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
+    .flow { background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
+    .flow-t { font-size: 12px; color: #1F3B2D; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
     .fr { display: flex; align-items: center; gap: 0; flex-wrap: wrap; justify-content: center; }
-    .fb { flex: 1 1 150px; min-width: 150px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
-    .fb em { display: block; color: #55C8E8; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .fb.gold { background: #C7922C; }
+    .fb { flex: 1 1 150px; min-width: 150px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
+    .fb em { display: block; color: #E2C277; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fb.gold { background: #B8923A; }
     .fb.gold em { color: #FFF3D6; }
-    .fb.soft { background: #E8F6FB; color: #0E1C42; border: 1px solid #C5DCE5; }
-    .fb.soft em { color: #1B6A94; }
-    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #0E1C42; font-size: 20px; }
+    .fb.soft { background: #FFFCF3; color: #1F3B2D; border: 1px solid #D9CBA6; }
+    .fb.soft em { color: #6B1F2A; }
+    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #1F3B2D; font-size: 20px; }
     .fsplit { display: flex; flex-direction: column; gap: 8px; flex: 1.4 1 220px; }
-    .fnote { font-size: 13px; color: #4a5a78; line-height: 1.5; text-align: center; margin-top: 12px; }
-    .dn { text-align: center; color: #0E1C42; font-size: 20px; line-height: 1; margin: 8px 0; }
+    .fnote { font-size: 13px; color: #5F5340; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .dn { text-align: center; color: #1F3B2D; font-size: 20px; line-height: 1; margin: 8px 0; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -190,65 +190,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Technology and Social Relationships</h1><div class="ox-sub">Lesson 13.02 &middot; Urbanization, Technology, and Social Relationships</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 13</div>
-        <div style="font-size: 12px; color: #666;">Urbanization, Technology, and Social Relationships</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 13.02</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Technology and Social Relationships</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Urbanization, Technology, and Social Relationships</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -432,19 +406,19 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="r-context">3 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">4 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">5 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">6 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 13.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Technology and Social Relationships</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 13.02</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Technology and Social Relationships</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -462,33 +436,33 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Can a person be surrounded by connection and still be alone?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Sherry Turkle, a sociologist and psychologist at MIT, named the paradox in the title of a 2011 book.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Can a person be surrounded by connection and still be alone?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Sherry Turkle, a sociologist and psychologist at MIT, named the paradox in the title of a 2011 book.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> apply T&ouml;nnies's Gemeinschaft/Gesellschaft distinction to a specific communications technology, and defend the classification against an obvious objection.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> apply T&ouml;nnies's Gemeinschaft/Gesellschaft distinction to a specific communications technology, and defend the classification against an obvious objection.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish bridging from bonding social capital in Putnam's sense, and evaluate whether a given technology builds one, the other, both, or neither.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish bridging from bonding social capital in Putnam's sense, and evaluate whether a given technology builds one, the other, both, or neither.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why the sociologist's question about any new technology is not "is it good or bad" but what specific relationships it enables and discourages.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain why the sociologist's question about any new technology is not "is it good or bad" but what specific relationships it enables and discourages.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; CONNECTION AND DISCONNECTION</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; CONNECTION AND DISCONNECTION</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="med">
@@ -516,15 +490,15 @@
             <div class="med-note">Every communications technology in history has triggered this same worry, and been partly right and partly wrong about it. The task is finding out which parts, for this technology.</div>
         </div>
 
-        <figure data-pd="w13-telephone-operators-switchboard.jpg" style="margin: 18px 0 18px 0; text-align: center;"><img src="../media/w13-telephone-operators-switchboard.jpg" alt="Row of women telephone operators wearing earpieces and connecting calls at a long switchboard with cords" style="max-width: 100%; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Telephone operators at a switchboard, about 1914 to 1917: voices joined across distance by equipment and intermediaries, with no faces in view. <span style="font-size: 12px; color: #6b7a99;">Harris &amp; Ewing, 1914&ndash;1917. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w13-telephone-operators-switchboard.jpg" style="margin: 18px 0 18px 0; text-align: center;"><img src="../media/w13-telephone-operators-switchboard.jpg" alt="Row of women telephone operators wearing earpieces and connecting calls at a long switchboard with cords" style="max-width: 100%; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Telephone operators at a switchboard, about 1914 to 1917: voices joined across distance by equipment and intermediaries, with no faces in view. <span style="font-size: 12px; color: #5F5340;">Harris &amp; Ewing, 1914&ndash;1917. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 10px 0 10px 0;">Turkle&rsquo;s title, <em>Alone Together</em>, captures one of the central paradoxes of contemporary social life. The title names a condition many people have experienced: being surrounded by other people while feeling, in some meaningful sense, alone; or, conversely, being technically connected to hundreds or thousands of people while being, in some equally meaningful sense, together with none of them. The smartphone, Turkle argues, has not destroyed human connection. It has transformed it, in ways not yet fully understood, and some of what has been transformed may have mattered more than we realized when we gave it up.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 10px 0 10px 0;">Turkle&rsquo;s title, <em>Alone Together</em>, captures one of the central paradoxes of contemporary social life. The title names a condition many people have experienced: being surrounded by other people while feeling, in some meaningful sense, alone; or, conversely, being technically connected to hundreds or thousands of people while being, in some equally meaningful sense, together with none of them. The smartphone, Turkle argues, has not destroyed human connection. It has transformed it, in ways not yet fully understood, and some of what has been transformed may have mattered more than we realized when we gave it up.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The question is not new: every major communications technology in history, the printing press, the telegraph, the telephone, radio, television, has prompted anxiety about its effects on social life, and those anxieties have been both vindicated and refuted in various respects. The task for the sociologist is not to take a side but to ask the right questions: what kind of social relationships does this technology enable? What kind does it discourage? How does it change the conditions of social solidarity, social capital, and community?</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The question is not new: every major communications technology in history, the printing press, the telegraph, the telephone, radio, television, has prompted anxiety about its effects on social life, and those anxieties have been both vindicated and refuted in various respects. The task for the sociologist is not to take a side but to ask the right questions: what kind of social relationships does this technology enable? What kind does it discourage? How does it change the conditions of social solidarity, social capital, and community?</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; KEY TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> KEY TERMS</div>
         <div class="exg">
             <div class="exc">
                 <div class="exc-h">Social Technology</div>
@@ -541,13 +515,13 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; TECHNOLOGY AND T&Ouml;NNIES</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; TECHNOLOGY AND T&Ouml;NNIES</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Ferdinand T&ouml;nnies distinguished Gemeinschaft, the personal, warm, and direct bonds of community, from Gesellschaft, the impersonal, contractual, and mediated bonds of society. One way to analyze communications technology sociologically is to ask whether it enables Gemeinschaft-type relationships, Gesellschaft-type relationships, or something new that neither concept quite captures. The telephone enables direct, personal, voice-mediated communication across distance; it seems to support Gemeinschaft even while disembedding it from place. Social media platforms enable broad, thin, largely impersonal connection across large networks; they seem to extend Gesellschaft into social life. But neither description is fully adequate. People form genuine deep attachments online, and social media can support local communities as well as dissolve them.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Ferdinand T&ouml;nnies distinguished Gemeinschaft, the personal, warm, and direct bonds of community, from Gesellschaft, the impersonal, contractual, and mediated bonds of society. One way to analyze communications technology sociologically is to ask whether it enables Gemeinschaft-type relationships, Gesellschaft-type relationships, or something new that neither concept quite captures. The telephone enables direct, personal, voice-mediated communication across distance; it seems to support Gemeinschaft even while disembedding it from place. Social media platforms enable broad, thin, largely impersonal connection across large networks; they seem to extend Gesellschaft into social life. But neither description is fully adequate. People form genuine deep attachments online, and social media can support local communities as well as dissolve them.</p>
 
         <div class="optima-widget ow-scale">
-            <div class="widget-kicker">&#9889; TRY IT &middot; PLACE IT ON THE SPECTRUM</div>
+            <div class="widget-kicker"> TRY IT &middot; PLACE IT ON THE SPECTRUM</div>
             <div class="widget-question">For each use of technology, decide where it falls between T&ouml;nnies's two poles. Judge by what the relationship actually does, not by which device is involved.</div>
 
             <div class="widget-row" data-correct="1" data-fb="Leans Gemeinschaft. The call is mediated by a screen, but the content, a grandmother and grandchildren, a recurring personal ritual, is exactly the kind of warm, particular, non-substitutable bond T&ouml;nnies calls Gemeinschaft. The technology disembeds it from place without converting it into something impersonal." data-hint="Ask what the call is actually carrying: a recurring personal bond between specific people who matter to each other individually, or an anonymous, replaceable transaction?">
@@ -582,13 +556,13 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; TECHNOLOGY AND PUTNAM</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; TECHNOLOGY AND PUTNAM</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Robert Putnam, in <em>Bowling Alone</em>, was writing in 2000, at the dawn of the social media era. He identified television as one of the major culprits in the decline of social capital: it privatized leisure time, replacing civic participation with passive consumption in the home. His analysis of television provides a template for analyzing subsequent technologies. The question for each one is not "is it good or bad?" but "does it build bridging and bonding social capital, or does it replace the activities that build them?" The smartphone and social media present a more complex picture than television: they can organize political action, maintain distant relationships, build communities of shared interest, and facilitate local coordination; they can also displace face-to-face interaction, substitute a parasocial relationship for a genuine community, and create the appearance of connection without its substance.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Robert Putnam, in <em>Bowling Alone</em>, was writing in 2000, at the dawn of the social media era. He identified television as one of the major culprits in the decline of social capital: it privatized leisure time, replacing civic participation with passive consumption in the home. His analysis of television provides a template for analyzing subsequent technologies. The question for each one is not "is it good or bad?" but "does it build bridging and bonding social capital, or does it replace the activities that build them?" The smartphone and social media present a more complex picture than television: they can organize political action, maintain distant relationships, build communities of shared interest, and facilitate local coordination; they can also displace face-to-face interaction, substitute a parasocial relationship for a genuine community, and create the appearance of connection without its substance.</p>
 
         <div class="optima-widget ow-flip-group">
-            <div class="widget-kicker">&#9889; FLIP EACH CARD</div>
+            <div class="widget-kicker"> FLIP EACH CARD</div>
             <div class="widget-question">One technology, read through Putnam's two kinds of social capital. The two readings are not opposites competing for the right answer; often both are true of the same platform at once.</div>
             <div class="flipgrid">
                 <div class="ow-flip">
@@ -611,19 +585,19 @@
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 13B</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Sight, Hearing, and the Architecture of Contact</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 13B</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Sight, Hearing, and the Architecture of Contact</div>
         <div style="font-size: 16px; color: #444;">Simmel, <em>Soziologie der Sinne</em> (<em>Sociology of the Senses</em>), essay (1907), later part of <em>Soziologie</em> (1908)</div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #2196D0; background: #E8F6FB;">
-        <div class="lab" style="color: #1B6A94;">&#128161; CONTEXT</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Simmel&rsquo;s sociology starts from interaction: society is made of countless small acts of people affecting one another. This short essay asks a question no one had asked systematically. If interaction runs through the senses, does it matter which sense carries it? Simmel argues that it does, because each sense gives people a different kind of access to one another, and so supports a different kind of bond. The essay follows the metropolis essay of 1903, which described the guarded mind of the city dweller. Here the question is how city dwellers actually perceive one another.</div>
+    <div class="card" style="border-left: 5px solid #6B1F2A; background: #FFFCF3;">
+        <div class="lab" style="color: #6B1F2A;"> CONTEXT</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Simmel&rsquo;s sociology starts from interaction: society is made of countless small acts of people affecting one another. This short essay asks a question no one had asked systematically. If interaction runs through the senses, does it matter which sense carries it? Simmel argues that it does, because each sense gives people a different kind of access to one another, and so supports a different kind of bond. The essay follows the metropolis essay of 1903, which described the guarded mind of the city dweller. Here the question is how city dwellers actually perceive one another.</div>
     </div>
 
     <div class="card">
-        <div class="lab">&#128202; THE ARGUMENT AT A GLANCE</div>
+        <div class="lab"> THE ARGUMENT AT A GLANCE</div>
         <div class="flow">
             <div class="flow-t">WHAT EACH SENSE DOES TO CONTACT</div>
             <div class="fr">
@@ -645,7 +619,7 @@
 <section class="obl-panel" data-obl-panel="r-argument">
 <!-- Tab The argument -->
     <div class="card">
-        <div class="lab">&#128214; THE ARGUMENT, SECTION BY SECTION</div>
+        <div class="lab"> THE ARGUMENT, SECTION BY SECTION</div>
 
         <div class="step"><div class="step-n">1</div><div>
             <div class="step-h">The senses are sociological instruments</div>
@@ -674,7 +648,7 @@
             <div class="cr"><b>ILLUSTRATION</b><span>A broadcast or a recording is hearing without return. (Optima example, not Simmel&rsquo;s.)</span></div>
         </div></div>
 
-        <figure data-pd="w13-daumier-third-class-carriage.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w13-daumier-third-class-carriage.jpg" alt="Painting of passengers packed on the benches of a railway carriage, looking down, sideways, or asleep, with a mother and child at the right" style="max-width: 100%; width: 520px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">A railway carriage: strangers in view of one another for a long stretch, each looking away. The setting Simmel&rsquo;s argument has in mind when it turns to the modern city. <span style="font-size: 12px; color: #6b7a99;">Honor&eacute; Daumier, 1856&ndash;1858. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w13-daumier-third-class-carriage.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w13-daumier-third-class-carriage.jpg" alt="Painting of passengers packed on the benches of a railway carriage, looking down, sideways, or asleep, with a mother and child at the right" style="max-width: 100%; width: 520px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">A railway carriage: strangers in view of one another for a long stretch, each looking away. The setting Simmel&rsquo;s argument has in mind when it turns to the modern city. <span style="font-size: 12px; color: #5F5340;">Honor&eacute; Daumier, 1856&ndash;1858. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <div class="step"><div class="step-n">5</div><div>
             <div class="step-h">The city: seeing without hearing</div>
@@ -691,14 +665,14 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9878;&#65039; THE DISTINCTIONS THAT CARRY THE ESSAY</div>
+        <div class="lab">&#9878; THE DISTINCTIONS THAT CARRY THE ESSAY</div>
         <div class="cr"><b>MUTUAL / ONE-SIDED</b><span>Contact that returns automatically, as the glance does, versus contact that can run in one direction.</span></div>
         <div class="cr"><b>EYE / EAR</b><span>Sight makes the person present and exposed. Hearing receives without a built-in return.</span></div>
         <div class="cr"><b>FACE / VOICE</b><span>The face shows a person to be read. A voice with no face shows less of the person.</span></div>
         <div class="cr"><b>SEEING / SPEAKING</b><span>The city multiplies the first and thins out the second.</span></div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #C7922C;">
+    <div class="card" style="border-left: 5px solid #B8923A;">
         <div class="lab">&#10067; THE STRONGEST OBJECTION</div>
         <p class="p">Reciprocity of the glance holds only when both parties can see each other. Someone can look at a person who cannot see back: through a window, from behind a camera, or at a recorded or streamed image. Sight can be made as one-sided as hearing once the arrangement allows it. So reciprocity belongs to the arrangement of contact rather than to the sense itself, and the argument needs that refinement.</p>
         <p class="p">A second objection runs the other way. In conversation, hearing is mutual too: each person hears the other. Simmel&rsquo;s point concerns what the sense provides on its own, not what two people can build with speech, but the contrast between eye and ear is less sharp once people are talking.</p>
@@ -707,8 +681,8 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top: 3px solid #0E1C42;">
-        <div class="lab">&#127919; FOUR QUESTIONS</div>
+    <div class="card" style="border-top: 3px solid #1F3B2D;">
+        <div class="lab"> FOUR QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Why is the mutual glance called the purest interaction? What changes in a relationship when that built-in reciprocity is removed?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Apply the eye and ear contrast to a technology of your choice: a phone call, a video call, a text thread, a livestream. Does it preserve the reciprocity of the eye, the asymmetry of the ear, or something Simmel has no category for?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Why might a species with language still need such a developed capacity for reading faces? What is lost when text, or a voice with no visible face, substitutes for it?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
@@ -716,22 +690,22 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9999;&#65039; AFTER THE QUESTIONS</div>
+        <div class="lab"> AFTER THE QUESTIONS</div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 2: a video call, a text thread, and a livestream
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 2: a video call, a text thread, and a livestream
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 A video call comes closest to the reciprocity of the eye: both parties can see and be seen at once, even through a screen. A text thread has neither the eye&rsquo;s reciprocity nor the ear&rsquo;s asymmetry in pure form. It substitutes a written trace for both, which is part of why tone is easy to misread. A livestream is close to pure asymmetry: the audience sees without being seen, the ear&rsquo;s condition applied to sight. That last case shows reciprocity belongs to the arrangement, not the sense. Sight can be made one-sided once the technology allows it.
             </div>
         </details>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 4: more like a face or more like money?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 4: more like a face or more like money?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Both answers have a case, and the strongest response holds them together. Toward money: a feed or message thread reduces a person to what can be recorded and measured, and removes the involuntary mutuality of the glance. Toward the face: unlike a coin, a screen can still carry a face, a voice, and real information about another person&rsquo;s inner state. Communications technology is not one thing sociologically. Some of what it carries behaves like money, matter-of-fact and calculable. Some behaves like a face, however degraded. Turkle&rsquo;s worry is that people may not always notice which one they are getting.
             </div>
         </details>
@@ -741,19 +715,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Can a person be surrounded by connection and still be alone?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">No technology is simply good or bad for social life; each one has to be examined for what specific relationships it enables and what it discourages, using frameworks such as T&ouml;nnies&rsquo;s and Putnam&rsquo;s. That examination is itself an exercise in self-government. A person who only reacts to whatever a platform makes easiest is being governed by its design. A person who asks, of any given use of technology, whether it is building Gemeinschaft or Gesellschaft, bridging capital or bonding capital, or neither, has taken back some of the choosing.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">No technology is simply good or bad for social life; each one has to be examined for what specific relationships it enables and what it discourages, using frameworks such as T&ouml;nnies&rsquo;s and Putnam&rsquo;s. That examination is itself an exercise in self-government. A person who only reacts to whatever a platform makes easiest is being governed by its design. A person who asks, of any given use of technology, whether it is building Gemeinschaft or Gesellschaft, bridging capital or bonding capital, or neither, has taken back some of the choosing.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -762,8 +736,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 13.02 &middot; Technology and Social Relationships</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -813,12 +787,15 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-13-w13-lesson2-technology-and-social-relationships", "title": "Lesson 13.02 · Technology and Social Relationships", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-13-w13-lesson2-technology-and-social-relationships", "title": "Lesson 13.02 · Technology and Social Relationships", "grading": {"points": 6, "checks": 4}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-13-w13-lesson2-technology-and-social-relationships", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(18)(C)","role":"teach"},{"fw":"fl","code":"SS.912.S.6.4","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"fl","code":"SS.912.S.4.11","role":"assess"}],"blocks":{"step-2":{"hash":"782356ab0371","tags":[{"fw":"tx","code":"113.46(c)(18)(C)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"}]},"key-terms":{"hash":"68e534926eb3","tags":[{"fw":"mde","code":"SOC.6","role":"teach"}]},"part-technology-and-putnam":{"hash":"3a5dc0817543","tags":[{"fw":"fl","code":"SS.912.S.6.4","role":"teach"}]},"tab-the-argument":{"hash":"6e78aa962a94","tags":[{"fw":"fl","code":"SS.912.S.4.11","role":"teach"}]},"four-questions":{"hash":"225a75f0a446","tags":[{"fw":"fl","code":"SS.912.S.4.11","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.1.1","role":"assess"}]},"your-response":{"hash":"81dcf48886ca","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(18)(C)","role":"teach"},{"fw":"fl","code":"SS.912.S.6.4","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"fl","code":"SS.912.S.4.11","role":"assess"}],"blocks":{"step-2":{"hash":"782356ab0371","tags":[{"fw":"tx","code":"113.46(c)(18)(C)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"}]},"key-terms":{"hash":"15ea1848fa90","tags":[{"fw":"mde","code":"SOC.6","role":"teach"}]},"part-technology-and-putnam":{"hash":"81d4614cb194","tags":[{"fw":"fl","code":"SS.912.S.6.4","role":"teach"}]},"tab-the-argument":{"hash":"7fe9e78801d3","tags":[{"fw":"fl","code":"SS.912.S.4.11","role":"teach"}]},"four-questions":{"hash":"df8624edc015","tags":[{"fw":"fl","code":"SS.912.S.4.11","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.1.1","role":"assess"}]},"your-response":{"hash":"a4607c8d3548","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

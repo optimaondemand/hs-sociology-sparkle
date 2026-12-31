@@ -39,42 +39,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 8.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the vacuum and what fills it ===== */
-    .vac { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .vac-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .vac { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .vac-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .vac-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .vac-row { display: flex; align-items: stretch; gap: 10px; }
     .vac-row + .vac-row { margin-top: 14px; }
-    .vac-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 13px 14px; }
+    .vac-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 13px 14px; }
     .vac-box.bad { border-top-color: #C0392B; background: rgba(192,57,43,0.14); }
     .vac-box.good { border-top-color: #2A9D5C; background: rgba(42,157,92,0.14); }
     .vac-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
@@ -82,65 +82,65 @@
     .vac-b { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
     .vac-arrow { color: rgba(255,255,255,0.35); font-size: 20px; flex-shrink: 0; display: flex; align-items: center; }
 
-    .key-terms { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 18px 22px; margin: 14px 0; }
-    .key-terms dt { font-size: 16px; color: #0E1C42; margin-top: 10px; }
+    .key-terms { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 18px 22px; margin: 14px 0; }
+    .key-terms dt { font-size: 16px; color: #1F3B2D; margin-top: 10px; }
     .key-terms dt:first-child { margin-top: 0; }
-    .key-terms dd { font-size: 16px; color: #1a2340; line-height: 1.6; margin: 4px 0 0 0; }
+    .key-terms dd { font-size: 16px; color: #1E1A16; line-height: 1.6; margin: 4px 0 0 0; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .sect { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
     .src .ed { font-family: "Segoe UI", sans-serif; font-size: 14px; color: #7a6a45; font-style: italic; background: #F5F2E8; border-radius: 5px; padding: 10px 14px; line-height: 1.55; margin-bottom: 15px; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -152,65 +152,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>The Quest for Community and the Intermediate Institution</h1><div class="ox-sub">Lesson 8.01 &middot; Nisbet and Putnam on Institutions and Social Capital</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 8</div>
-        <div style="font-size: 12px; color: #666;">Nisbet and Putnam on Institutions and Social Capital</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 8.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">The Quest for Community and the Intermediate Institution</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Nisbet and Putnam on Institutions and Social Capital</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -394,21 +368,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-before">5 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">6 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">7 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 8.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Nisbet: The Quest for Community and the Intermediate Institution</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 8.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Nisbet: The Quest for Community and the Intermediate Institution</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -426,50 +400,50 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Why would the most educated societies in history produce the century's worst tyrannies?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Robert Nisbet's answer was not that any nation was uniquely evil. It was structural: strip away the institutions that stand between a person and the state, and something will rush in to fill the emptiness. Sometimes it is a well-meaning bureaucracy. Sometimes it is much worse.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Why would the most educated societies in history produce the century's worst tyrannies?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Robert Nisbet's answer was not that any nation was uniquely evil. It was structural: strip away the institutions that stand between a person and the state, and something will rush in to fill the emptiness. Sometimes it is a well-meaning bureaucracy. Sometimes it is much worse.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Nisbet's argument that the destruction of intermediate institutions, not national character, explains the totalitarian movements of the twentieth century.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Nisbet's argument that the destruction of intermediate institutions, not national character, explains the totalitarian movements of the twentieth century.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> apply the principle of subsidiarity to a new case and decide whether a given function belongs to a smaller unit, the state, or neither.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> apply the principle of subsidiarity to a new case and decide whether a given function belongs to a smaller unit, the state, or neither.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> evaluate his counterintuitive claim that freedom requires community, and name the premise a thinker in the Hobbes-Locke tradition would reject.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> evaluate his counterintuitive claim that freedom requires community, and name the premise a thinker in the Hobbes-Locke tradition would reject.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE GREAT EMPTINESS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE GREAT EMPTINESS</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">Before you read further: why do you think the most technologically advanced, formally educated societies in Europe produced, within a single generation, the worst totalitarian movements the world had seen? Pick the explanation that sounds most right to you. (No wrong answer.)</div>
             <div class="widget-options">
-                <button data-response="A common answer, and Nisbet spends a chapter arguing against it. He thought explanations that stop at national character let the actual mechanism go unexamined, since the same pattern shows up in more than one country with very different histories.">&#127981; Something specific to those national cultures</button>
-                <button data-response="Closer to Nisbet's own view, though he would put it more precisely: not a downturn but a vacuum. He is less interested in bad conditions than in what fills the space left when the ordinary structures of belonging disappear.">&#128176; A severe economic depression left people desperate</button>
-                <button data-response="This is Nisbet's actual argument, and you will see the mechanism spelled out today. The institutions he means are not the government. They are the family, the church, the guild, and the local community.">&#127970; The loss of the institutions that used to stand between people and the state</button>
-                <button data-response="A reasonable guess, but Nisbet's account does not rest mainly on propaganda or persuasion technique. He thinks the deeper cause is what the audience for that propaganda was missing before anyone spoke to it.">&#128225; Skilled propaganda that manipulated ordinary people</button>
+                <button data-response="A common answer, and Nisbet spends a chapter arguing against it. He thought explanations that stop at national character let the actual mechanism go unexamined, since the same pattern shows up in more than one country with very different histories."> Something specific to those national cultures</button>
+                <button data-response="Closer to Nisbet's own view, though he would put it more precisely: not a downturn but a vacuum. He is less interested in bad conditions than in what fills the space left when the ordinary structures of belonging disappear."> A severe economic depression left people desperate</button>
+                <button data-response="This is Nisbet's actual argument, and you will see the mechanism spelled out today. The institutions he means are not the government. They are the family, the church, the guild, and the local community."> The loss of the institutions that used to stand between people and the state</button>
+                <button data-response="A reasonable guess, but Nisbet's account does not rest mainly on propaganda or persuasion technique. He thinks the deeper cause is what the audience for that propaganda was missing before anyone spoke to it."> Skilled propaganda that manipulated ordinary people</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Robert Nisbet published <em>The Quest for Community</em> in 1953, eight years after the end of the Second World War. He was trying to explain something that seemed, at first glance, paradoxical: how the most technologically advanced and formally educated societies in history had produced, within a single generation, the most catastrophic totalitarian movements the world had ever seen. His answer was not that the German, Italian, or Russian peoples were uniquely evil. It was that modern societies had systematically destroyed the intermediate institutions, family, church, guild, local community, and voluntary association, that stand between the individual and the state, and that in their absence, individuals had become desperate for any form of belonging, identity, and purpose that presented itself.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Robert Nisbet published <em>The Quest for Community</em> in 1953, eight years after the end of the Second World War. He was trying to explain something that seemed, at first glance, paradoxical: how the most technologically advanced and formally educated societies in history had produced, within a single generation, the most catastrophic totalitarian movements the world had ever seen. His answer was not that the German, Italian, or Russian peoples were uniquely evil. It was that modern societies had systematically destroyed the intermediate institutions, family, church, guild, local community, and voluntary association, that stand between the individual and the state, and that in their absence, individuals had become desperate for any form of belonging, identity, and purpose that presented itself.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The totalitarian movements of the twentieth century, Nisbet argued, were not aberrations. They were symptoms of a crisis of community that modern individualism had been producing for a century, the crisis of a person without meaningful membership in any group smaller than the nation. When Gemeinschaft collapses and Gesellschaft fails to provide genuine belonging, to use T&ouml;nnies's terms, people do not become contentedly autonomous individuals. They become anxious and lonely people seeking community in the wrong places.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The totalitarian movements of the twentieth century, Nisbet argued, were not aberrations. They were symptoms of a crisis of community that modern individualism had been producing for a century, the crisis of a person without meaningful membership in any group smaller than the nation. When Gemeinschaft collapses and Gesellschaft fails to provide genuine belonging, to use T&ouml;nnies's terms, people do not become contentedly autonomous individuals. They become anxious and lonely people seeking community in the wrong places.</p>
 
         <div class="key-terms">
             <h5>Key Terms</h5>
@@ -484,12 +458,12 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE ARGUMENT FOR INTERMEDIATE INSTITUTIONS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE ARGUMENT FOR INTERMEDIATE INSTITUTIONS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Nisbet's argument is structural. The state needs to perform certain functions: defense, law enforcement, the regulation of commerce, the provision of public goods. But the state is a very poor provider of the goods that make human life worth living: meaning, identity, belonging, love, and the experience of being known by and responsible for specific other people. These goods require a social scale the state cannot achieve. They require the family, the neighborhood, the congregation, and the local school, groups small enough for personal knowledge and dense enough for genuine obligation.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Nisbet's argument is structural. The state needs to perform certain functions: defense, law enforcement, the regulation of commerce, the provision of public goods. But the state is a very poor provider of the goods that make human life worth living: meaning, identity, belonging, love, and the experience of being known by and responsible for specific other people. These goods require a social scale the state cannot achieve. They require the family, the neighborhood, the congregation, and the local school, groups small enough for personal knowledge and dense enough for genuine obligation.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">When intermediate institutions are weak, two things happen simultaneously. Individuals lose the primary sources of meaning, identity, and belonging that human beings require. And the state expands to fill the vacuum, offering welfare, identity, purpose, and belonging in bureaucratic form. This expansion is not necessarily malicious. Often it is genuinely compassionate. But bureaucratic belonging is a poor substitute for personal community, and a state that provides everything tends to require everything in return.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">When intermediate institutions are weak, two things happen simultaneously. Individuals lose the primary sources of meaning, identity, and belonging that human beings require. And the state expands to fill the vacuum, offering welfare, identity, purpose, and belonging in bureaucratic form. This expansion is not necessarily malicious. Often it is genuinely compassionate. But bureaucratic belonging is a poor substitute for personal community, and a state that provides everything tends to require everything in return.</p>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="vac">
@@ -530,13 +504,13 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; WHO DOES WHAT: SUBSIDIARITY IN PRACTICE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; WHO DOES WHAT: SUBSIDIARITY IN PRACTICE</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 12px 0;">Subsidiarity sounds abstract until you apply it to real cases, and Nisbet's diagnosis depends on being able to tell three things apart: a healthy intermediate institution doing its own proper work, the state legitimately performing a function that genuinely belongs to it, and the state stepping into a role it should not have to fill because something smaller has gone quiet. Sort these five cases.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 12px 0;">Subsidiarity sounds abstract until you apply it to real cases, and Nisbet's diagnosis depends on being able to tell three things apart: a healthy intermediate institution doing its own proper work, the state legitimately performing a function that genuinely belongs to it, and the state stepping into a role it should not have to fill because something smaller has gone quiet. Sort these five cases.</p>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHICH IS IT?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHICH IS IT?</div>
             <div class="widget-question">For each case, decide which of the three Nisbet would call it. Judge by function and scale, not by whether the outcome sounds good.</div>
 
             <div class="widget-row" data-correct="1" data-fb="The state performing its own proper function. National defense and treaty-making cannot be done at the scale of a family or a guild. Nisbet never argues the state should do nothing, only that it should not do everything." data-hint="Could a neighborhood or a congregation plausibly do this instead? If the answer is clearly no, look at what kind of function it is.">
@@ -577,31 +551,33 @@
             <button class="widget-reset">Reset</button>
         </div>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w8_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>Nisbet published "The Quest for Community" in 1953. What historical event was he primarily trying to explain?</span></div><div class="ox-opts"><button>The Great Depression and the New Deal</button><button>The spread of communism in Asia</button><button data-ok="1">The rise of totalitarian movements in 20th-century Europe</button><button>The decline of organized religion in Western societies</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w8_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>What does Nisbet mean by "intermediate institutions"?</span></div><div class="ox-opts"><button data-ok="1">Institutions that stand between the individual and the state: family, church, local community, voluntary association</button><button>Institutions of moderate size between small and large organizations</button><button>Government agencies that mediate between citizens and the national government</button><button>Schools and universities that train people for intermediate-level jobs</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w8_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>According to Nisbet, what happens when intermediate institutions weaken?</span></div><div class="ox-opts"><button>Individuals become more self-reliant and autonomous</button><button>Markets become more efficient and productive</button><button>Democratic participation increases as individuals engage directly with the state</button><button data-ok="1">Individuals lose primary sources of meaning and belonging while the state expands to fill the vacuum</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w8_reading-4" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>The principle of "subsidiarity" holds that:</span></div><div class="ox-opts"><button>The national government should provide all essential social services</button><button data-ok="1">Social functions should be performed by the smallest competent unit</button><button>Individuals are the basic unit of all social organization</button><button>The market is always more efficient than the state</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w8_reading-6" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>Nisbet's account of alienation most closely resembles which other concept from this course?</span></div><div class="ox-opts"><button>Durkheim's concept of anomie</button><button>Hobbes's state of nature</button><button data-ok="1">All three of the above</button><button>Tocqueville's concept of soft despotism</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w8_reading-7" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>The Latin root "alienus" means:</span></div><div class="ox-opts"><button>Strange or foreign</button><button data-ok="1">Belonging to another</button><button>Isolated or alone</button><button>Without purpose</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; FREEDOM REQUIRES COMMUNITY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; FREEDOM REQUIRES COMMUNITY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Nisbet's most counterintuitive claim is that individual freedom requires strong intermediate institutions rather than being threatened by them. The liberal tradition, following Hobbes and Locke, tended to see freedom as freedom from: the absence of external constraint. Nisbet argues that this negative conception of freedom is inadequate. A person genuinely free is a person who has the social resources, the community, the identity, the moral framework, the relationships of mutual obligation, within which genuine choices can be made and genuine purposes pursued. An individual stripped of all communal membership is not more free. She is less free, because she lacks the social substance within which freedom is exercised. This is, in essence, the Aristotelian argument that humans are political animals, applied to the specific crisis of modern mass society.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Nisbet's most counterintuitive claim is that individual freedom requires strong intermediate institutions rather than being threatened by them. The liberal tradition, following Hobbes and Locke, tended to see freedom as freedom from: the absence of external constraint. Nisbet argues that this negative conception of freedom is inadequate. A person genuinely free is a person who has the social resources, the community, the identity, the moral framework, the relationships of mutual obligation, within which genuine choices can be made and genuine purposes pursued. An individual stripped of all communal membership is not more free. She is less free, because she lacks the social substance within which freedom is exercised. This is, in essence, the Aristotelian argument that humans are political animals, applied to the specific crisis of modern mass society.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook, write the strongest objection a follower of Hobbes or Locke would raise "></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above, write the strongest objection a follower of Hobbes or Locke would raise against Nisbet. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above, write the strongest objection a follower of Hobbes or Locke would raise against Nisbet. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 A Hobbesian or Lockean critic would reject the premise that freedom needs any social content at all. For Hobbes, freedom is simply the absence of external impediment to motion, full stop, and adding a requirement of community membership smuggles in a value judgment about what freedom is <em>for</em>. For Locke, a person in the state of nature already possesses natural rights and natural reason before any society forms, which means community is a convenience for protecting freedom rather than a condition of having it. Nisbet's reply would be that a purely negative freedom, freedom with nothing to do and nowhere to belong, is formally intact and practically worthless, and that the mass movements he studied recruited exactly the people who had that kind of empty freedom and found it unbearable. Whether an empty freedom still counts as freedom in the fullest sense is a genuine disagreement, not a misunderstanding on either side.
             </div>
         </details>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; WHERE THIS ARGUMENT IS GOING</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; WHERE THIS ARGUMENT IS GOING</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Nisbet was not writing in a vacuum himself. His diagnosis has a direct ancestor in Tocqueville, who warned that democratic equality could dissolve the associations a free society depends on, and it has a direct descendant in Robert Putnam, who went looking for evidence that the decline Tocqueville feared and Nisbet described had actually happened. The reading in this lesson is Tocqueville's own account of how political association trains citizens in exactly the habits Nisbet says a healthy intermediate life requires.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Nisbet was not writing in a vacuum himself. His diagnosis has a direct ancestor in Tocqueville, who warned that democratic equality could dissolve the associations a free society depends on, and it has a direct descendant in Robert Putnam, who went looking for evidence that the decline Tocqueville feared and Nisbet described had actually happened. The reading in this lesson is Tocqueville's own account of how political association trains citizens in exactly the habits Nisbet says a healthy intermediate life requires.</p>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w8_reading-5" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>Nisbet's argument about freedom is "counterintuitive" because:</span></div><div class="ox-opts"><button data-ok="1">He argues that individual freedom actually requires strong intermediate institutions rather than being threatened by them</button><button>He claims that too much freedom causes anxiety</button><button>He believes that the state provides more genuine freedom than private associations</button><button>He thinks freedom is impossible in modern societies</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w8_reading-8" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>Which ancient thinker does the lesson identify as the source of the argument that freedom requires community?</span></div><div class="ox-opts"><button>Plato</button><button>Socrates</button><button>Cicero</button><button data-ok="1">Aristotle</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -613,25 +589,25 @@
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 8A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Associations as Schools of Democracy</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 8A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Associations as Schools of Democracy</div>
         <div style="font-size: 16px; color: #444;">Tocqueville, <em>Democracy in America</em>, Volume II, Part II, Chapters VI and VII. Translated by Henry Reeve.</div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHERE THIS FITS</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">This is the chapter pair this lesson has in mind when it discusses the schools that intermediate institutions run. Read it as Tocqueville's own account of what a political association actually teaches a citizen, which is exactly the kind of institution Nisbet says a healthy society cannot do without. One note on scope: this guide covers Chapters VI and VII, on <strong>political</strong> associations, forming parties, running campaigns, and the newspaper that connects scattered citizens who share an opinion. Chapter V, the chapter immediately before this one, treats <strong>civil</strong> associations, everything Americans organize for that has nothing to do with politics.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHERE THIS FITS</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">This is the chapter pair this lesson has in mind when it discusses the schools that intermediate institutions run. Read it as Tocqueville's own account of what a political association actually teaches a citizen, which is exactly the kind of institution Nisbet says a healthy society cannot do without. One note on scope: this guide covers Chapters VI and VII, on <strong>political</strong> associations, forming parties, running campaigns, and the newspaper that connects scattered citizens who share an opinion. Chapter V, the chapter immediately before this one, treats <strong>civil</strong> associations, everything Americans organize for that has nothing to do with politics.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; WHY YOU ARE READING THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville is making two connected arguments here. First, that a free press and freedom of association are inseparable, because a newspaper is the only mechanism that lets thousands of isolated citizens who share an opinion find one another. Second, that political associations and civil associations reinforce each other: skill practiced in one transfers to the other, and destroying either weakens both.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Read for the specific skills he claims an association teaches. He does not say associations are merely efficient. He calls them schools, and a school has to be teaching something in particular.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHY YOU ARE READING THIS</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville is making two connected arguments here. First, that a free press and freedom of association are inseparable, because a newspaper is the only mechanism that lets thousands of isolated citizens who share an opinion find one another. Second, that political associations and civil associations reinforce each other: skill practiced in one transfers to the other, and destroying either weakens both.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Read for the specific skills he claims an association teaches. He does not say associations are merely efficient. He calls them schools, and a school has to be teaching something in particular.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
         <ol class="q-list">
             <li>Tocqueville observes that Americans form associations for political purposes and for civil purposes. What is the difference between the two, in his own terms? Why does he think civil associations matter as much as political ones?</li>
             <li>Tocqueville describes voluntary associations as schools of political skill. What specific skills does participation in an association teach, according to the text? How do these skills transfer to political life?</li>
@@ -679,22 +655,22 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Tocqueville observes that Americans form associations for political purposes and for civil purposes. What is the difference between the two, in his own terms? Why does he think civil associations matter as much as political ones?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Tocqueville describes voluntary associations as schools of political skill. What specific skills does participation in an association teach, according to the text? How do these skills transfer to political life?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>What is Tocqueville's argument about the relationship between freedom of association and freedom of the press? Why does he think the two cannot be separated?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>Nisbet, writing a century after Tocqueville, argues that intermediate institutions had been systematically weakened in the intervening century. Based on Tocqueville's own analysis here, what would he predict the consequences of that weakening would be?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Answer question 2 in its box above first, then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Answer question 2 in its box above first, then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Tocqueville names the skill directly: a political association teaches a person to "surrender their own will to that of all the rest," which is not submission but coordination, learning to subordinate a private preference to a common project without being coerced into it. That skill transfers to civil life because the underlying problem is identical in both settings: getting a number of people who do not naturally see each other to act together on purpose. Notice he does not claim the two skills are similar. He claims they are the <em>same</em> skill, practiced in two different settings, which is why he thinks destroying political association would damage civil association too, even though civil association is not itself political.
             </div>
         </details>
@@ -704,19 +680,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Why would the most educated societies in history produce the century's worst tyrannies?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Nisbet gives you a structural claim, not a mood. A vacuum in the middle scale of society does not stay empty, and what fills it, a caring bureaucracy or a movement promising belonging, depends on what was there before. You now have the vocabulary to ask, of any institution, whether it is doing work that genuinely belongs to it or work that belongs to something smaller that has gone quiet.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Nisbet gives you a structural claim, not a mood. A vacuum in the middle scale of society does not stay empty, and what fills it, a caring bureaucracy or a movement promising belonging, depends on what was there before. You now have the vocabulary to ask, of any institution, whether it is doing work that genuinely belongs to it or work that belongs to something smaller that has gone quiet.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -725,8 +701,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 8.01 &middot; The Quest for Community and the Intermediate Institution</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -777,13 +753,16 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-08-w8-lesson1-the-quest-for-community-and-the-intermediate-ins", "title": "Lesson 8.01 · The Quest for Community and the Intermediate Institution", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-08-w8-lesson1-the-quest-for-community-and-the-intermediate-ins", "title": "Lesson 8.01 · The Quest for Community and the Intermediate Institution", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-08-w8-lesson1-the-quest-for-community-and-the-intermediate-ins", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"fl","code":"SS.912.S.8.5","role":"teach"},{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"ar","code":"SS.2.SOC.13","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"part-the-great-emptiness":{"hash":"bd2fd3ac2483","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"fl","code":"SS.912.S.8.5","role":"teach"},{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"}]},"activity":{"hash":"6e670b0ab984","tags":[{"fw":"al","code":"8","role":"practice"}]},"tab-read":{"hash":"a2cf964a3174","tags":[{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.13","role":"teach"}]},"your-answers":{"hash":"b9c300cf95ae","tags":[{"fw":"al","code":"8","role":"assess"},{"fw":"ar","code":"SS.2.SOC.13","role":"assess"}]},"your-response":{"hash":"eda41263c2be","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"fl","code":"SS.912.S.8.5","role":"teach"},{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"ar","code":"SS.2.SOC.13","role":"teach"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}],"blocks":{"part-the-great-emptiness":{"hash":"eb54f6e0eac0","tags":[{"fw":"tx","code":"113.46(c)(1)(C)","role":"teach"},{"fw":"fl","code":"SS.912.S.8.5","role":"teach"},{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"}]},"activity":{"hash":"7a04bce5a7d1","tags":[{"fw":"al","code":"8","role":"practice"}]},"tab-read":{"hash":"a2cf964a3174","tags":[{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.13","role":"teach"}]},"your-answers":{"hash":"aeebfdfad936","tags":[{"fw":"al","code":"8","role":"assess"},{"fw":"ar","code":"SS.2.SOC.13","role":"assess"}]},"your-response":{"hash":"df34d901f4bd","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

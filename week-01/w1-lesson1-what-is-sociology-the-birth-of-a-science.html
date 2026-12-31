@@ -31,72 +31,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 1.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Lesson visual: the double disruption timeline ===== */
-    .dd-wrap { background: #0E1C42; border-radius: 10px; padding: 26px 28px 20px 28px; margin: 4px 0 18px 0; }
-    .dd-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; margin-bottom: 20px; text-align: center; }
+    .dd-wrap { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 20px 28px; margin: 4px 0 18px 0; }
+    .dd-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; margin-bottom: 20px; text-align: center; }
     .dd-rail { position: relative; height: 3px; background: rgba(255,255,255,0.22); margin: 0 10px 0 10px; }
     .dd-years { display: flex; justify-content: space-between; margin: 8px 10px 22px 10px; }
     .dd-years span { font-size: 11px; color: rgba(255,255,255,0.55); }
     .dd-tracks { display: flex; gap: 16px; margin-bottom: 18px; }
     .dd-track { flex: 1; border-radius: 8px; padding: 14px 16px; }
-    .dd-a { background: rgba(85,200,232,0.13); border-left: 4px solid #55C8E8; }
-    .dd-b { background: rgba(199,146,44,0.15); border-left: 4px solid #C7922C; }
+    .dd-a { background: rgba(85,200,232,0.13); border-left: 4px solid #E2C277; }
+    .dd-b { background: rgba(199,146,44,0.15); border-left: 4px solid #B8923A; }
     .dd-track-label { font-size: 11px; letter-spacing: 0.5px; margin-bottom: 7px; }
-    .dd-a .dd-track-label { color: #55C8E8; }
+    .dd-a .dd-track-label { color: #E2C277; }
     .dd-b .dd-track-label { color: #E0B562; }
     .dd-track-head { font-size: 16px; color: #ffffff; margin-bottom: 6px; }
     .dd-track-body { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.55; }
     .dd-converge { text-align: center; }
     .dd-arrows { font-size: 20px; color: rgba(255,255,255,0.4); letter-spacing: 26px; margin-bottom: 6px; }
-    .dd-out { display: inline-block; background: #ffffff; border-radius: 8px; padding: 13px 22px; }
-    .dd-out-year { font-size: 11px; color: #6b7a99; letter-spacing: 0.5px; margin-bottom: 3px; }
-    .dd-out-name { font-size: 19px; color: #0E1C42; }
+    .dd-out { display: inline-block; background: #FFFCF3; border-radius: 8px; padding: 13px 22px; }
+    .dd-out-year { font-size: 11px; color: #5F5340; letter-spacing: 0.5px; margin-bottom: 3px; }
+    .dd-out-name { font-size: 19px; color: #1F3B2D; }
     .dd-out-sub { font-size: 13px; color: #666; margin-top: 3px; }
     .dd-q { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.6; text-align: center; font-style: italic; }
 
     /* ===== Discipline comparison table ===== */
     .disc { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .disc th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .disc td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .disc tr:nth-child(even) td { background: #F8FAFD; }
-    .disc td:first-child { color: #0E1C42; width: 22%; }
+    .disc th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .disc td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .disc tr:nth-child(even) td { background: #FAF4E4; }
+    .disc td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* Reading-specific type: the excerpt is set apart from the apparatus around it */
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .chap { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
@@ -104,48 +104,48 @@
     .src .lead { font-weight: 600; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -157,65 +157,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-2" data-ox-tabs="parts-1-2 parts-3-4" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>What Is Sociology? The Birth of a Science</h1><div class="ox-sub">Lesson 1.01 &middot; The Emergence of Sociology and Human Nature</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 1</div>
-        <div style="font-size: 12px; color: #666;">The Emergence of Sociology and Human Nature</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 1.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">What Is Sociology? The Birth of a Science</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">The Emergence of Sociology and Human Nature</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -399,20 +373,20 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-2">2 Parts 1&ndash;2</button>
-    <button class="obl-tab" data-obl-tab="parts-3-4">3 Parts 3&ndash;4</button>
-    <button class="obl-tab" data-obl-tab="r-before">4 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">5 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">6 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">7 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-2"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–2</button>
+    <button class="obl-tab" data-obl-tab="parts-3-4"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 3–4</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 1.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">What Is Sociology? The Birth of a Science</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 1.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">What Is Sociology? The Birth of a Science</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -430,52 +404,52 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Why did anyone need to invent a science of society?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Human beings have lived in societies for as long as there have been human beings. Yet the systematic study of society is barely two centuries old. Something happened in Europe between 1750 and 1850 that made people start asking, for the first time and with real urgency, what holds a society together. Today you will find out what that something was, and why the answer still matters.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Why did anyone need to invent a science of society?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Human beings have lived in societies for as long as there have been human beings. Yet the systematic study of society is barely two centuries old. Something happened in Europe between 1750 and 1850 that made people start asking, for the first time and with real urgency, what holds a society together. Today you will find out what that something was, and why the answer still matters.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why sociology emerged in the late eighteenth and early nineteenth centuries rather than at some earlier point in history.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain why sociology emerged in the late eighteenth and early nineteenth centuries rather than at some earlier point in history.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> assign an unfamiliar research question to sociology, history, psychology, or economics, and defend the assignment by naming what each discipline attends to.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> assign an unfamiliar research question to sociology, history, psychology, or economics, and defend the assignment by naming what each discipline attends to.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> trace sociology's founding questions to the specific institutional collapses that provoked them, and judge which of those questions remain open.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> trace sociology's founding questions to the specific institutional collapses that provoked them, and judge which of those questions remain open.</div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
-        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">A notebook for the terms and dates in this lesson.</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> WHAT YOU NEED FOR THIS LESSON</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D9CBA6; padding-left: 14px;"><span style="color: #B8923A; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.6;">A notebook for the terms and dates in this lesson.</div>
         </div>
-        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">About 45 minutes of quiet, uninterrupted attention.</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D9CBA6; padding-left: 14px;"><span style="color: #B8923A; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.6;">About 45 minutes of quiet, uninterrupted attention.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-2">
 <!-- Tab Parts 1-2 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE WORLD COMES APART</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE WORLD COMES APART</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">Before you read: when you hear the word <em>society</em>, what comes to mind first? (No wrong answer. Just notice where your mind goes.)</div>
             <div class="widget-options">
-                <button data-response="A useful starting point. Most people picture a place, because societies are the water we swim in and we notice the container before we notice the current. Watch for the moment in this lesson when society stops being a place and becomes a set of forces.">&#127961;&#65039; A country or a place</button>
-                <button data-response="That instinct will serve you well. Sociology is largely the study of how people arrange themselves in relation to one another. Aristotle would agree with you, and you will meet him in the reading in this lesson.">&#128101; People and how they relate</button>
-                <button data-response="You are already thinking structurally, which is the harder move. Laws, schools, and markets are exactly what sociologists call institutions, and they are the discipline's main subject.">&#127963;&#65039; Rules and institutions</button>
-                <button data-response="An honest answer, and a common one. The word is genuinely vague in ordinary speech. Part of what sociology does is turn a fuzzy word into a precise instrument.">&#129300; Honestly, nothing specific</button>
+                <button data-response="A useful starting point. Most people picture a place, because societies are the water we swim in and we notice the container before we notice the current. Watch for the moment in this lesson when society stops being a place and becomes a set of forces."> A country or a place</button>
+                <button data-response="That instinct will serve you well. Sociology is largely the study of how people arrange themselves in relation to one another. Aristotle would agree with you, and you will meet him in the reading in this lesson."> People and how they relate</button>
+                <button data-response="You are already thinking structurally, which is the harder move. Laws, schools, and markets are exactly what sociologists call institutions, and they are the discipline's main subject."> Rules and institutions</button>
+                <button data-response="An honest answer, and a common one. The word is genuinely vague in ordinary speech. Part of what sociology does is turn a fuzzy word into a precise instrument."> Honestly, nothing specific</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
@@ -509,66 +483,67 @@
             <div class="dd-q">What holds human societies together, and what happens when the bonds that hold them begin to fray?</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In the summer of 1789, the French social order collapsed with a speed that no one had imagined possible. Within weeks, the Bastille had fallen, feudal obligations had been abolished by the National Assembly, and the king who had ruled by divine right was no longer sovereign in any meaningful sense. Within three years, he would be dead. The revolution that followed dismantled the parish, the guild, the aristocratic estate, and the monarchy that had organized French society for centuries. What replaced them was not yet clear.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In the summer of 1789, the French social order collapsed with a speed that no one had imagined possible. Within weeks, the Bastille had fallen, feudal obligations had been abolished by the National Assembly, and the king who had ruled by divine right was no longer sovereign in any meaningful sense. Within three years, he would be dead. The revolution that followed dismantled the parish, the guild, the aristocratic estate, and the monarchy that had organized French society for centuries. What replaced them was not yet clear.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Across the Channel, a different kind of revolution had been underway for decades. The Industrial Revolution was drawing millions of men, women, and children off the land and into factories in Manchester, Birmingham, and Leeds. Villages that had existed for five hundred years were emptying. Cities were swelling beyond any prior experience. The old patterns of work, family, neighborhood, and belief that had structured life for most of human history were dissolving into something new and not yet named.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Across the Channel, a different kind of revolution had been underway for decades. The Industrial Revolution was drawing millions of men, women, and children off the land and into factories in Manchester, Birmingham, and Leeds. Villages that had existed for five hundred years were emptying. Cities were swelling beyond any prior experience. The old patterns of work, family, neighborhood, and belief that had structured life for most of human history were dissolving into something new and not yet named.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">It was in this context of double disruption that the discipline of sociology was born. The word itself was coined by Auguste Comte in 1838, in the fourth volume of his <em>Cours de philosophie positive</em>, from the Latin <em>socius</em> (companion, associate) and the Greek <em>logos</em> (reason, study). Comte had first called the projected science <em>physique sociale</em>, social physics, and the substitution is worth noticing: he wanted a term that did not borrow its authority from another discipline. But the question sociology asks is older than its name, and older than Comte. What holds human societies together, and what happens when the bonds that hold them begin to fray?</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">It was in this context of double disruption that the discipline of sociology was born. The word itself was coined by Auguste Comte in 1838, in the fourth volume of his <em>Cours de philosophie positive</em>, from the Latin <em>socius</em> (companion, associate) and the Greek <em>logos</em> (reason, study). Comte had first called the projected science <em>physique sociale</em>, social physics, and the substitution is worth noticing: he wanted a term that did not borrow its authority from another discipline. But the question sociology asks is older than its name, and older than Comte. What holds human societies together, and what happens when the bonds that hold them begin to fray?</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE WORDS YOU WILL NEED</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE WORDS YOU WILL NEED</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Four terms carry this lesson. Tap each card to check yourself, then write all four into your notebook in your own words.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Four terms carry this lesson. Tap each card to check yourself, then write all four into your notebook in your own words.</p>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Sociology</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Sociology</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">From the Latin <em>socius</em> (companion) and the Greek <em>logos</em> (study, reason). The scientific study of human society, social institutions, and social relationships.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Social Science</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Social Science</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">A field of inquiry that applies systematic, empirical methods to the study of human behavior and social organization. Sociology is distinguished from philosophy by its insistence on evidence.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">Industrial Revolution</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">Industrial Revolution</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">The transformation of production from household and craft industries to factory-based manufacturing, beginning in Britain around 1760 and spreading through the nineteenth century. One of the two great disruptions that created sociology.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TAP TO REVEAL</div>
+            <div class="widget-kicker"> TAP TO REVEAL</div>
             <div class="ow-flip" tabindex="0">
-                <div class="ow-flip-front" style="font-size:18px;color:#0E1C42;">French Revolution</div>
+                <div class="ow-flip-front" style="font-size:18px;color:#1F3B2D;">French Revolution</div>
                 <div class="ow-flip-back" style="font-size:16px;line-height:1.55;">The political and social upheaval in France from 1789 to 1799 that overthrew the monarchy and the old social order. The other great disruption. Together with industrialization it created the crisis of social coherence that sociology attempts to understand.</div>
             </div>
             <button class="widget-reset">Reset</button>
         </div>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w1_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>The word "sociology" combines roots from which two languages?</span></div><div class="ox-opts"><button>Greek and German</button><button>French and Latin</button><button data-ok="1">Latin and Greek</button><button>German and English</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w1_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>Which two historical events are identified as the primary disruptions that gave rise to sociology?</span></div><div class="ox-opts"><button data-ok="1">The French Revolution and the Industrial Revolution</button><button>The American Revolution and the Civil War</button><button>The Reformation and the Renaissance</button><button>World War I and the Russian Revolution</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w1_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>Auguste Comte coined the term "sociology" in approximately what year?</span></div><div class="ox-opts"><button>1776</button><button>1867</button><button>1789</button><button data-ok="1">1838</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w1_reading-6" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>What does the Latin root "socius" mean?</span></div><div class="ox-opts"><button>Society</button><button>State</button><button data-ok="1">Companion or associate</button><button>Science</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w1_reading-8" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>What was one major social consequence of the Industrial Revolution identified in the lesson?</span></div><div class="ox-opts"><button>Strengthening of the feudal system</button><button>Growth of rural village life</button><button>Decline of the nation-state</button><button data-ok="1">Migration of millions from land to factory cities, dissolving old patterns of work and community</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-3-4">
 <!-- Tab Parts 3-4 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; SOCIOLOGY AMONG THE SCIENCES</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; SOCIOLOGY AMONG THE SCIENCES</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Sociology did not emerge in a vacuum. By the mid-nineteenth century, the natural sciences had achieved remarkable success by treating the natural world as a domain governed by discoverable laws. Physicists described the motion of planets; biologists described the development of organisms; chemists described the behavior of matter. The early sociologists asked whether the same approach could be applied to human society. Could the patterns of social life be studied with the same rigor that Newton had applied to the movement of planets?</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Sociology did not emerge in a vacuum. By the mid-nineteenth century, the natural sciences had achieved remarkable success by treating the natural world as a domain governed by discoverable laws. Physicists described the motion of planets; biologists described the development of organisms; chemists described the behavior of matter. The early sociologists asked whether the same approach could be applied to human society. Could the patterns of social life be studied with the same rigor that Newton had applied to the movement of planets?</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Sociology answers yes, but with an important qualification. The object of study is not atoms or organisms but social facts, shared meanings, institutions, and the relationships between persons. The subject matter is more complex and in some ways more resistant to simple measurement than the material world. But it is not therefore beyond understanding. The task of sociology, as Durkheim would insist in the preface to the second edition of <em>The Rules of Sociological Method</em> (1901), is to treat social phenomena as <em>things</em>: external objects of inquiry that can be described, compared, and explained. It is worth being already suspicious of how much work the word <em>things</em> is doing.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Sociology answers yes, but with an important qualification. The object of study is not atoms or organisms but social facts, shared meanings, institutions, and the relationships between persons. The subject matter is more complex and in some ways more resistant to simple measurement than the material world. But it is not therefore beyond understanding. The task of sociology, as Durkheim would insist in the preface to the second edition of <em>The Rules of Sociological Method</em> (1901), is to treat social phenomena as <em>things</em>: external objects of inquiry that can be described, compared, and explained. It is worth being already suspicious of how much work the word <em>things</em> is doing.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Sociology also distinguishes itself from its neighboring disciplines. Each of the four asks a different kind of question about the same human world.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">Sociology also distinguishes itself from its neighboring disciplines. Each of the four asks a different kind of question about the same human world.</p>
 
         <table class="disc">
             <tr><th>Discipline</th><th>What it fixes its attention on</th></tr>
@@ -578,13 +553,13 @@
             <tr><td>Sociology</td><td>Patterns across societies and periods, and the social forces that shape individuals before and beyond any individual's awareness.</td></tr>
         </table>
 
-        <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; CONNECTION</div>
-            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Where the economist sees a buyer and a seller, the sociologist sees a social structure that made that transaction possible, and that made those persons the kinds of buyers and sellers they are. Sociology insists that markets, rationality, and even the definition of self-interest are themselves socially produced. Keep this move in mind.</div>
+        <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CONNECTION</div>
+            <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Where the economist sees a buyer and a seller, the sociologist sees a social structure that made that transaction possible, and that made those persons the kinds of buyers and sellers they are. Sociology insists that markets, rationality, and even the definition of self-interest are themselves socially produced. Keep this move in mind.</div>
         </div>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHOSE QUESTION IS IT?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHOSE QUESTION IS IT?</div>
             <div class="widget-question">Each question below is a real research question. Decide which discipline is most likely asking it. Work from the kind of thing each one attends to, not from the topic.</div>
 
             <div class="widget-row" data-correct="2" data-fb="Right. The question is about a pattern that holds across many societies and periods, which is the sociological signature." data-hint="Look at the scope. One person, one event, or one market? Or a pattern running across whole societies?">
@@ -631,42 +606,43 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; WHY THE TIMING MATTERS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; WHY THE TIMING MATTERS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Sociology's birth in the nineteenth century is not incidental. The discipline's founding questions are the questions of a world in transition. What holds a society together when the old religious and political authorities lose their grip? How do individuals find meaning and belonging in a world of strangers? What makes institutions legitimate? Can social life be organized on rational principles, or does it depend on bonds that reason cannot fully explain?</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Sociology's birth in the nineteenth century is not incidental. The discipline's founding questions are the questions of a world in transition. What holds a society together when the old religious and political authorities lose their grip? How do individuals find meaning and belonging in a world of strangers? What makes institutions legitimate? Can social life be organized on rational principles, or does it depend on bonds that reason cannot fully explain?</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">These remain the questions of the twenty-first century. Sociology was born in a moment of disruption, and it continues to be the discipline most directly concerned with understanding disruption: what causes it, what it costs, and what might survive it.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">These remain the questions of the twenty-first century. Sociology was born in a moment of disruption, and it continues to be the discipline most directly concerned with understanding disruption: what causes it, what it costs, and what might survive it.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="Try it in your notebook first: name one bond in your own community that is weaker now than"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Try it in the box above first: name one bond in your own community that is weaker now than it was a generation ago. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Try it in the box above first: name one bond in your own community that is weaker now than it was a generation ago. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 There is no single correct answer here, and that is the point. What matters is whether you named something specific and observable rather than something abstract. A sociologist would push you one question further: is the bond you named actually weaker, or has it simply changed form? Comte and the thinkers who followed him spent their careers on that distinction.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w1_reading-4" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>How does sociology distinguish itself from psychology?</span></div><div class="ox-opts"><button>Sociology studies only ancient societies; psychology studies modern ones</button><button data-ok="1">Sociology focuses on social forces and structures; psychology focuses on the individual mind</button><button>Sociology uses only qualitative methods; psychology uses only quantitative ones</button><button>Sociology is not a science; psychology is</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w1_reading-5" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>According to the lesson, what did early sociologists borrow from the natural sciences?</span></div><div class="ox-opts"><button data-ok="1">A commitment to studying phenomena as objects governed by discoverable patterns</button><button>The belief that social life is governed by moral laws only</button><button>Mathematical formulas for predicting human behavior</button><button>The idea that society is like a single organism</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w1_reading-7" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>Which statement best describes the relationship between sociology and history?</span></div><div class="ox-opts"><button>They are identical disciplines with different names</button><button data-ok="1">History focuses on particular events; sociology looks for patterns across societies</button><button>Sociology studies the future; history studies the past</button><button>History is scientific; sociology is not</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 1A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">The Natural Origin of the State</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 1A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">The Natural Origin of the State</div>
         <div style="font-size: 16px; color: #444;">Aristotle, <em>Politics</em>, Book I, Chapters I and II. Translated by Benjamin Jowett.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; WHY YOU ARE READING THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Aristotle opens his treatise on politics with a foundational claim about human nature that echoes through later social thought. Before sociology existed, before the word society had been coined, Aristotle made an argument about why human beings form communities at all.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Watch how he builds it. He does not begin with the state. He begins with the smallest unit that cannot survive alone, and works upward: household, then village, then city. The argument is cumulative, and if you follow the steps you will see exactly where you might get off.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHY YOU ARE READING THIS</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Aristotle opens his treatise on politics with a foundational claim about human nature that echoes through later social thought. Before sociology existed, before the word society had been coined, Aristotle made an argument about why human beings form communities at all.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Watch how he builds it. He does not begin with the state. He begins with the smallest unit that cannot survive alone, and works upward: household, then village, then city. The argument is cumulative, and if you follow the steps you will see exactly where you might get off.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
-        <p style="font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 16px 0;">Read the questions first. Then read the excerpt with them in mind.</p>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
+        <p style="font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 16px 0;">Read the questions first. Then read the excerpt with them in mind.</p>
         <ol class="q-list">
             <li>Aristotle claims that the city is natural and that man is by nature a political animal. What does he mean by natural here? Is he making a claim about biology, about purpose, or about something else?</li>
             <li>What does Aristotle say happens to a person who lives outside a political community? What does that imply about what a political community provides?</li>
@@ -675,9 +651,9 @@
         </ol>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; BEFORE YOU READ</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">This chapter contains passages in which Aristotle argues that some people are slaves by nature, that Greeks are suited to rule non-Greeks, and that women and slaves occupy fixed places in the household. These claims are part of the text and they are not incidental to it. He uses them as evidence for the larger argument you are tracking. The course does not treat them as true. It asks you to do the harder thing: work out what Aristotle believed and why he thought these claims supported his conclusion, and then ask whether his central argument about human sociability survives once they are removed. That question is worth real thought.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> BEFORE YOU READ</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">This chapter contains passages in which Aristotle argues that some people are slaves by nature, that Greeks are suited to rule non-Greeks, and that women and slaves occupy fixed places in the household. These claims are part of the text and they are not incidental to it. He uses them as evidence for the larger argument you are tracking. The course does not treat them as true. It asks you to do the harder thing: work out what Aristotle believed and why he thought these claims supported his conclusion, and then ask whether his central argument about human sociability survives once they are removed. That question is worth real thought.</div>
     </div>
 </section>
 
@@ -731,22 +707,22 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Aristotle claims that the city is natural and that man is by nature a political animal. What does he mean by natural here? Is he making a claim about biology, about purpose, or about something else?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>What does Aristotle say happens to a person who lives outside a political community? What does that imply about what a political community provides?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Aristotle argues that the city is prior to the individual in a certain sense. In what sense? Do you find the argument persuasive?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>Two thousand years later, Hobbes will directly reject the claim that humans are naturally political. Based on this reading, what exactly would Hobbes need to argue against? What is the strongest version of Aristotle's position?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write a short answer to each of the four questions in the boxes above.</p>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Write your answer to question 3 in its box above first, then open this to compare your reasoning.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Write your answer to question 3 in its box above first, then open this to compare your reasoning.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Aristotle does not mean the city came first in time. Households and villages plainly came first in time, and he says so. He means the city is prior in the order of completion: a hand only counts as a hand because of the body it belongs to, and cut off it is a hand in name only. On this view an individual apart from a community is similarly incomplete, not just inconvenienced. Whether you accept that depends on whether you accept his premise that the nature of a thing is what it is when fully developed. If you reject that premise, the whole argument loosens. Notice that this is a disagreement about method, not about facts.
             </div>
         </details>
@@ -756,19 +732,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Why did anyone need to invent a science of society?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Sociology is not a timeless subject that happened to get a name in 1838. It is a response to a specific crisis: two revolutions, political and economic, that pulled apart the arrangements holding European life together and left people asking what a society actually is. You now have the word, its roots, and the reason it was needed.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Sociology is not a timeless subject that happened to get a name in 1838. It is a response to a specific crisis: two revolutions, political and economic, that pulled apart the arrangements holding European life together and left people asking what a society actually is. You now have the word, its roots, and the reason it was needed.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -777,8 +753,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 1.01 &middot; What Is Sociology? The Birth of a Science</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -828,13 +804,16 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-01-w1-lesson1-what-is-sociology-the-birth-of-a-science", "title": "Lesson 1.01 · What Is Sociology? The Birth of a Science", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-01-w1-lesson1-what-is-sociology-the-birth-of-a-science", "title": "Lesson 1.01 · What Is Sociology? The Birth of a Science", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-01-w1-lesson1-what-is-sociology-the-birth-of-a-science", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-2": {"place": "The Seminar Table", "label": "Parts 1–2", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-3-4": {"place": "The Seminar Table", "label": "Parts 3–4", "x": 0.47, "y": 0.62, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.1.1","role":"assess"},{"fw":"fl","code":"SS.912.S.1.3","role":"practice"},{"fw":"tx","code":"113.46(c)(1)(A)","role":"assess"},{"fw":"al","code":"1","role":"assess"},{"fw":"ar","code":"SS.2.SOC.1","role":"assess"},{"fw":"mde","code":"SOC.1","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"teach"}],"blocks":{"core-visual-the-double-disruption":{"hash":"cfbffc309af0","tags":[{"fw":"fl","code":"SS.912.S.1.1","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(A)","role":"teach"},{"fw":"al","code":"1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.1","role":"teach"},{"fw":"mde","code":"SOC.1","role":"teach"},{"fw":"fl","code":"SS.912.S.6.1","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"tab-parts-3-4":{"hash":"af157e5c0d93","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}]},"activity":{"hash":"88af88278216","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"practice"}]},"chapter-ii":{"hash":"8c929bf0dbb8","tags":[{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"}]},"your-answers":{"hash":"204db0d6f310","tags":[{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}]},"your-response":{"hash":"9f93711f6063","tags":[{"fw":"fl","code":"SS.912.S.1.1","role":"assess"},{"fw":"tx","code":"113.46(c)(1)(A)","role":"assess"},{"fw":"al","code":"1","role":"assess"},{"fw":"ar","code":"SS.2.SOC.1","role":"assess"},{"fw":"mde","code":"SOC.1","role":"assess"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.1.1","role":"assess"},{"fw":"fl","code":"SS.912.S.1.3","role":"practice"},{"fw":"tx","code":"113.46(c)(1)(A)","role":"assess"},{"fw":"al","code":"1","role":"assess"},{"fw":"ar","code":"SS.2.SOC.1","role":"assess"},{"fw":"mde","code":"SOC.1","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"},{"fw":"al","code":"8","role":"teach"}],"blocks":{"core-visual-the-double-disruption":{"hash":"3d3e0b2b612f","tags":[{"fw":"fl","code":"SS.912.S.1.1","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(A)","role":"teach"},{"fw":"al","code":"1","role":"teach"},{"fw":"ar","code":"SS.2.SOC.1","role":"teach"},{"fw":"mde","code":"SOC.1","role":"teach"},{"fw":"fl","code":"SS.912.S.6.1","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"tab-parts-3-4":{"hash":"cba1391d13ba","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}]},"activity":{"hash":"00899bf5e66f","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"practice"}]},"chapter-ii":{"hash":"8c929bf0dbb8","tags":[{"fw":"al","code":"8","role":"teach"},{"fw":"ar","code":"SS.2.SOC.7","role":"teach"}]},"your-answers":{"hash":"ffff2073524f","tags":[{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.2.1","role":"assess"}]},"your-response":{"hash":"a1fa766b5cd8","tags":[{"fw":"fl","code":"SS.912.S.1.1","role":"assess"},{"fw":"tx","code":"113.46(c)(1)(A)","role":"assess"},{"fw":"al","code":"1","role":"assess"},{"fw":"ar","code":"SS.2.SOC.1","role":"assess"},{"fw":"mde","code":"SOC.1","role":"assess"},{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

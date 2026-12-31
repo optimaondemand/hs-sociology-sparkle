@@ -58,135 +58,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 11.02</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: three independent dimensions ===== */
-    .dim { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .dim-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .dim { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .dim-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .dim-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .dim-row { display: flex; gap: 12px; }
-    .dim-col { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 15px 16px; }
-    .dim-n { font-size: 11px; letter-spacing: 0.5px; color: #55C8E8; margin-bottom: 6px; }
+    .dim-col { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 15px 16px; }
+    .dim-n { font-size: 11px; letter-spacing: 0.5px; color: #E2C277; margin-bottom: 6px; }
     .dim-h { font-size: 16px; color: #ffffff; margin-bottom: 7px; }
     .dim-b { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.5; }
     .dim-note { margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; text-align: center; font-style: italic; }
 
-    .kt { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
-    .kt-t { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
-    .kt-d { font-size: 16px; color: #1a2340; line-height: 1.55; }
+    .kt { background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
+    .kt-t { font-size: 16px; color: #1F3B2D; margin-bottom: 4px; }
+    .kt-d { font-size: 16px; color: #1E1A16; line-height: 1.55; }
 
     .flipgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 4px; }
-    .ow-flip-front { font-size: 15px; color: #0E1C42; line-height: 1.5; }
+    .ow-flip-front { font-size: 15px; color: #1F3B2D; line-height: 1.5; }
     .ow-flip-back { font-size: 14px; line-height: 1.55; text-align: left; }
     .ow-flip-tag { font-size: 10px; letter-spacing: 0.4px; color: #8a7a55; margin-bottom: 6px; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .card-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; letter-spacing: 0.5px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
-    .ctx { background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px; }
-    .ctx-l { font-size: 11px; color: #1B6A94; margin-bottom: 8px; }
-    .ctx-t { font-size: 17px; color: #0E1C42; line-height: 1.6; }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .card-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; letter-spacing: 0.5px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
+    .ctx { background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px; }
+    .ctx-l { font-size: 11px; color: #6B1F2A; margin-bottom: 8px; }
+    .ctx-t { font-size: 17px; color: #1F3B2D; line-height: 1.6; }
 
     .flow { margin: 6px 0 4px 0; }
     .flow-s { display: flex; gap: 14px; align-items: stretch; }
-    .flow-n { flex: 0 0 190px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 12px; letter-spacing: 0.4px; display: flex; align-items: center; }
-    .flow-n b { font-size: 22px; color: #55C8E8; font-weight: normal; margin-right: 10px; }
-    .flow-b { flex: 1; background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.5; display: flex; align-items: center; }
-    .flow-a { text-align: left; padding: 3px 0 3px 70px; color: #C7922C; font-size: 14px; line-height: 1; }
+    .flow-n { flex: 0 0 190px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 12px; letter-spacing: 0.4px; display: flex; align-items: center; }
+    .flow-n b { font-size: 22px; color: #E2C277; font-weight: normal; margin-right: 10px; }
+    .flow-b { flex: 1; background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.5; display: flex; align-items: center; }
+    .flow-a { text-align: left; padding: 3px 0 3px 70px; color: #B8923A; font-size: 14px; line-height: 1; }
 
     .dist { width: 100%; border-collapse: collapse; margin: 10px 0 4px 0; font-size: 15px; }
-    .dist th { background: #0E1C42; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .dist td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .dist tr:nth-child(even) td { background: #F8FAFD; }
-    .dist td:first-child { color: #0E1C42; width: 28%; }
+    .dist th { background: #1F3B2D; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .dist td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .dist tr:nth-child(even) td { background: #FAF4E4; }
+    .dist td:first-child { color: #1F3B2D; width: 28%; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
-    .step-h { font-size: 20px; color: #0e1c42; margin: 0 0 12px 0; display: flex; gap: 12px; align-items: center; }
-    .step-h b { min-width: 30px; height: 30px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; font-weight: normal; }
-    .tag { display: inline-block; font-size: 11px; letter-spacing: 0.5px; color: #1B6A94; background: #E8F6FB; border-radius: 4px; padding: 2px 8px; margin-right: 8px; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .step-h { font-size: 20px; color: #1F3B2D; margin: 0 0 12px 0; display: flex; gap: 12px; align-items: center; }
+    .step-h b { min-width: 30px; height: 30px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; font-weight: normal; }
+    .tag { display: inline-block; font-size: 11px; letter-spacing: 0.5px; color: #6B1F2A; background: #FFFCF3; border-radius: 4px; padding: 2px 8px; margin-right: 8px; }
     @media (max-width: 640px) { .flow-n { flex-basis: 120px; font-size: 10px; } }
     .tri { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 4px 0; }
-    .tri-c { flex: 1 1 200px; border: 1px solid #D0D9E8; border-radius: 8px; overflow: hidden; background: #FFFFFF; }
-    .tri-h { background: #0E1C42; color: #fff; padding: 10px 14px; font-size: 17px; }
-    .tri-h span { display: block; font-size: 11px; letter-spacing: 0.5px; color: #55C8E8; margin-bottom: 2px; }
-    .tri-r { padding: 9px 14px; border-top: 1px solid #EEF1F8; font-size: 15px; color: #1a2340; line-height: 1.45; }
+    .tri-c { flex: 1 1 200px; border: 1px solid #D9CBA6; border-radius: 8px; overflow: hidden; background: #FFFCF3; }
+    .tri-h { background: #1F3B2D; color: #fff; padding: 10px 14px; font-size: 17px; }
+    .tri-h span { display: block; font-size: 11px; letter-spacing: 0.5px; color: #E2C277; margin-bottom: 2px; }
+    .tri-r { padding: 9px 14px; border-top: 1px solid #F0E6CC; font-size: 15px; color: #1E1A16; line-height: 1.45; }
     .tri-r em { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.5px; color: #8a6a1d; margin-bottom: 2px; }
-    .tri-top { background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 8px; padding: 10px 16px; font-size: 15px; color: #1a2340; line-height: 1.5; margin: 0 0 12px 0; display: flex; gap: 12px; align-items: center; }
-    .tri-top b { min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: normal; flex-shrink: 0; }
-    .tri-bot { margin-top: 12px; text-align: center; font-size: 14px; color: #1B6A94; background: #E8F6FB; border-radius: 6px; padding: 8px 12px; }
+    .tri-top { background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 8px; padding: 10px 16px; font-size: 15px; color: #1E1A16; line-height: 1.5; margin: 0 0 12px 0; display: flex; gap: 12px; align-items: center; }
+    .tri-top b { min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: normal; flex-shrink: 0; }
+    .tri-bot { margin-top: 12px; text-align: center; font-size: 14px; color: #6B1F2A; background: #FFFCF3; border-radius: 6px; padding: 8px 12px; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -198,65 +198,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Social Class: Marx and Weber Compared</h1><div class="ox-sub">Lesson 11.02 &middot; Division of Labor and Social Class</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 11</div>
-        <div style="font-size: 12px; color: #666;">Division of Labor and Social Class</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 11.02</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Social Class: Marx and Weber Compared</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Division of Labor and Social Class</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -440,20 +414,20 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="r-context">4 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">5 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">6 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">7 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 11.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Social Class: Marx and Weber Compared</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 11.02</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Social Class: Marx and Weber Compared</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -471,33 +445,33 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Where Do You Fit?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Every known human society has been stratified, organized into layers or ranks that differ in their access to resources, prestige, and power. The sociological study of stratification asks how these hierarchies are organized, how they reproduce themselves across generations, how they shape individual experience, and whether and how they can be changed. Marx and Weber are the two towering figures in the sociology of stratification, and their differences are as instructive as their points of agreement.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Where Do You Fit?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Every known human society has been stratified, organized into layers or ranks that differ in their access to resources, prestige, and power. The sociological study of stratification asks how these hierarchies are organized, how they reproduce themselves across generations, how they shape individual experience, and whether and how they can be changed. Marx and Weber are the two towering figures in the sociology of stratification, and their differences are as instructive as their points of agreement.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish Marx's single-axis account of class from the three-dimensional account Weber sets out in "Class, Status, Party."</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish Marx's single-axis account of class from the three-dimensional account Weber sets out in "Class, Status, Party."</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> identify a case where class, status, and party diverge, and explain what a purely class-based account would miss about it.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> identify a case where class, status, and party diverge, and explain what a purely class-based account would miss about it.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> evaluate which account better explains a case of your own choosing, and defend the criterion you used to judge "better."</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> evaluate which account better explains a case of your own choosing, and defend the criterion you used to judge "better."</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; KEY TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; KEY TERMS</div>
 
         <div class="kt"><div class="kt-t">Class (Marx)</div><div class="kt-d">A group of people who share the same relationship to the means of production. Marx identifies two primary classes in capitalist society: the bourgeoisie, who own the means of production, and the proletariat, who own only their labor power. Class is an objective, economic category.</div></div>
         <div class="kt"><div class="kt-t">Class (Weber)</div><div class="kt-d">A group of people who share the same "life chances" in the market, the same probability of obtaining desired goods and achieving desired life outcomes through economic exchange. Weber's class is a market category, not a production category.</div></div>
@@ -506,18 +480,18 @@
         <div class="kt"><div class="kt-t">Social Mobility</div><div class="kt-d">Movement between strata in a stratification system. Upward mobility means moving to a higher stratum, downward mobility means moving to a lower one. Open stratification systems permit relatively free mobility; closed systems, castes and estates, restrict it.</div></div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; MARX: CLASS AS THE ENGINE OF HISTORY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; MARX: CLASS AS THE ENGINE OF HISTORY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">For Marx, class is the fundamental social division and the engine of historical change. Every society organized around private ownership of the means of production will divide into those who own, the ruling class, and those who do not, the exploited class. The specific form this division takes varies across epochs: masters and slaves in the ancient world, lords and serfs in feudalism, bourgeoisie and proletariat in capitalism, the argument of the <em>Manifesto</em>, Part I. But the structural logic is always the same. Those who control the means of production extract surplus from those who do not, and the cultural, legal, and political institutions of each epoch serve primarily to legitimize and maintain this extraction.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">For Marx, class is the fundamental social division and the engine of historical change. Every society organized around private ownership of the means of production will divide into those who own, the ruling class, and those who do not, the exploited class. The specific form this division takes varies across epochs: masters and slaves in the ancient world, lords and serfs in feudalism, bourgeoisie and proletariat in capitalism, the argument of the <em>Manifesto</em>, Part I. But the structural logic is always the same. Those who control the means of production extract surplus from those who do not, and the cultural, legal, and political institutions of each epoch serve primarily to legitimize and maintain this extraction.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">For Marx, class is not primarily about income or lifestyle but about structural position in the production process. A bourgeois who lost all her money would still be a member of the bourgeoisie if she owned productive property, and a proletarian who won the lottery would still be a proletarian if she then had to return to selling her labor. Class is about ownership, not wealth per se.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">For Marx, class is not primarily about income or lifestyle but about structural position in the production process. A bourgeois who lost all her money would still be a member of the bourgeoisie if she owned productive property, and a proletarian who won the lottery would still be a proletarian if she then had to return to selling her labor. Class is about ownership, not wealth per se.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; WEBER: THREE DIMENSIONS OF STRATIFICATION</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; WEBER: THREE DIMENSIONS OF STRATIFICATION</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Weber accepts much of Marx's analysis but argues, in his essay "Class, Status, Party," that it is incomplete. Social stratification, he contends, has three distinct dimensions that do not always align: class, one's economic position in the market; status, one's social honor and prestige; and party, one's organized political power and influence. These dimensions can reinforce each other. A wealthy banker might have high status and political influence. But they can also diverge. A Catholic priest might have high status but no market-defined class. An ethnic minority might have wealth but low status.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Weber accepts much of Marx's analysis but argues, in his essay "Class, Status, Party," that it is incomplete. Social stratification, he contends, has three distinct dimensions that do not always align: class, one's economic position in the market; status, one's social honor and prestige; and party, one's organized political power and influence. These dimensions can reinforce each other. A wealthy banker might have high status and political influence. But they can also diverge. A Catholic priest might have high status but no market-defined class. An ethnic minority might have wealth but low status.</p>
 
         <div class="dim">
             <div class="dim-title">THREE INDEPENDENT AXES</div>
@@ -542,26 +516,27 @@
             <div class="dim-note">Marx collapses all three into the first. Weber's claim is that the other two have lives of their own.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This multi-dimensional account has important practical implications. A purely economic class analysis would predict that a wealthy immigrant who is socially discriminated against would join forces with poor workers of the dominant ethnicity, since they share the same economic interests as non-owners. But in practice, this rarely happens: status group solidarity, ethnic, religious, racial, often overrides class solidarity. Weber's three-dimensional analysis can explain this. Marx's cannot easily.</p>
-        <figure data-pd="w11-bradley-martin-ball.jpg" style="margin: 22px 0 18px 0; text-align: center;"><img src="../media/w11-bradley-martin-ball.jpg" alt="Newspaper pen drawing of a man and a woman in sixteenth-century court costume, plumed hat and cape, lace gown and pearls, leading a stately dance." style="max-width: 100%; width: 380px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Status is honor displayed and claimed: leaders of the opening dance at a costume ball for New York&rsquo;s wealthy, 1897. Wealth paid for the display; the display was a claim to esteem. <span style="font-size: 12px; color: #6b7a99;">Carl Kleinschmidt, 1897. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">This multi-dimensional account has important practical implications. A purely economic class analysis would predict that a wealthy immigrant who is socially discriminated against would join forces with poor workers of the dominant ethnicity, since they share the same economic interests as non-owners. But in practice, this rarely happens: status group solidarity, ethnic, religious, racial, often overrides class solidarity. Weber's three-dimensional analysis can explain this. Marx's cannot easily.</p>
+        <figure data-pd="w11-bradley-martin-ball.jpg" style="margin: 22px 0 18px 0; text-align: center;"><img src="../media/w11-bradley-martin-ball.jpg" alt="Newspaper pen drawing of a man and a woman in sixteenth-century court costume, plumed hat and cape, lace gown and pearls, leading a stately dance." style="max-width: 100%; width: 380px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Status is honor displayed and claimed: leaders of the opening dance at a costume ball for New York&rsquo;s wealthy, 1897. Wealth paid for the display; the display was a claim to esteem. <span style="font-size: 12px; color: #5F5340;">Carl Kleinschmidt, 1897. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <!-- CASE IN POINT id=11-02-weber-american-gentlemen | Weber, Wirtschaft und Gesellschaft, &ldquo -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; WEBER&rsquo;S AMERICAN EXAMPLE OF STATUS HONOR</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">To show that status is not the same thing as class, Weber reaches for the United States. Among American men who counted as gentlemen, he reports, the old tradition held that once the working day ended, the richest head of a firm was expected to treat his own clerk as an equal at cards or billiards in the club. Outside the subordination that business itself required, any other behaviour would have been thought repugnant. Property divided them; status did not.</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">He pairs this with a second American type, the political boss and the big speculator, who in his description hold real economic power while deliberately giving up social honor. The two cases carry the lesson&rsquo;s distinction: a class situation is about goods and market chances, a status situation is about esteem, and the two can run in opposite directions in the same city. Weber gives the example without citing a source, so it records what he took to be common knowledge about American life in the early 1900s.</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Weber, <em>Wirtschaft und Gesellschaft</em> (1922), the section <em>Klassen, St&auml;nde, Parteien</em> (&ldquo;Class, Status, Party&rdquo;), written before 1914. Paraphrased.</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; WEBER&rsquo;S AMERICAN EXAMPLE OF STATUS HONOR</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">To show that status is not the same thing as class, Weber reaches for the United States. Among American men who counted as gentlemen, he reports, the old tradition held that once the working day ended, the richest head of a firm was expected to treat his own clerk as an equal at cards or billiards in the club. Outside the subordination that business itself required, any other behaviour would have been thought repugnant. Property divided them; status did not.</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">He pairs this with a second American type, the political boss and the big speculator, who in his description hold real economic power while deliberately giving up social honor. The two cases carry the lesson&rsquo;s distinction: a class situation is about goods and market chances, a status situation is about esteem, and the two can run in opposite directions in the same city. Weber gives the example without citing a source, so it records what he took to be common knowledge about American life in the early 1900s.</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Weber, <em>Wirtschaft und Gesellschaft</em> (1922), the section <em>Klassen, St&auml;nde, Parteien</em> (&ldquo;Class, Status, Party&rdquo;), written before 1914. Paraphrased.</div>
         </div>
         <!-- /CASE IN POINT id=11-02-weber-american-gentlemen -->
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="x_w11_lesson2-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>A surgeon earns a very high salary at a hospital she does not own and has no other productive property. How would Marx most likely classify her?</span></div><div class="ox-opts"><button>As bourgeois, because her income places her far above most other workers</button><button>As bourgeois, because her rare skill gives her the standing of an owner</button><button data-ok="1">As proletarian, because she lives by selling her labor to those who own</button><button>As proletarian, because her profession carries little honor in the community</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="x_w11_lesson2-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>Workers at one plant earn the same wages and own none of it, yet they split along religious lines and refuse to organize together. Which explanation would Weber most likely offer?</span></div><div class="ox-opts"><button data-ok="1">Loyalty to a status group can outweigh the economic interest that classmates share</button><button>Workers in different religions occupy different positions in the production process</button><button>Religious groups are parties, so they are organized mainly to win higher wages</button><button>Shared wages give the workers different life chances, which pulls them apart</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="x_w11_lesson2-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>Neighbors who differ widely in income and social standing form a committee to pressure the town council to reroute a road. In Weber&#x27;s terms, the committee is best described as</span></div><div class="ox-opts"><button>a class, because its members hope to protect the market value of what they own</button><button>a status group, because its members share the honor of living in one neighborhood</button><button>a proletariat, because its members lack control over the decision that affects them</button><button data-ok="1">a party, because its members organize to gain influence over a community decision</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; MAP FIVE PEOPLE ACROSS THREE DIMENSIONS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; MAP FIVE PEOPLE ACROSS THREE DIMENSIONS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Weber's three questions: what is the market position, what is the social honor, and is there organized power?</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Weber's three questions: what is the market position, what is the social honor, and is there organized power?</p>
 
         <!--
             WIDGET 4 ACTIVATED 2026-08-07 by the lead session. The placeholder that stood here
@@ -579,10 +554,10 @@
         <iframe class="wframe" src="../widgets/weberian-stratification/index.html" data-obl-immersive="simulation: the student moves one person along Weber&#x27;s class, status and party scales and watches that person&#x27;s life chances change"
                 height="1120" title="Weberian stratification explorer" loading="lazy"></iframe>
 
-        <p style="font-size: 15px; color: #4a5a78; line-height: 1.6; margin: 10px 0 18px 0;">Build a person the single-axis model cannot describe.</p>
+        <p style="font-size: 15px; color: #5F5340; line-height: 1.6; margin: 10px 0 18px 0;">Build a person the single-axis model cannot describe.</p>
 
         <div class="optima-widget">
-            <div class="widget-kicker">&#9889; TRY IT &middot; ALIGNED OR DIVERGENT?</div>
+            <div class="widget-kicker"> TRY IT &middot; ALIGNED OR DIVERGENT?</div>
             <div class="widget-question">Click each card. Predict whether this person's three dimensions line up or pull apart, then flip it.</div>
 
             <div class="flipgrid">
@@ -612,38 +587,39 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; WHICH ACCOUNT IS RIGHT?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; WHICH ACCOUNT IS RIGHT?</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Neither, entirely. Marx captures the importance of ownership and structural position in shaping life chances; he is right that economic power is a major determinant of social position. But his reduction of all stratification to class obscures the independent influence of prestige and political power. Weber captures the multi-dimensionality of stratification and explains many phenomena that class analysis alone cannot, but his account is less powerful at explaining systematic, long-run patterns of exploitation and structural inequality. The most adequate account of stratification uses both frameworks: Marxian analysis to understand structural economic power, Weberian analysis to understand the full complexity of social position in all its dimensions.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Neither, entirely. Marx captures the importance of ownership and structural position in shaping life chances; he is right that economic power is a major determinant of social position. But his reduction of all stratification to class obscures the independent influence of prestige and political power. Weber captures the multi-dimensionality of stratification and explains many phenomena that class analysis alone cannot, but his account is less powerful at explaining systematic, long-run patterns of exploitation and structural inequality. The most adequate account of stratification uses both frameworks: Marxian analysis to understand structural economic power, Weberian analysis to understand the full complexity of social position in all its dimensions.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook, name a real case where class, status, and party diverge for someone you "></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above, name a real case where class, status, and party diverge for someone you know of.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above, name a real case where class, status, and party diverge for someone you know of.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Test the case against Marx's likely reply: he would say that an apparent divergence is usually temporary or superficial, and that status and party eventually realign with underlying economic position given enough time. Weber would say some divergences are stable for generations, as with the aristocratic family in Card 5 above. The genuinely hard question is not whether divergence exists momentarily, everyone agrees it does, but whether it can persist indefinitely without economic position eventually reshaping it. That is close to the actual disagreement between a Marxian and a Weberian sociologist.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="x_w11_lesson2-4" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>One researcher asks why landowners kept drawing wealth from tenants for two centuries. Another asks why a rich newcomer is still snubbed by neighbors. Following the lesson, which pairing of tools fits best?</span></div><div class="ox-opts"><button>Weberian analysis for the landowners, Marxian analysis for the newcomer</button><button data-ok="1">Marxian analysis for the landowners, Weberian analysis for the newcomer</button><button>Marxian analysis for both, since honor is only wealth seen from another side</button><button>Weberian analysis for both, since ownership has no lasting effect on position</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="x_w11_lesson2-5" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>A student finds a family that is highly honored but poor this year and declares that Marx has been refuted. What is the main weakness in this conclusion?</span></div><div class="ox-opts"><button>Marx holds that honor, not property, is what decides a family&#x27;s class position</button><button>Weber holds that status and class can never diverge within one family&#x27;s life</button><button data-ok="1">The dispute turns on whether such a gap can last, not on whether it can appear</button><button>The dispute concerns political parties only, so family honor has no bearing on it</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 11B</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Class, Status, Party</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 11B</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Class, Status, Party</div>
         <div style="font-size: 16px; color: #444;">Max Weber, <em>Wirtschaft und Gesellschaft</em> (1922), the section on the distribution of power within the community (<em>Klassen, St&auml;nde, Parteien</em>), in the chapter on political communities</div>
     </div>
 
     <div class="ctx">
-        <div class="ctx-l">&#128161; CONTEXT</div>
+        <div class="ctx-l"> CONTEXT</div>
         <div class="ctx-t">Weber wrote this chapter around 1910 to 1914, and it appeared after his death in 1920. Marx had made class, defined by relation to the means of production, the master key to social structure. Weber takes that analysis seriously, grants it a great deal, and then argues that it leaves out two things that also distribute power: social honor and organized political action. Weber&rsquo;s own heading names the three: <em>Klassen, St&auml;nde, Parteien</em>.</div>
     </div>
 
     <div class="card">
-        <div class="card-l">&#127919; THE ARGUMENT AT A GLANCE</div>
+        <div class="card-l"> THE ARGUMENT AT A GLANCE</div>
         <div class="tri-top"><b>1</b><div>Common ground: class, status group, and party each mark a way power is distributed in a community.</div></div>
         <div class="tri">
             <div class="tri-c"><div class="tri-h"><span>STEP 2</span>Class</div>
@@ -680,7 +656,7 @@
     </div>
 
     <div class="card" style="padding-top:8px;">
-        <figure data-pd="w11-riis-bandits-roost.jpg" style="margin: 22px 0 6px 0; text-align: center;"><img src="../media/w11-riis-bandits-roost.jpg" alt="Black-and-white photograph of a narrow New York tenement alley with laundry strung overhead, men standing on a stoop and in the lane, and people leaning from upper windows." style="max-width: 100%; width: 420px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Class as market situation: the conditions of life that follow from a person&rsquo;s chances in the market, here a tenement court in New York, 1888. <span style="font-size: 12px; color: #6b7a99;">Jacob A. Riis, 1888. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w11-riis-bandits-roost.jpg" style="margin: 22px 0 6px 0; text-align: center;"><img src="../media/w11-riis-bandits-roost.jpg" alt="Black-and-white photograph of a narrow New York tenement alley with laundry strung overhead, men standing on a stoop and in the lane, and people leaning from upper windows." style="max-width: 100%; width: 420px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Class as market situation: the conditions of life that follow from a person&rsquo;s chances in the market, here a tenement court in New York, 1888. <span style="font-size: 12px; color: #5F5340;">Jacob A. Riis, 1888. Public domain, via Wikimedia Commons.</span></figcaption></figure>
     </div>
 
     <div class="card">
@@ -698,7 +674,7 @@
     </div>
 
     <div class="card">
-        <div class="card-l">&#128269; KEY DISTINCTIONS</div>
+        <div class="card-l"> KEY DISTINCTIONS</div>
         <table class="dist">
             <tr><th>Distinction</th><th>What separates the two sides</th></tr>
             <tr><td>Economic power vs power in general</td><td>Economic power can be the product of other power, and power can be wanted for its own sake or for honor.</td></tr>
@@ -709,7 +685,7 @@
     </div>
 
     <div class="card">
-        <div class="card-l">&#9878;&#65039; THE STRONGEST OBJECTION</div>
+        <div class="card-l">&#9878; THE STRONGEST OBJECTION</div>
         <p class="p">A Marxist can accept every distinction above and still reply that status and party are shadows of class. Weber himself concedes that property tends, over the long run, to be recognized as a status qualification with great regularity, and that parties often speak for class interests. On this reading the three dimensions look independent only when history is stopped at one moment, and over time honor and political power realign with ownership.</p>
         <p class="p" style="margin-bottom:0;">Weber does not answer this with a decisive counterexample in the chapter. His claim is narrower: the three dimensions explain particular cases that a single axis cannot, and some divergences between them are stable. Whether explanatory usefulness in particular cases answers a claim about the long run is the open dispute.</p>
     </div>
@@ -717,27 +693,27 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top-color:#0E1C42;">
+    <div class="card" style="border-top-color:#1F3B2D;">
         <div class="card-l">&#10067; QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>What is the specific difference between class, as a market phenomenon, and status, as a social honor phenomenon? Give an example, not Weber&rsquo;s own, of someone who is high in class but low in status, or low in class but high in status.</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Weber argues that stratification by status obstructs the free working of the market. What does he mean? How can prestige and honor conflict with economic rationality?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>What is a party in Weber&rsquo;s sense? Is it the same as a political party in ordinary usage, or broader?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>Marx would say that Weber&rsquo;s status and party reduce to class in the long run. Is this a convincing objection? What evidence would settle the dispute?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 18px 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 2: how can status block a market?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 18px 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 2: how can status block a market?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Status groups protect certain goods, positions, or ways of life from being bought outright, which is exactly what a fully free market would allow. An old profession that refuses to let money alone determine entry, insisting instead on pedigree, apprenticeship, or manners, is withholding something from open exchange. Weber&rsquo;s point is that wherever status logic governs, price stops being the only thing that decides who gets what, and the market&rsquo;s normal solvent power, its ability to reduce every relationship to a transaction, is blocked. This is one of the clearest places in the chapter where status functions as an independent force rather than as a shadow cast by wealth.
             </div>
         </details>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 4: has Weber refuted Marx, or only added detail?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 4: has Weber refuted Marx, or only added detail?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Weber never claims class is unimportant. He grants Marx the market analysis and argues it is incomplete, not wrong. A committed Marxist could reply that status and party look independent only if history is frozen at a single moment, and that over the long run every status distinction and every party&rsquo;s power base traces back to who controls production. Weber has no knockdown answer to that reply in this chapter; he argues that the three dimensions are useful for explaining particular cases, like the wealthy immigrant scenario in this lesson, not that Marx&rsquo;s long-run claim about historical causation is false. Whether usefulness in explaining particular cases is a strong enough answer to a claim about the long run is the disagreement the question turns on.
             </div>
         </details>
@@ -747,19 +723,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Where Do You Fit?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; ONE AXIS OR THREE</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Marx gives you one axis and a theory of history to go with it. Weber gives you three axes and no single story about which one wins in the end. Neither choice is free. Marx buys explanatory power for large-scale historical change at the cost of flattening cases like the ones you just sorted. Weber buys accuracy about individual cases at the cost of a tidy master narrative. Facing inequality honestly means resisting the temptation to pick whichever account makes the world simpler rather than whichever account fits the case in front of you.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> ONE AXIS OR THREE</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Marx gives you one axis and a theory of history to go with it. Weber gives you three axes and no single story about which one wins in the end. Neither choice is free. Marx buys explanatory power for large-scale historical change at the cost of flattening cases like the ones you just sorted. Weber buys accuracy about individual cases at the cost of a tidy master narrative. Facing inequality honestly means resisting the temptation to pick whichever account makes the world simpler rather than whichever account fits the case in front of you.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -768,8 +744,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 11.02 &middot; Social Class: Marx and Weber Compared</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -819,12 +795,15 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-11-w11-lesson2-social-class-marx-and-weber-compared", "title": "Lesson 11.02 · Social Class: Marx and Weber Compared", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-11-w11-lesson2-social-class-marx-and-weber-compared", "title": "Lesson 11.02 · Social Class: Marx and Weber Compared", "grading": {"points": 5, "checks": 5}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-11-w11-lesson2-social-class-marx-and-weber-compared", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"assess"},{"fw":"mde","code":"SOC.7","role":"teach"},{"fw":"al","code":"10","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"fl","code":"SS.912.S.5.2","role":"teach"}],"blocks":{"part-key-terms":{"hash":"ac574daf02bd","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"},{"fw":"al","code":"10","role":"teach"},{"fw":"mde","code":"SOC.7","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"dimension":{"hash":"c38d81dc8228","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"},{"fw":"mde","code":"SOC.7","role":"teach"}]},"card-4":{"hash":"f6545b0c7ff1","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"}]},"context":{"hash":"483b3a1004f5","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"}]},"tab-the-argument":{"hash":"33f030cfb983","tags":[{"fw":"fl","code":"SS.912.S.5.2","role":"teach"},{"fw":"mde","code":"SOC.7","role":"teach"}]},"questions":{"hash":"e61a54bc87f3","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"assess"}]},"your-response":{"hash":"27fcd365b727","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"assess"},{"fw":"mde","code":"SOC.7","role":"teach"},{"fw":"al","code":"10","role":"teach"},{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"fl","code":"SS.912.S.5.2","role":"teach"}],"blocks":{"part-key-terms":{"hash":"2827ed58b8c8","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"},{"fw":"al","code":"10","role":"teach"},{"fw":"mde","code":"SOC.7","role":"teach"},{"fw":"al","code":"1a","role":"teach"}]},"dimension":{"hash":"b3d761cc4ea7","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"},{"fw":"mde","code":"SOC.7","role":"teach"}]},"card-4":{"hash":"d9e77c206949","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"}]},"context":{"hash":"28702bbc2484","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"teach"}]},"tab-the-argument":{"hash":"33f030cfb983","tags":[{"fw":"fl","code":"SS.912.S.5.2","role":"teach"},{"fw":"mde","code":"SOC.7","role":"teach"}]},"questions":{"hash":"e61a54bc87f3","tags":[{"fw":"tx","code":"113.46(c)(10)(C)","role":"assess"}]},"your-response":{"hash":"2e24d26665f8","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

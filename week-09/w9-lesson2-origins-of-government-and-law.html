@@ -51,117 +51,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 9.02</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the ladder of legitimation ===== */
-    .ladder { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .ladder-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .ladder { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .ladder-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .ladder-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .ladder-row { display: flex; align-items: center; gap: 8px; }
-    .ladder-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #55C8E8; border-radius: 7px; padding: 12px 11px; text-align: center; }
+    .ladder-box { flex: 1; background: rgba(255,255,255,0.07); border-top: 3px solid #E2C277; border-radius: 7px; padding: 12px 11px; text-align: center; }
     .ladder-n { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
     .ladder-h { font-size: 14px; color: #ffffff; line-height: 1.4; }
     .ladder-arrow { color: rgba(255,255,255,0.35); font-size: 18px; flex-shrink: 0; }
     .ladder-note { margin-top: 18px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; text-align: center; font-style: italic; }
 
     .two { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .two th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .two td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .two tr:nth-child(even) td { background: #F8FAFD; }
-    .two td:first-child { color: #0E1C42; width: 22%; }
+    .two th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .two td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .two tr:nth-child(even) td { background: #FAF4E4; }
+    .two td:first-child { color: #1F3B2D; width: 22%; }
 
-    .key-terms { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 18px 22px; margin: 14px 0; }
-    .key-terms dt { font-size: 16px; color: #0E1C42; margin-top: 10px; }
+    .key-terms { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 18px 22px; margin: 14px 0; }
+    .key-terms dt { font-size: 16px; color: #1F3B2D; margin-top: 10px; }
     .key-terms dt:first-child { margin-top: 0; }
-    .key-terms dd { font-size: 16px; color: #1a2340; line-height: 1.6; margin: 4px 0 0 0; }
+    .key-terms dd { font-size: 16px; color: #1E1A16; line-height: 1.6; margin: 4px 0 0 0; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .sect { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
     .src .ed { font-family: "Segoe UI", sans-serif; font-size: 14px; color: #7a6a45; font-style: italic; background: #F5F2E8; border-radius: 5px; padding: 10px 14px; line-height: 1.55; margin-bottom: 15px; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     .oldnew { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
-    .oldnew th { background: #0E1C42; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .oldnew td { border: 1px solid #D0D9E8; padding: 9px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .oldnew tr:nth-child(even) td { background: #F8FAFD; }
-    .oldnew td:first-child { color: #0E1C42; width: 22%; }
+    .oldnew th { background: #1F3B2D; color: #fff; text-align: left; padding: 9px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .oldnew td { border: 1px solid #D9CBA6; padding: 9px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .oldnew tr:nth-child(even) td { background: #FAF4E4; }
+    .oldnew td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -173,65 +173,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-2" data-ox-tabs="parts-1-2 parts-3-4" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Origins of Government and Law</h1><div class="ox-sub">Lesson 9.02 &middot; Quarter 1 Recap and the Origins of Political Authority</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Module 9</div>
-        <div style="font-size: 12px; color: #666;">Quarter 1 Recap and the Origins of Political Authority</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 9.02</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Origins of Government and Law</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Quarter 1 Recap and the Origins of Political Authority</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -415,20 +389,20 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-2">2 Parts 1&ndash;2</button>
-    <button class="obl-tab" data-obl-tab="parts-3-4">3 Parts 3&ndash;4</button>
-    <button class="obl-tab" data-obl-tab="r-before">4 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">5 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">6 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">7 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-2"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–2</button>
+    <button class="obl-tab" data-obl-tab="parts-3-4"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 3–4</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 9.02</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Origins of Government and Law</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 9.02</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Origins of Government and Law</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -446,53 +420,53 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">If a government rules by force alone, how long can it last, and why?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Every society that has ever existed has had some form of government, some arrangement for making binding decisions and some authority for enforcing them. That much is close to a sociological universal. Why people go along with it is not.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">If a government rules by force alone, how long can it last, and why?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Every society that has ever existed has had some form of government, some arrangement for making binding decisions and some authority for enforcing them. That much is close to a sociological universal. Why people go along with it is not.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why sociologists distinguish authority from mere power, and why that distinction predicts which governments last.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain why sociologists distinguish authority from mere power, and why that distinction predicts which governments last.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Aristotle's account of the state as natural against the social contract tradition's account of it as artificial, and say what is actually at stake in the disagreement.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct Aristotle's account of the state as natural against the social contract tradition's account of it as artificial, and say what is actually at stake in the disagreement.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> apply Durkheim's distinction between repressive and restitutive law to a case outside the lesson, and explain what the case reveals about the kind of solidarity behind it.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> apply Durkheim's distinction between repressive and restitutive law to a case outside the lesson, and explain what the case reveals about the kind of solidarity behind it.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-2">
 <!-- Tab Parts 1-2 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; WHY DO WE OBEY?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; WHY DO WE OBEY?</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">A new law is passed that almost nobody likes. Predict: what actually makes most people follow it day to day, once the news coverage fades? (No wrong answer.)</div>
             <div class="widget-options">
-                <button data-response="A real force, and not to be dismissed. But governments that rely on it alone are expensive to run and fragile, because the machinery of constant enforcement has to work everywhere, all the time, without a single failure.">&#9878;&#65039; Fear of fines or jail</button>
-                <button data-response="Closer than it looks. Weber's typology of legitimate authority exists to explain exactly this: obedience that survives without anyone standing over you, because you accept the process that produced the rule.">&#127963;&#65039; Belief the lawmaking process was fair</button>
-                <button data-response="Also real, and this is precisely what Durkheim would call a social fact: a pressure that constrains you even though no single person is enforcing it.">&#128101; Seeing that everyone else follows it</button>
-                <button data-response="Habit is doing real work here, but notice what it is standing in for. A habit of obedience usually started as a belief about legitimacy that has since gone quiet, not disappeared.">&#128337; Just being used to obeying laws</button>
+                <button data-response="A real force, and not to be dismissed. But governments that rely on it alone are expensive to run and fragile, because the machinery of constant enforcement has to work everywhere, all the time, without a single failure.">&#9878; Fear of fines or jail</button>
+                <button data-response="Closer than it looks. Weber's typology of legitimate authority exists to explain exactly this: obedience that survives without anyone standing over you, because you accept the process that produced the rule."> Belief the lawmaking process was fair</button>
+                <button data-response="Also real, and this is precisely what Durkheim would call a social fact: a pressure that constrains you even though no single person is enforcing it."> Seeing that everyone else follows it</button>
+                <button data-response="Habit is doing real work here, but notice what it is standing in for. A habit of obedience usually started as a belief about legitimacy that has since gone quiet, not disappeared."> Just being used to obeying laws</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Why do people obey? Why does the citizen pay her taxes, the soldier follow his orders, the subject bow before the king? The obvious answer is force, because if she does not, something bad will happen to her. That answer is not wrong, but it is incomplete. Governments that rule entirely by force are expensive, fragile, and exhausting. The most durable and effective political arrangements are those in which most people obey most of the time not merely because they fear punishment but because they believe in the legitimacy of the authority they are obeying.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Why do people obey? Why does the citizen pay her taxes, the soldier follow his orders, the subject bow before the king? The obvious answer is force, because if she does not, something bad will happen to her. That answer is not wrong, but it is incomplete. Governments that rule entirely by force are expensive, fragile, and exhausting. The most durable and effective political arrangements are those in which most people obey most of the time not merely because they fear punishment but because they believe in the legitimacy of the authority they are obeying.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">The concept of legitimacy is one of the central preoccupations of political sociology. Legitimate authority is authority that those subject to it believe is rightfully exercised, a claim that has a valid hold on obedience and not merely the power to demand it. Understanding what makes authority legitimate, and what undermines that legitimacy, is essential to understanding political order and political collapse alike.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">The concept of legitimacy is one of the central preoccupations of political sociology. Legitimate authority is authority that those subject to it believe is rightfully exercised, a claim that has a valid hold on obedience and not merely the power to demand it. Understanding what makes authority legitimate, and what undermines that legitimacy, is essential to understanding political order and political collapse alike.</p>
 
         <div class="key-terms">
-            <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">KEY TERMS</div>
+            <div class="ox-kick" style=" margin-bottom: 10px;">KEY TERMS</div>
             <dl>
                 <dt>Authority</dt>
                 <dd>From the Latin <em>auctoritas</em>, power derived from one's standing or expertise. Power regarded as rightful and legitimate by those subject to it. Authority differs from mere power in that it commands compliance through recognized right, not only through force.</dd>
@@ -506,12 +480,12 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE HISTORICAL DEVELOPMENT OF GOVERNMENT</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE HISTORICAL DEVELOPMENT OF GOVERNMENT</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Aristotle argued that government is natural. The polis emerges from the household and the village as naturally as a mature plant emerges from a seed. Humans are political animals, and the state is not an external imposition on human nature but its fullest expression. Aristotle states the claim at <em>Politics</em> I.2: the state is a creation of nature, and man is by nature a political animal. This view stands in direct contrast to the social contract tradition of Hobbes, Locke, and Rousseau, all of whom treated the state as an artificial construction, a device created by rational, or at least calculating, individuals to solve the coordination problems that would otherwise make life miserable.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Aristotle argued that government is natural. The polis emerges from the household and the village as naturally as a mature plant emerges from a seed. Humans are political animals, and the state is not an external imposition on human nature but its fullest expression. Aristotle states the claim at <em>Politics</em> I.2: the state is a creation of nature, and man is by nature a political animal. This view stands in direct contrast to the social contract tradition of Hobbes, Locke, and Rousseau, all of whom treated the state as an artificial construction, a device created by rational, or at least calculating, individuals to solve the coordination problems that would otherwise make life miserable.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">From a sociological standpoint, neither of these accounts is primarily an empirical claim about how governments actually originated in history. Both are normative accounts. Each is attempting to explain what justifies political authority, not how it historically emerged. The historical record itself suggests early states emerged through a combination of conquest, coordination, and gradually legitimized tradition.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">From a sociological standpoint, neither of these accounts is primarily an empirical claim about how governments actually originated in history. Both are normative accounts. Each is attempting to explain what justifies political authority, not how it historically emerged. The historical record itself suggests early states emerged through a combination of conquest, coordination, and gradually legitimized tradition.</p>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="ladder">
@@ -531,25 +505,26 @@
             <div class="ladder-note">The content of legitimating claims changes. The need for legitimacy persists.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Chieftains became kings; kings became dynasties; dynasties claimed divine sanction; divine sanction became constitutional authority; constitutional authority became democratic legitimacy. Notice what does not change across five very different eras. Every single arrangement on that ladder still had to answer the same question Aristotle and the social contract theorists were both asking from opposite directions: on what ground does this power have a right to be obeyed?</p>
-        <figure data-pd="w09-louis-xiv-rigaud.jpg" style="margin: 22px 0; text-align: center;"><img src="../media/w09-louis-xiv-rigaud.jpg" alt="Full-length painted portrait of Louis XIV standing in a fleur-de-lis coronation robe lined with ermine, a scepter in his raised hand, a sword at his hip, and a crown on a cushion beside him." style="max-width: 100%; width: 360px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Louis XIV in coronation robes, 1701. Robe, scepter, and crown present rule as inherited and sacred: step 3 of the ladder. The sword is present, but it is not the ground the portrait claims. <span style="font-size: 12px; color: #6b7a99;">Hyacinthe Rigaud, 1701. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Chieftains became kings; kings became dynasties; dynasties claimed divine sanction; divine sanction became constitutional authority; constitutional authority became democratic legitimacy. Notice what does not change across five very different eras. Every single arrangement on that ladder still had to answer the same question Aristotle and the social contract theorists were both asking from opposite directions: on what ground does this power have a right to be obeyed?</p>
+        <figure data-pd="w09-louis-xiv-rigaud.jpg" style="margin: 22px 0; text-align: center;"><img src="../media/w09-louis-xiv-rigaud.jpg" alt="Full-length painted portrait of Louis XIV standing in a fleur-de-lis coronation robe lined with ermine, a scepter in his raised hand, a sword at his hip, and a crown on a cushion beside him." style="max-width: 100%; width: 360px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Louis XIV in coronation robes, 1701. Robe, scepter, and crown present rule as inherited and sacred: step 3 of the ladder. The sword is present, but it is not the ground the portrait claims. <span style="font-size: 12px; color: #5F5340;">Hyacinthe Rigaud, 1701. Public domain, via Wikimedia Commons.</span></figcaption></figure>
         <!-- CASE IN POINT id=10-01-hellenic-kingship | Aristotle, Politics I.2 -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; THE EARLY GREEKS IN ARISTOTLE&rsquo;S ACCOUNT OF KINGSHIP</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Aristotle&rsquo;s account of how government arises is anchored in a claim about his own people&rsquo;s past. &ldquo;Hellenic states were originally governed by kings; because the Hellenes were under royal rule before they came together, as the barbarians still are. Every family is ruled by the eldest, and therefore in the colonies of the family the kingly form of government prevailed because they were of the same blood.&rdquo; Kingship, on this account, is the household&rsquo;s rule by the eldest carried over into the village, and the village into the city.</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">Two things about the evidence. His witness for the earliest stage is Homer, whom he quotes: &ldquo;Each one gives law to his children and to his wives.&rdquo; And the word rendered &ldquo;barbarians&rdquo; is Aristotle&rsquo;s term for all non-Greek-speaking peoples, used here to mark a stage he believes the Greeks had passed through, not a description of any one society he had studied. Which parts of the sequence are argument, and which are observation?</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Aristotle, <em>Politics</em> I.2 (c. 350 B.C.), trans. Benjamin Jowett (public domain).</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; THE EARLY GREEKS IN ARISTOTLE&rsquo;S ACCOUNT OF KINGSHIP</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Aristotle&rsquo;s account of how government arises is anchored in a claim about his own people&rsquo;s past. &ldquo;Hellenic states were originally governed by kings; because the Hellenes were under royal rule before they came together, as the barbarians still are. Every family is ruled by the eldest, and therefore in the colonies of the family the kingly form of government prevailed because they were of the same blood.&rdquo; Kingship, on this account, is the household&rsquo;s rule by the eldest carried over into the village, and the village into the city.</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">Two things about the evidence. His witness for the earliest stage is Homer, whom he quotes: &ldquo;Each one gives law to his children and to his wives.&rdquo; And the word rendered &ldquo;barbarians&rdquo; is Aristotle&rsquo;s term for all non-Greek-speaking peoples, used here to mark a stage he believes the Greeks had passed through, not a description of any one society he had studied. Which parts of the sequence are argument, and which are observation?</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Aristotle, <em>Politics</em> I.2 (c. 350 B.C.), trans. Benjamin Jowett (public domain).</div>
         </div>
         <!-- /CASE IN POINT id=10-01-hellenic-kingship -->
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w9_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>Weber defines the modern state as a political organization that claims:</span></div><div class="ox-opts"><button>Unlimited authority over all aspects of citizens' lives</button><button>The exclusive right to collect taxes and regulate commerce</button><button data-ok="1">A monopoly on the legitimate use of physical force within a given territory</button><button>Authority derived from divine sanction</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w9_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>"Legitimacy" in political sociology refers to:</span></div><div class="ox-opts"><button data-ok="1">The belief, on the part of those governed, that the governing authority has a valid claim to their compliance</button><button>Legal validity as determined by written law</button><button>The ability of a government to enforce its decisions through force</button><button>Approval by an international governing body</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w9_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>Aristotle's view of the state as "natural" most directly contrasts with which other tradition?</span></div><div class="ox-opts"><button>Weber's theory of bureaucracy</button><button>Durkheim's account of social solidarity</button><button>Marx's theory of class conflict</button><button data-ok="1">The social contract tradition of Hobbes, Locke, and Rousseau</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w9_reading-6" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>The Latin root of "authority" (auctoritas) implies that authority derives from:</span></div><div class="ox-opts"><button>Physical strength and coercive power</button><button>Majority approval through democratic vote</button><button data-ok="1">One's standing, expertise, or recognized position</button><button>Divine appointment</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w9_reading-8" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>According to the historical account in the lesson, how did most early states actually emerge?</span></div><div class="ox-opts"><button>Through democratic elections among free citizens</button><button>Through voluntary contracts negotiated by rational individuals</button><button>Through divine appointment recognized by all citizens</button><button data-ok="1">Through a combination of conquest, coordination, and gradually legitimized tradition</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-3-4">
 <!-- Tab Parts 3-4 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; LAW AS A SOCIAL INSTITUTION</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; LAW AS A SOCIAL INSTITUTION</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Durkheim argued that the form of law in any society reflects its form of social solidarity. The distinction is mechanical against organic solidarity; here it drives two very different kinds of legal system.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Durkheim argued that the form of law in any society reflects its form of social solidarity. The distinction is mechanical against organic solidarity; here it drives two very different kinds of legal system.</p>
 
         <table class="two">
             <tr><th></th><th>Repressive law</th><th>Restitutive law</th></tr>
@@ -559,16 +534,16 @@
             <tr><td>Citation</td><td><em>Division of Labour</em> I.2</td><td><em>Division of Labour</em> I.3</td></tr>
         </table>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">As societies modernize, their legal systems tend to become more elaborate, more specialized, and more oriented toward restitution than toward collective moral expression. This does not mean modern law has nothing to do with morality. It means the moral dimension of law in modern societies is more complex and more contested than it was in traditional ones, precisely because organic solidarity depends on interdependence between people who no longer share one collective conscience in the way a small traditional society did.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">As societies modernize, their legal systems tend to become more elaborate, more specialized, and more oriented toward restitution than toward collective moral expression. This does not mean modern law has nothing to do with morality. It means the moral dimension of law in modern societies is more complex and more contested than it was in traditional ones, precisely because organic solidarity depends on interdependence between people who no longer share one collective conscience in the way a small traditional society did.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; TEST IT: FORCE OR LEGITIMACY?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; TEST IT: FORCE OR LEGITIMACY?</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">Place each case on the spectrum.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">Place each case on the spectrum.</p>
 
         <div class="optima-widget ow-scale">
-            <div class="widget-kicker">&#9889; TRY IT &middot; PLACE EACH CASE</div>
+            <div class="widget-kicker"> TRY IT &middot; PLACE EACH CASE</div>
             <div class="widget-question">The question is not whether force is present at all, since it almost always is somewhere in the background. The question is what is actually doing the work of producing obedience in this particular case.</div>
 
             <div class="widget-row" data-correct="4" data-fb="Almost entirely legitimacy. Nobody is watching and nothing would happen if she ran it. This is the case that shows Durkheim's constraint operating with no enforcer present at all, purely through an internalized belief in the rule's rightness." data-hint="Is anyone in a position to punish her if she runs the light? If not, where is the pressure coming from?">
@@ -610,34 +585,35 @@
         </div>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="Could a government survive on force alone for a long stretch of time?"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Could a government survive on force alone for a long stretch of time?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Could a government survive on force alone for a long stretch of time?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 The lesson's claim is not that force never works, but that it is expensive to sustain. A government that relies on force alone has to fund and staff enforcement everywhere, all the time, with no failures, because the moment enforcement lapses anywhere, compliance there has no other reason to continue. A government most people obey because they believe it has a right to rule needs far less machinery, because belief does the enforcing work that soldiers would otherwise have to do. That is an empirical claim about cost and durability, not a moral claim about which governments deserve to survive.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w9_reading-4" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>Durkheim's "repressive law" is associated with:</span></div><div class="ox-opts"><button>Organic solidarity: complex modern societies</button><button data-ok="1">Mechanical solidarity: traditional societies where collective conscience is strong</button><button>Bureaucratic states with elaborate legal codes</button><button>Democratic societies with constitutional protections</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w9_reading-5" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>Why does the lesson say that "force alone" is an incomplete answer to the question of why people obey?</span></div><div class="ox-opts"><button data-ok="1">Because governments that rule entirely by force are expensive, fragile, and exhaust; durable arrangements depend on legitimacy</button><button>Because most governments lack effective military power</button><button>Because people naturally want to obey authority</button><button>Because legal systems have replaced force as the primary mechanism of social control</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w9_reading-7" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>"Restitutive law" in Durkheim's account is oriented primarily toward:</span></div><div class="ox-opts"><button>Punishing wrongdoers harshly to deter future crime</button><button data-ok="1">Compensating injured parties and restoring disrupted relationships</button><button>Reaffirming the collective moral conscience of the community</button><button>Expressing the will of the sovereign</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 9A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">True Forms, Perversions, and the Wisdom of the Multitude</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 9A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">True Forms, Perversions, and the Wisdom of the Multitude</div>
         <div style="font-size: 16px; color: #444;">Aristotle, <em>Politics</em>, Book III, Chapters VII and XI. Translated by Benjamin Jowett.</div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHERE THIS FITS</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">This lesson asks why people obey and what makes some obedience legitimate. Aristotle answers with a single test applied to every constitution: does it rule for the common good, or only for whoever holds office? Weber asks the same underlying question in a different vocabulary, and the contrast between the two answers is worth holding in mind.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHERE THIS FITS</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">This lesson asks why people obey and what makes some obedience legitimate. Aristotle answers with a single test applied to every constitution: does it rule for the common good, or only for whoever holds office? Weber asks the same underlying question in a different vocabulary, and the contrast between the two answers is worth holding in mind.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; WHY YOU ARE READING THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In Book III, Aristotle sets up his famous classification of constitutions into three correct forms and their three perversions. This is not a purely descriptive taxonomy. It is a normative account of what makes government legitimate, built on a single criterion applied six ways. Read it as political philosophy, not merely political science.</p>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Chapter VII gives you the taxonomy itself. The excerpt then jumps to Chapter XI, where Aristotle takes up a harder question the taxonomy raises but does not answer on its own: if government by the many, democracy, is a perversion, is there ever a legitimate case for letting the many rule anyway?</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHY YOU ARE READING THIS</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In Book III, Aristotle sets up his famous classification of constitutions into three correct forms and their three perversions. This is not a purely descriptive taxonomy. It is a normative account of what makes government legitimate, built on a single criterion applied six ways. Read it as political philosophy, not merely political science.</p>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Chapter VII gives you the taxonomy itself. The excerpt then jumps to Chapter XI, where Aristotle takes up a harder question the taxonomy raises but does not answer on its own: if government by the many, democracy, is a perversion, is there ever a legitimate case for letting the many rule anyway?</p>
 
         <table class="oldnew">
             <tr><th></th><th>Correct form</th><th>Its perversion</th></tr>
@@ -645,11 +621,11 @@
             <tr><td>Rule of a few</td><td>Aristocracy, the best ruling for the common good</td><td>Oligarchy, ruling for the interest of the wealthy</td></tr>
             <tr><td>Rule of the many</td><td>Polity, citizens administering for the common interest</td><td>Democracy, ruling for the interest of the needy</td></tr>
         </table>
-        <p style="font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 10px 0 0 0;">Notice the single test running down every row: does this arrangement serve the common interest, or only a faction's? That test, not the head count of who rules, is what actually separates a legitimate constitution from a perverted one.</p>
+        <p style="font-size: 16px; color: #5F5340; line-height: 1.6; margin: 10px 0 0 0;">Notice the single test running down every row: does this arrangement serve the common interest, or only a faction's? That test, not the head count of who rules, is what actually separates a legitimate constitution from a perverted one.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
         <ol class="q-list">
             <li>What criterion does Aristotle use to distinguish correct from perverted constitutions? What does this criterion reveal about his view of the purpose of political life?</li>
             <li>Aristotle classifies democracy as a perversion. By his definition, why? Does this mean he thinks majority rule is never legitimate?</li>
@@ -697,31 +673,31 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>What criterion does Aristotle use to distinguish correct from perverted constitutions? What does this criterion reveal about his view of the purpose of political life?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>Aristotle classifies democracy as a perversion. By his definition, why? Does this mean he thinks majority rule is never legitimate?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>What does Aristotle mean by polity, the third correct form? How does it differ from democracy?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>Locke would object that Aristotle's criterion for legitimate government, ruling for the common good, does not require the consent of the governed. Who has the stronger argument? Can government be legitimate without consent?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write short answers to the four questions.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write short answers to the four questions.</p>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Answer question 2 in its box above first, then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Answer question 2 in its box above first, then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Aristotle classifies democracy as a perversion because, in his usage, it names rule by the many that serves the interest of the needy rather than the common interest of the whole city. This is a narrower and more technical use of the word than the one you likely brought into the reading, where democracy names a set of procedures rather than a claimed beneficiary. It does not mean he rejects majority rule outright. His correct form for rule by the many, polity, is the many governing precisely for the common interest, and Chapter XI goes on to argue that the many can be trusted with real deliberative and judicial power even without individual expertise, provided their combined judgment is aggregated rather than exercised singly. The objection worth sitting with is his own qualification: he is not certain the wisdom-of-the-multitude argument holds for every population, only for some. That is a harder and more honest claim than either "the people are always right" or "the people should never rule," and it is the one a careful reader should credit him with.
             </div>
         </details>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Answer question 4 in its box above, then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Answer question 4 in its box above, then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Aristotle's test is entirely about outcomes: does this government serve the common good, regardless of how it was installed or whether anyone agreed to it. Locke's objection is that a government could rule wisely and generously for the common good while still having no right to rule at all, because it never obtained the consent of those it governs. The disagreement is not really about which governments happen to be good. It is about what kind of fact makes a government legitimate in the first place: an outcome, on Aristotle's account, or a transaction, on Locke's. Neither side can simply borrow the other's answer. A government praised only for its outcomes could, on Locke's view, still be tyranny by consent's standard. A government installed by consent could, on Aristotle's view, still be a perversion if it serves only the faction that elected it. There is no need to resolve this here. Notice only that you cannot hold both criteria as equally final at once, because they can point in opposite directions on the very same government.
             </div>
         </details>
@@ -731,19 +707,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">If a government rules by force alone, how long can it last, and why?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Government is old, and the question of what makes it legitimate is older than any particular answer to it. Aristotle located legitimacy in whether rule serves the common good; the social contract tradition located it in consent; Durkheim showed that even something as procedural as law carries the fingerprint of the kind of solidarity that produced it. What all three share is the assumption this lesson opened with: force can compel a body, but only a belief in legitimacy can produce the kind of steady, low-cost obedience that lets a political order actually last.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Government is old, and the question of what makes it legitimate is older than any particular answer to it. Aristotle located legitimacy in whether rule serves the common good; the social contract tradition located it in consent; Durkheim showed that even something as procedural as law carries the fingerprint of the kind of solidarity that produced it. What all three share is the assumption this lesson opened with: force can compel a body, but only a belief in legitimacy can produce the kind of steady, low-cost obedience that lets a political order actually last.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -752,8 +728,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 9.02 &middot; Origins of Government and Law</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -803,13 +779,16 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-09-w9-lesson2-origins-of-government-and-law", "title": "Lesson 9.02 · Origins of Government and Law", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-09-w9-lesson2-origins-of-government-and-law", "title": "Lesson 9.02 · Origins of Government and Law", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-09-w9-lesson2-origins-of-government-and-law", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-2": {"place": "The Seminar Table", "label": "Parts 1–2", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-3-4": {"place": "The Seminar Table", "label": "Parts 3–4", "x": 0.47, "y": 0.62, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.5.2","role":"teach"},{"fw":"al","code":"8a","role":"teach"},{"fw":"tx","code":"113.46(c)(14)(B)","role":"teach"}],"blocks":{"tab-parts-1-2":{"hash":"f13dc6ef0af9","tags":[{"fw":"al","code":"8a","role":"teach"},{"fw":"fl","code":"SS.912.S.5.2","role":"teach"},{"fw":"tx","code":"113.46(c)(14)(B)","role":"teach"}]},"tab-parts-3-4":{"hash":"77c116adcd44","tags":[{"fw":"fl","code":"SS.912.S.6.1","role":"teach"}]},"activity":{"hash":"cfb72d3336bc","tags":[{"fw":"al","code":"8a","role":"practice"},{"fw":"fl","code":"SS.912.S.5.2","role":"practice"}]},"primary-source-a":{"hash":"1d16bcf056aa","tags":[{"fw":"fl","code":"SS.912.S.5.2","role":"teach"}]},"the-six-constitutions":{"hash":"3b2da64cbb35","tags":[{"fw":"tx","code":"113.46(c)(14)(B)","role":"teach"}]},"your-answers":{"hash":"733dc7cfd0e6","tags":[{"fw":"tx","code":"113.46(c)(14)(B)","role":"assess"}]},"your-response":{"hash":"9ded203f2ea9","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"al","code":"8a","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"fl","code":"SS.912.S.5.2","role":"teach"},{"fw":"al","code":"8a","role":"teach"},{"fw":"tx","code":"113.46(c)(14)(B)","role":"teach"}],"blocks":{"tab-parts-1-2":{"hash":"a55000bfcf3e","tags":[{"fw":"al","code":"8a","role":"teach"},{"fw":"fl","code":"SS.912.S.5.2","role":"teach"},{"fw":"tx","code":"113.46(c)(14)(B)","role":"teach"}]},"tab-parts-3-4":{"hash":"bfaae686a4f0","tags":[{"fw":"fl","code":"SS.912.S.6.1","role":"teach"}]},"activity":{"hash":"e9d24d7723e5","tags":[{"fw":"al","code":"8a","role":"practice"},{"fw":"fl","code":"SS.912.S.5.2","role":"practice"}]},"primary-source-a":{"hash":"4a4d79eed076","tags":[{"fw":"fl","code":"SS.912.S.5.2","role":"teach"}]},"the-six-constitutions":{"hash":"3b2da64cbb35","tags":[{"fw":"tx","code":"113.46(c)(14)(B)","role":"teach"}]},"your-answers":{"hash":"e9aafa99251a","tags":[{"fw":"tx","code":"113.46(c)(14)(B)","role":"assess"}]},"your-response":{"hash":"0e69085e1410","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"},{"fw":"al","code":"8a","role":"assess"}]}}}</script>
 </body>
 </html>

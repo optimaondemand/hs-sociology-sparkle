@@ -40,47 +40,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 4.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: two ways to hold a society together ===== */
-    .sol { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .sol-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .sol { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .sol-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .sol-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 22px; font-style: italic; }
     .sol-cols { display: flex; gap: 14px; }
     .sol-c { flex: 1; border-radius: 8px; padding: 16px 18px; }
-    .sol-m { background: rgba(199,146,44,0.16); border-top: 3px solid #C7922C; }
-    .sol-o { background: rgba(85,200,232,0.13); border-top: 3px solid #55C8E8; }
+    .sol-m { background: rgba(199,146,44,0.16); border-top: 3px solid #B8923A; }
+    .sol-o { background: rgba(85,200,232,0.13); border-top: 3px solid #E2C277; }
     .sol-h { font-size: 17px; color: #ffffff; margin-bottom: 3px; }
     .sol-tag { font-size: 11px; letter-spacing: 0.5px; margin-bottom: 12px; }
     .sol-m .sol-tag { color: #E0B562; }
-    .sol-o .sol-tag { color: #55C8E8; }
+    .sol-o .sol-tag { color: #E2C277; }
     .sol-r { margin-bottom: 10px; }
     .sol-r:last-child { margin-bottom: 0; }
     .sol-rl { font-size: 10px; letter-spacing: 0.5px; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
@@ -89,87 +89,87 @@
     .sol-warn-l { font-size: 11px; color: #f0a49a; letter-spacing: 0.5px; margin-bottom: 6px; }
     .sol-warn-t { font-size: 15px; color: rgba(255,255,255,0.9); line-height: 1.55; }
 
-    .wframe { width: 100%; border: 1px solid #C5DCE5; border-radius: 8px; background: #f4f6fa; }
+    .wframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; background: #F6EFDD; }
 
-    .kt { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
-    .kt-t { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
-    .kt-d { font-size: 16px; color: #1a2340; line-height: 1.55; }
+    .kt { background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
+    .kt-t { font-size: 16px; color: #1F3B2D; margin-bottom: 4px; }
+    .kt-d { font-size: 16px; color: #1E1A16; line-height: 1.55; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
-    .card { background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .lab { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .p { font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0; }
+    .card { background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .lab { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .p { font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0; }
     .p:last-child { margin-bottom: 0; }
     .step { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px 0; }
     .step > div:last-child { flex: 1; min-width: 0; }
-    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .step-h { font-size: 19px; color: #0E1C42; margin: 3px 0 8px 0; }
-    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1a2340; }
-    .cr b { flex: 0 0 96px; color: #1B6A94; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
+    .step-n { min-width: 34px; height: 34px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-h { font-size: 19px; color: #1F3B2D; margin: 3px 0 8px 0; }
+    .cr { display: flex; gap: 10px; margin: 0 0 6px 0; font-size: 16px; line-height: 1.55; color: #1E1A16; }
+    .cr b { flex: 0 0 96px; color: #6B1F2A; font-weight: normal; font-size: 12px; padding-top: 3px; letter-spacing: 0.4px; }
     .cr span { flex: 1; min-width: 0; }
 
-    .flow { background: #F8FAFD; border: 1px solid #D0D9E8; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
-    .flow-t { font-size: 12px; color: #0E1C42; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
+    .flow { background: #FAF4E4; border: 1px solid #D9CBA6; border-radius: 10px; padding: 18px 18px 14px 18px; margin: 4px 0 4px 0; }
+    .flow-t { font-size: 12px; color: #1F3B2D; letter-spacing: 0.5px; text-align: center; margin-bottom: 14px; }
     .fr { display: flex; align-items: center; gap: 0; flex-wrap: wrap; justify-content: center; }
-    .fb { flex: 1 1 150px; min-width: 150px; background: #0E1C42; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
-    .fb em { display: block; color: #55C8E8; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .fb.gold { background: #C7922C; }
+    .fb { flex: 1 1 150px; min-width: 150px; background: #1F3B2D; color: #fff; border-radius: 8px; padding: 11px 12px; font-size: 14px; line-height: 1.45; }
+    .fb em { display: block; color: #E2C277; font-style: normal; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fb.gold { background: #B8923A; }
     .fb.gold em { color: #FFF3D6; }
-    .fb.soft { background: #E8F6FB; color: #0E1C42; border: 1px solid #C5DCE5; }
-    .fb.soft em { color: #1B6A94; }
-    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #0E1C42; font-size: 20px; }
+    .fb.soft { background: #FFFCF3; color: #1F3B2D; border: 1px solid #D9CBA6; }
+    .fb.soft em { color: #6B1F2A; }
+    .fa { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: #1F3B2D; font-size: 20px; }
     .fsplit { display: flex; flex-direction: column; gap: 8px; flex: 1.4 1 220px; }
     .fsplit .fb { flex: 0 0 auto; min-width: 0; }
-    .fnote { font-size: 13px; color: #4a5a78; line-height: 1.5; text-align: center; margin-top: 12px; }
-    .dn { text-align: center; color: #0E1C42; font-size: 20px; line-height: 1; margin: 8px 0; }
+    .fnote { font-size: 13px; color: #5F5340; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .dn { text-align: center; color: #1F3B2D; font-size: 20px; line-height: 1; margin: 8px 0; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -181,65 +181,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-6" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="explore" data-ox-tabs="explore" style="left:92.5%;top:40.0%" aria-label="Go to The Door to the Quad"><i></i><span>The Door to the Quad</span></button><button type="button" class="ox-spot" data-ox-go="r-context" data-ox-tabs="r-context r-argument" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-questions" data-ox-tabs="r-questions respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Solidarity: What Holds Societies Together?</h1><div class="ox-sub">Lesson 4.01 &middot; Durkheim on Solidarity and Simmel on Modern Life</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 4</div>
-        <div style="font-size: 12px; color: #666;">Durkheim on Solidarity and Simmel on Modern Life</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 4.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Solidarity: What Holds Societies Together?</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Durkheim on Solidarity and Simmel on Modern Life</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -423,21 +397,21 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-6">3 Parts 4&ndash;6</button>
-    <button class="obl-tab" data-obl-tab="explore">4 Simulation</button>
-    <button class="obl-tab" data-obl-tab="r-context">5 Text study</button>
-    <button class="obl-tab" data-obl-tab="r-argument">6 The argument</button>
-    <button class="obl-tab" data-obl-tab="r-questions">7 Text questions</button>
-    <button class="obl-tab" data-obl-tab="respond">8 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-6"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–6</button>
+    <button class="obl-tab" data-obl-tab="explore"><small>Door to the Quad</small><span class="ox-sep"> · </span>Simulation</button>
+    <button class="obl-tab" data-obl-tab="r-context"><small>Stacks</small><span class="ox-sep"> · </span>Text study</button>
+    <button class="obl-tab" data-obl-tab="r-argument"><small>Stacks</small><span class="ox-sep"> · </span>The argument</button>
+    <button class="obl-tab" data-obl-tab="r-questions"><small>Writing Desk</small><span class="ox-sep"> · </span>Text questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 4.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Solidarity: What Holds Societies Together?</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 4.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Solidarity: What Holds Societies Together?</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -455,58 +429,58 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Why does a city of three million strangers not fall apart?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Durkheim's answer is counterintuitive enough that it is worth stating as a claim to be tested rather than a fact to accept. He argues that people become more tightly bound to one another as they become less alike. If that is true, it reverses what most people assume about modern life.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Why does a city of three million strangers not fall apart?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Durkheim's answer is counterintuitive enough that it is worth stating as a claim to be tested rather than a fact to accept. He argues that people become more tightly bound to one another as they become less alike. If that is true, it reverses what most people assume about modern life.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> classify a community by the kind of solidarity holding it together, using the character of its law as evidence.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> classify a community by the kind of solidarity holding it together, using the character of its law as evidence.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct the argument that specialisation creates cohesion rather than dissolving it, and say what would count against it.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> reconstruct the argument that specialisation creates cohesion rather than dissolving it, and say what would count against it.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why Durkheim treats anomie as a pathology of modernity, and compare his remedy with Tocqueville's.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> explain why Durkheim treats anomie as a pathology of modernity, and compare his remedy with Tocqueville's.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; WHY DOESN'T IT FALL APART?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; WHY DOESN'T IT FALL APART?</div>
 
         <div class="optima-widget ow-reflect">
-            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-kicker"> QUICK CHECK-IN</div>
             <div class="widget-question">Before you read: what do you think actually keeps a large modern city from breaking down? (No wrong answer. You are about to meet four rival answers, and one of them is probably yours.)</div>
             <div class="widget-options">
-                <button data-response="That is Hobbes's answer, and it is not silly. Police, courts, and the threat of consequence do real work. Durkheim's question back would be why compliance is so much higher than enforcement capacity could ever explain.">&#9878;&#65039; Laws and police</button>
-                <button data-response="Locke and Rousseau would agree, and so would most economists. Durkheim's objection is that contracts only work if people already share norms about keeping them, so the agreement cannot be the foundation.">&#129309; Agreements people make</button>
-                <button data-response="Tocqueville's answer. Durkheim thinks it is right but pitched at the wrong level, because it explains political habits rather than the structure underneath them.">&#127963;&#65039; Shared civic habits</button>
-                <button data-response="This is close to Durkheim's own answer, and it is the least obvious of the four. Hold on to it and see whether the lesson sharpens it.">&#128260; Everyone needing everyone else</button>
+                <button data-response="That is Hobbes's answer, and it is not silly. Police, courts, and the threat of consequence do real work. Durkheim's question back would be why compliance is so much higher than enforcement capacity could ever explain.">&#9878; Laws and police</button>
+                <button data-response="Locke and Rousseau would agree, and so would most economists. Durkheim's objection is that contracts only work if people already share norms about keeping them, so the agreement cannot be the foundation."> Agreements people make</button>
+                <button data-response="Tocqueville's answer. Durkheim thinks it is right but pitched at the wrong level, because it explains political habits rather than the structure underneath them."> Shared civic habits</button>
+                <button data-response="This is close to Durkheim's own answer, and it is the least obvious of the four. Hold on to it and see whether the lesson sharpens it."> Everyone needing everyone else</button>
             </div>
             <div class="widget-feedback"></div>
             <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Imagine a city of three million people. No single person knows more than a few hundred of them. They do not share the same religion, speak the same language at home, or agree on politics. They are strangers to one another in almost every sense. And yet they do not tear each other apart. Goods arrive at markets. Laws are mostly followed. Children go to school. Fires are put out. Bills are paid. The city functions.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Imagine a city of three million people. No single person knows more than a few hundred of them. They do not share the same religion, speak the same language at home, or agree on politics. They are strangers to one another in almost every sense. And yet they do not tear each other apart. Goods arrive at markets. Laws are mostly followed. Children go to school. Fires are put out. Bills are paid. The city functions.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">How?</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">How?</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This is not a trivial question. It is arguably the central question of social theory, and earlier thinkers each answered it. Hobbes thought the answer was power, in the form of a sovereign strong enough to frighten everyone into cooperation. Locke and Rousseau looked to contract, meaning rational individuals agreeing to terms. Tocqueville pointed to voluntary associations, civic habits, and the culture of local participation. Each answer captures something real.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">This is not a trivial question. It is arguably the central question of social theory, and earlier thinkers each answered it. Hobbes thought the answer was power, in the form of a sovereign strong enough to frighten everyone into cooperation. Locke and Rousseau looked to contract, meaning rational individuals agreeing to terms. Tocqueville pointed to voluntary associations, civic habits, and the culture of local participation. Each answer captures something real.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Durkheim's answer is different and more structural. Societies cohere, he argues, because they develop forms of solidarity appropriate to their level of complexity, meaning bonds of mutual dependence and shared identity that match how the society is actually organised. The kind of solidarity holding a small village together is not the kind holding an industrial city together. Understanding that difference is the work of this lesson.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Durkheim's answer is different and more structural. Societies cohere, he argues, because they develop forms of solidarity appropriate to their level of complexity, meaning bonds of mutual dependence and shared identity that match how the society is actually organised. The kind of solidarity holding a small village together is not the kind holding an industrial city together. Understanding that difference is the work of this lesson.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; THE TERMS</div>
 
         <div class="kt"><div class="kt-t">Solidarity</div><div class="kt-d">From the Latin <em>solidus</em>, solid or whole. Social cohesion: the bonds that unite individuals into a functioning society. Durkheim's question is what those bonds are made of and how they change.</div></div>
         <div class="kt"><div class="kt-t">Mechanical solidarity</div><div class="kt-d">Cohesion based on likeness. People are bound together because they are similar, sharing beliefs, practices, customs, and a way of life.</div></div>
@@ -516,21 +490,21 @@
         <div class="kt"><div class="kt-t">Anomie</div><div class="kt-d">From the Greek <em>a-nomos</em>, without law or norm. A condition of normlessness in which the social norms that give people purpose, direction, and belonging break down. Durkheim treats it as a pathology of modern society, not an inevitability.</div></div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; TRY THE DISTINCTION BEFORE YOU READ THE ARGUMENT</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; TRY THE DISTINCTION BEFORE YOU READ THE ARGUMENT</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 6px 0;">You have the two definitions. Test them on six situations now, before the full argument, and see which ones give you trouble. The activity opens in its own frame.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 6px 0;">You have the two definitions. Test them on six situations now, before the full argument, and see which ones give you trouble. The activity opens in its own frame.</p>
 
         <iframe class="wframe" src="../widgets/mechanical-or-organic/index.html" height="1080" title="Mechanical or Organic activity" loading="lazy"></iframe>
 
-        <p style="font-size: 15px; color: #4a5a78; line-height: 1.6; margin: 10px 0 0 0;">Nothing is recorded or graded. If several felt genuinely difficult, that is the correct experience, and the rest of the lesson explains why.</p>
+        <p style="font-size: 15px; color: #5F5340; line-height: 1.6; margin: 10px 0 0 0;">Nothing is recorded or graded. If several felt genuinely difficult, that is the correct experience, and the rest of the lesson explains why.</p>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-6">
 <!-- Tab Parts 4-6 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; TWO WAYS TO HOLD A SOCIETY TOGETHER</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; TWO WAYS TO HOLD A SOCIETY TOGETHER</div>
 
         <!-- ===== CORE VISUAL ===== -->
         <div class="sol">
@@ -560,52 +534,53 @@
             </div>
         </div>
 
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">The society of resemblance</h3>
+        <h3 style="font-size: 20px; color: #1F3B2D; margin: 18px 0 8px 0;">The society of resemblance</h3>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In <em>The Division of Labour in Society</em> (1893), Durkheim begins by asking what bond holds the simplest societies together, and his answer is sameness. In a small traditional community, whether a village, a tribe, or an ancient city-state, most people live similar lives. They perform similar work, worship the same gods, observe the same festivals, speak the same language without significant variation, and absorb the same moral code from childhood. The collective conscience is strong and all-encompassing. There is little room for significant individual deviation, because the group's identity depends on its members being alike in the relevant respects.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In <em>The Division of Labour in Society</em> (1893), Durkheim begins by asking what bond holds the simplest societies together, and his answer is sameness. In a small traditional community, whether a village, a tribe, or an ancient city-state, most people live similar lives. They perform similar work, worship the same gods, observe the same festivals, speak the same language without significant variation, and absorb the same moral code from childhood. The collective conscience is strong and all-encompassing. There is little room for significant individual deviation, because the group's identity depends on its members being alike in the relevant respects.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">He calls this <em>mechanical</em> solidarity, and the word needs care. He does not mean unfeeling or automatic. He means that the members cohere the way the parts of a simple machine cohere, by fitting the same template. The bond is powerful, and it is a bond of similarity. A person who deviates sharply from such a community's shared beliefs does not merely make an unusual choice. She threatens the solidarity of the whole, which is why deviance in traditional societies tends to be punished with unusual severity.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">He calls this <em>mechanical</em> solidarity, and the word needs care. He does not mean unfeeling or automatic. He means that the members cohere the way the parts of a simple machine cohere, by fitting the same template. The bond is powerful, and it is a bond of similarity. A person who deviates sharply from such a community's shared beliefs does not merely make an unusual choice. She threatens the solidarity of the whole, which is why deviance in traditional societies tends to be punished with unusual severity.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">The legal system reflects this. Crimes are answered not primarily to repair harm or rehabilitate the offender but to reaffirm the collective conscience the crime violated. The punishment is expressive. It announces, on behalf of the community, that this is not who we are.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">The legal system reflects this. Crimes are answered not primarily to repair harm or rehabilitate the offender but to reaffirm the collective conscience the crime violated. The punishment is expressive. It announces, on behalf of the community, that this is not who we are.</p>
 
-        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">The society of interdependence</h3>
+        <h3 style="font-size: 20px; color: #1F3B2D; margin: 18px 0 8px 0;">The society of interdependence</h3>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Modern industrial societies look nothing like this. Their members are not similar. They are spectacularly different. A modern city contains surgeons and janitors, software engineers and farmers, priests and atheists, speakers of dozens of languages and practitioners of hundreds of distinct cultural traditions. The collective conscience, in any strong sense, has thinned. Shared religious belief, which once supplied the moral cement of European societies, no longer commands universal assent. What holds such a society together?</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Modern industrial societies look nothing like this. Their members are not similar. They are spectacularly different. A modern city contains surgeons and janitors, software engineers and farmers, priests and atheists, speakers of dozens of languages and practitioners of hundreds of distinct cultural traditions. The collective conscience, in any strong sense, has thinned. Shared religious belief, which once supplied the moral cement of European societies, no longer commands universal assent. What holds such a society together?</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Durkheim's answer is the division of labour, and this is the counterintuitive move. Precisely because modern people are specialised, they depend on each other in ways people in simple societies do not. The surgeon cannot grow her own food. The farmer cannot perform his own surgery. Neither can manufacture the equipment they use, adjudicate their own legal disputes, or educate their own children to the level modern society requires. Each person needs an entire social system in order to live, and that need creates bonds. Not bonds of likeness, but bonds of mutual dependence.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Durkheim's answer is the division of labour, and this is the counterintuitive move. Precisely because modern people are specialised, they depend on each other in ways people in simple societies do not. The surgeon cannot grow her own food. The farmer cannot perform his own surgery. Neither can manufacture the equipment they use, adjudicate their own legal disputes, or educate their own children to the level modern society requires. Each person needs an entire social system in order to live, and that need creates bonds. Not bonds of likeness, but bonds of mutual dependence.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">This is <em>organic</em> solidarity, and the analogy is to a living body in which different organs perform different functions and each requires the others to survive. No single organ is the body. Each is a specialised part. The body's unity is not the unity of identical cells but the unity of coordinated difference. The law changes accordingly. Modern law is less concerned with punishing violations of shared belief than with restoring what has been disrupted: compensating the injured party, adjudicating disputes, and maintaining the conditions under which complex interdependence can keep working. It is restitutive rather than expressive.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">This is <em>organic</em> solidarity, and the analogy is to a living body in which different organs perform different functions and each requires the others to survive. No single organ is the body. Each is a specialised part. The body's unity is not the unity of identical cells but the unity of coordinated difference. The law changes accordingly. Modern law is less concerned with punishing violations of shared belief than with restoring what has been disrupted: compensating the injured party, adjudicating disputes, and maintaining the conditions under which complex interdependence can keep working. It is restitutive rather than expressive.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; THE PROBLEM OF ANOMIE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; THE PROBLEM OF ANOMIE</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">If organic solidarity answers how modern societies cohere, Durkheim is also honest about its fragility. The collective conscience of a modern society is thin. When people are bound by interdependence rather than shared belief, the moral framework that tells them what their lives mean can weaken or disappear. That framework is what tells a person what they owe others, what to aspire to, and what limits to observe. Durkheim calls the condition of its absence <em>anomie</em>.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">If organic solidarity answers how modern societies cohere, Durkheim is also honest about its fragility. The collective conscience of a modern society is thin. When people are bound by interdependence rather than shared belief, the moral framework that tells them what their lives mean can weaken or disappear. That framework is what tells a person what they owe others, what to aspire to, and what limits to observe. Durkheim calls the condition of its absence <em>anomie</em>.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In <em>Suicide</em> (1897) he shows that anomie is not merely a philosophical concept but a measurable social pathology. Suicide rates rise during periods of rapid economic change, and here is the detail that makes the finding serious: they rise not only in downturns but in booms. Rapid change of any direction disrupts the norms that regulate desire. When the rules of social life are clear, people know what to want and what to expect. When those rules dissolve, desire becomes unlimited and therefore impossible to satisfy. The resulting suffering is not physical but social, and it belongs to a person with no sense of where they fit or what they are for.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In <em>Suicide</em> (1897) he shows that anomie is not merely a philosophical concept but a measurable social pathology. Suicide rates rise during periods of rapid economic change, and here is the detail that makes the finding serious: they rise not only in downturns but in booms. Rapid change of any direction disrupts the norms that regulate desire. When the rules of social life are clear, people know what to want and what to expect. When those rules dissolve, desire becomes unlimited and therefore impossible to satisfy. The resulting suffering is not physical but social, and it belongs to a person with no sense of where they fit or what they are for.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Anomie is the shadow side of modernity. A society that frees individuals from the strong collective conscience of mechanical solidarity also risks leaving them without the moorings that make a human life coherent.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Anomie is the shadow side of modernity. A society that frees individuals from the strong collective conscience of mechanical solidarity also risks leaving them without the moorings that make a human life coherent.</p>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook: why does it matter to Durkheim&#x27;s argument that suicide rates rise in boo"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above: why does it matter to Durkheim's argument that suicide rates rise in booms as well as slumps? Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above: why does it matter to Durkheim's argument that suicide rates rise in booms as well as slumps? Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Because it rules out the obvious rival explanation. If rates rose only in downturns, anyone could say the cause is hardship, and no sociology would be needed to explain why misery follows poverty. Rates rising in prosperity cannot be explained that way. Something other than material suffering has to be doing the work, and Durkheim's candidate is the disruption of norms, which happens in both directions. He does not pick the easy case. He picks the case that only his explanation survives. When you assess any sociological claim, look for whether the evidence rules out the rivals or merely fits the favoured one.
             </div>
         </details>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 6 &middot; DURKHEIM AND TOCQUEVILLE</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 6 &middot; DURKHEIM AND TOCQUEVILLE</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Both thinkers are responding to the same historical fact: the emergence of a modern, individualistic, democratic society from the ruins of an older, hierarchical, communal one. They approach it from different angles and arrive at remedies that are close cousins.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Both thinkers are responding to the same historical fact: the emergence of a modern, individualistic, democratic society from the ruins of an older, hierarchical, communal one. They approach it from different angles and arrive at remedies that are close cousins.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville's worry is that democratic individualism tends toward a quiet withdrawal from public life, which he calls soft despotism, and his remedy is associational life. Durkheim shares the concern about fragmentation but analyses its causes at a more structural level. Where Tocqueville looks at political habits and civic culture, Durkheim looks at the division of labour and the collective conscience. Where Tocqueville's remedy is civic participation, Durkheim's is the cultivation of professional and occupational associations, which are intermediate institutions standing between the individual and the state and capable of supplying normative structure in a differentiated society.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Tocqueville's worry is that democratic individualism tends toward a quiet withdrawal from public life, which he calls soft despotism, and his remedy is associational life. Durkheim shares the concern about fragmentation but analyses its causes at a more structural level. Where Tocqueville looks at political habits and civic culture, Durkheim looks at the division of labour and the collective conscience. Where Tocqueville's remedy is civic participation, Durkheim's is the cultivation of professional and occupational associations, which are intermediate institutions standing between the individual and the state and capable of supplying normative structure in a differentiated society.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Notice what they agree about. Both see institutions as the answer. They disagree about which institutions matter most, and that disagreement is worth holding.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Notice what they agree about. Both see institutions as the answer. They disagree about which institutions matter most, and that disagreement is worth holding.</p>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w4_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>What does Durkheim mean by "mechanical solidarity"?</span></div><div class="ox-opts"><button>A form of cohesion based on mechanized industry</button><button>The solidarity of workers in factories</button><button data-ok="1">Cohesion based on sameness: shared beliefs, practices, and way of life</button><button>A form of cohesion enforced by law and punishment</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w4_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>What holds modern, differentiated societies together according to Durkheim?</span></div><div class="ox-opts"><button data-ok="1">Mutual dependence arising from specialization (organic solidarity)</button><button>Shared religious belief</button><button>Government force</button><button>Shared ethnicity and culture</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w4_reading-3" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>The word "anomie" derives from a Greek root meaning:</span></div><div class="ox-opts"><button>Isolation or loneliness</button><button>Against government</button><button>Social disorder</button><button data-ok="1">Without law or norm</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w4_reading-4" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>According to Durkheim, suicide rates rise during economic booms. Why?</span></div><div class="ox-opts"><button>Wealth makes people selfish and isolated</button><button data-ok="1">Rapid change disrupts the norms that regulate desire, leaving people without direction</button><button>Booms lead to greater inequality, which causes despair</button><button>Wealthy people have less social connection than poor people</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w4_reading-5" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>The "collective conscience" refers to:</span></div><div class="ox-opts"><button data-ok="1">The body of shared beliefs, values, and sentiments common to members of a society as a whole</button><button>The moral sense of individual members of society</button><button>The legal code of a society</button><button>The religious beliefs of the majority</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w4_reading-6" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>How does Durkheim describe the legal system of a society based on mechanical solidarity?</span></div><div class="ox-opts"><button>Restitutive: focused on compensating victims</button><button>Rehabilitative: focused on reforming offenders</button><button data-ok="1">Expressive: focused on reaffirming the collective conscience violated by the crime</button><button>Deterrent: focused on preventing future crimes</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w4_reading-7" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>Both Durkheim and Tocqueville are concerned about what they see as the central danger of modern society. What is that danger?</span></div><div class="ox-opts"><button>Political revolution and violence</button><button data-ok="1">Social fragmentation and the loss of community bonds</button><button>Economic inequality and poverty</button><button>The corruption of government by elites</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w4_reading-8" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>Organic solidarity is compared by Durkheim to:</span></div><div class="ox-opts"><button>A well-ordered machine with identical parts</button><button>A democracy where all citizens have equal roles</button><button>A religion that unites believers around shared rituals</button><button data-ok="1">A living body whose different organs each perform distinct functions</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="explore">
@@ -617,19 +592,19 @@
 
 <section class="obl-panel" data-obl-panel="r-context">
 <!-- Tab Text study -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">TEXT STUDY 4A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Two Kinds of Law, Two Kinds of Solidarity</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">TEXT STUDY 4A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Two Kinds of Law, Two Kinds of Solidarity</div>
         <div style="font-size: 16px; color: #444;">Durkheim, <em>De la division du travail social</em> (<em>The Division of Labour</em>), Book I, ch. II, <em>La solidarit&eacute; m&eacute;canique ou par similitudes</em>, and ch. III, <em>La solidarit&eacute; due &agrave; la division du travail ou organique</em> (1893)</div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #2196D0; background: #E8F6FB;">
-        <div class="lab" style="color: #1B6A94;">&#128161; CONTEXT</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Durkheim&rsquo;s doctoral thesis opens with a moral puzzle. Public opinion in the 1890s praised the specialist and distrusted the dilettante, yet it also feared that narrow work shrinks a person. Durkheim refuses to settle the puzzle by appeal to a moralist&rsquo;s first principle. He first asks what the division of labour actually does for a society. Solidarity, the bond he is after, is an inner state that cannot be observed directly, so he looks for an outward sign of it that can be: law. Chapters II and III read two families of law as evidence for two kinds of bond.</div>
+    <div class="card" style="border-left: 5px solid #6B1F2A; background: #FFFCF3;">
+        <div class="lab" style="color: #6B1F2A;"> CONTEXT</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Durkheim&rsquo;s doctoral thesis opens with a moral puzzle. Public opinion in the 1890s praised the specialist and distrusted the dilettante, yet it also feared that narrow work shrinks a person. Durkheim refuses to settle the puzzle by appeal to a moralist&rsquo;s first principle. He first asks what the division of labour actually does for a society. Solidarity, the bond he is after, is an inner state that cannot be observed directly, so he looks for an outward sign of it that can be: law. Chapters II and III read two families of law as evidence for two kinds of bond.</div>
     </div>
 
     <div class="card">
-        <div class="lab">&#128202; THE ARGUMENT AT A GLANCE</div>
+        <div class="lab"> THE ARGUMENT AT A GLANCE</div>
         <div class="flow">
             <div class="flow-t">FROM THE KIND OF SANCTION TO THE KIND OF BOND</div>
             <div class="fr">
@@ -660,7 +635,7 @@
 <section class="obl-panel" data-obl-panel="r-argument">
 <!-- Tab The argument -->
     <div class="card">
-        <div class="lab">&#128214; THE ARGUMENT, SECTION BY SECTION</div>
+        <div class="lab"> THE ARGUMENT, SECTION BY SECTION</div>
 
         <div class="step"><div class="step-n">1</div><div>
             <div class="step-h">Crime is defined by the reaction it provokes</div>
@@ -683,7 +658,7 @@
             <div class="cr"><b>LIMIT</b><span>It is not the whole mental life of a society. Specialized functions such as judging, governing, science, and industry are mental activities too, but they lie outside the common conscience. Durkheim keeps the term for the shared core only.</span></div>
         </div></div>
 
-        <figure data-pd="w04-pillory-charing-cross.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w04-pillory-charing-cross.jpg" alt="Hand-coloured print of a London street around 1808: two men locked in a raised pillory at the centre, surrounded by a dense crowd that fills the square, with spectators watching from windows and rooftops" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Punishment as a public event: the whole crowd, not just the injured party, turns out to answer the offence. This is the collective reaction Durkheim places at the heart of repressive law. <span style="font-size: 12px; color: #6b7a99;">Thomas Rowlandson and Augustus Charles Pugin, 1809. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w04-pillory-charing-cross.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w04-pillory-charing-cross.jpg" alt="Hand-coloured print of a London street around 1808: two men locked in a raised pillory at the centre, surrounded by a dense crowd that fills the square, with spectators watching from windows and rooftops" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Punishment as a public event: the whole crowd, not just the injured party, turns out to answer the offence. This is the collective reaction Durkheim places at the heart of repressive law. <span style="font-size: 12px; color: #5F5340;">Thomas Rowlandson and Augustus Charles Pugin, 1809. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <div class="step"><div class="step-n">4</div><div>
             <div class="step-h">What punishment is for</div>
@@ -699,7 +674,7 @@
             <div class="cr"><b>EXAMPLE</b><span>A contract binds two parties who need each other because each does what the other does not. Even this private agreement depends on rules neither party wrote, which the law supplies and enforces.</span></div>
         </div></div>
 
-        <figure data-pd="w04-court-of-chancery.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w04-court-of-chancery.jpg" alt="Hand-coloured print of a vaulted court hall with stained-glass windows: rows of wigged lawyers at desks, a judge seated on a raised bench, and a few members of the public at the side" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">A civil court: specialists handling disputes over property, wills, and contracts, with no crowd. This is restitutive law, administered by specialized organs instead of the whole community. <span style="font-size: 12px; color: #6b7a99;">Thomas Rowlandson and Augustus Charles Pugin, 1808. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w04-court-of-chancery.jpg" style="margin: 18px 0 22px 0; text-align: center;"><img src="../media/w04-court-of-chancery.jpg" alt="Hand-coloured print of a vaulted court hall with stained-glass windows: rows of wigged lawyers at desks, a judge seated on a raised bench, and a few members of the public at the side" style="max-width: 100%; width: 780px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">A civil court: specialists handling disputes over property, wills, and contracts, with no crowd. This is restitutive law, administered by specialized organs instead of the whole community. <span style="font-size: 12px; color: #5F5340;">Thomas Rowlandson and Augustus Charles Pugin, 1808. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
         <div class="step"><div class="step-n">6</div><div>
             <div class="step-h">Organic solidarity grows with individuality</div>
@@ -710,7 +685,7 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9878;&#65039; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
+        <div class="lab">&#9878; THE DISTINCTIONS THAT CARRY THE ARGUMENT</div>
         <div class="cr"><b>REPRESSIVE / RESTITUTIVE</b><span>A sanction that inflicts suffering, versus one that restores the prior state of affairs.</span></div>
         <div class="cr"><b>STRONG / DEFINITE</b><span>Intensity of feeling, versus precision of the rule. Penal law requires both.</span></div>
         <div class="cr"><b>COMMON / WHOLE</b><span>The collective conscience is the shared core of a society&rsquo;s mental life, not all of it.</span></div>
@@ -718,7 +693,7 @@
         <div class="cr"><b>MECHANICAL / ORGANIC</b><span>Cohesion by likeness, versus cohesion by complementary difference. Forms of bond, not historical eras: a modern society contains both.</span></div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #C7922C;">
+    <div class="card" style="border-left: 5px solid #B8923A;">
         <div class="lab">&#10067; THE STRONGEST OBJECTION</div>
         <p class="p">The argument stands on its index. If law reliably mirrors solidarity, then simple societies should have mostly penal law. Later anthropologists and legal historians found that many small societies settled serious wrongs through compensation paid to the injured family, which is restitution, not repression. If that evidence holds, the neat match between kind of law and kind of society weakens, and the claim that history moves from repressive to restitutive law needs more support than Book I gives it.</p>
         <p class="p">A second objection asks whether dependence is a moral bond at all. People who need one another through a market may feel nothing for one another. Durkheim saw the danger himself. Book III of the same work treats abnormal forms of the division of labour, among them the anomic form (<em>anomie</em>, from the Greek for without law or norm), in which specialized functions lose the rules that coordinate them. Interdependence alone, he concedes, does not guarantee solidarity.</p>
@@ -727,8 +702,8 @@
 
 <section class="obl-panel" data-obl-panel="r-questions">
 <!-- Tab Text questions -->
-    <div class="card" style="border-top: 3px solid #0E1C42;">
-        <div class="lab">&#127919; FOUR QUESTIONS</div>
+    <div class="card" style="border-top: 3px solid #1F3B2D;">
+        <div class="lab"> FOUR QUESTIONS</div>
         <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Durkheim argues that the division of labour produces solidarity. By what mechanism does specialization create social bonds rather than dissolve them?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>What is the collective conscience, and how does its strength vary between simple and complex societies? What does that change imply for law and punishment?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Why does a crime require a sentiment that is definite as well as strong? Test the answer on a duty that is widely felt but never prosecuted.</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
@@ -736,23 +711,23 @@
     </div>
 
     <div class="card">
-        <div class="lab">&#9999;&#65039; AFTER THE QUESTIONS</div>
+        <div class="lab"> AFTER THE QUESTIONS</div>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Question 1: the mechanism
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Question 1: the mechanism
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 The mechanism is dependence. Specializing means giving up the ability to meet one&rsquo;s own needs, and whatever one gives up, someone else must supply. Multiplied across a population, that produces a society whose members cannot live apart, a bond whether or not anyone feels it as one. The bond needs no shared belief, which makes the claim strong and also exposes it: if interdependence were enough on its own, Book III would not need its account of anomie.
             </div>
         </details>
 
         <div class="sp-box"><label for="nb2">Your answer</label><textarea id="nb2" rows="5" data-obl-label="Who is punishment really aimed at?"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Who is punishment really aimed at?
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Who is punishment really aimed at?
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 At the upright, the people who did nothing wrong. A shared belief that is openly violated and then met with nothing would quietly lose its force. Punishment is the community declaring, at the moment of contradiction, that the belief still holds. On this account the criminal is almost incidental. One test of the idea: does it explain why people who will never be victims still want to see wrongdoers punished?
             </div>
         </details>
@@ -762,19 +737,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Why does a city of three million strangers not fall apart?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; WHAT YOU NOW KNOW</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">The institutions of family, religion, education, and voluntary associations are not incidental to social life. They are the machinery by which solidarity is produced and reproduced, and they are what stands between a functioning society and the anomic condition Durkheim describes. Studying them carefully is how you finally answer the question this lesson opened with: how the city of three million strangers manages, against considerable odds, to hold together.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> WHAT YOU NOW KNOW</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">The institutions of family, religion, education, and voluntary associations are not incidental to social life. They are the machinery by which solidarity is produced and reproduced, and they are what stands between a functioning society and the anomic condition Durkheim describes. Studying them carefully is how you finally answer the question this lesson opened with: how the city of three million strangers manages, against considerable odds, to hold together.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -783,8 +758,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 4.01 &middot; Solidarity: What Holds Societies Together?</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -835,12 +810,15 @@
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
 <script>window.addEventListener('message',function(e){if(e.data&&e.data.oblImmersive&&window.OBL&&OBL.tracker){OBL.tracker.mark('immersive');}});(function(){var f=document.querySelector('#immersive iframe');if(!f)return;function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);if(h>200)f.style.height=(h+8)+'px';}}catch(e){}}f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){}});window.addEventListener('resize',fit);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-04-w4-lesson1-solidarity-what-holds-societies-together", "title": "Lesson 4.01 · Solidarity: What Holds Societies Together?", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-04-w4-lesson1-solidarity-what-holds-societies-together", "title": "Lesson 4.01 · Solidarity: What Holds Societies Together?", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-04-w4-lesson1-solidarity-what-holds-societies-together", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-6": {"place": "The Seminar Table", "label": "Parts 4–6", "x": 0.47, "y": 0.62, "s": 1.6}, "explore": {"place": "The Door to the Quad", "label": "Simulation", "x": 0.92, "y": 0.5, "s": 1.6}, "r-context": {"place": "The Stacks", "label": "Text study", "x": 0.31, "y": 0.38, "s": 1.7}, "r-argument": {"place": "The Stacks", "label": "The argument", "x": 0.31, "y": 0.38, "s": 1.7}, "r-questions": {"place": "The Writing Desk", "label": "Text questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"al","code":"1a","role":"teach"},{"fw":"al","code":"1b","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"al","code":"6b","role":"assess"},{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}],"blocks":{"part-the-terms":{"hash":"cffe8fd979e9","tags":[{"fw":"al","code":"1b","role":"teach"}]},"deviance-is-2":{"hash":"9fbba37c1001","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}]},"the-society-of-resemblance":{"hash":"904ed8bd1fde","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.10","role":"teach"},{"fw":"al","code":"6b","role":"teach"}]},"the-society-of-interdependence":{"hash":"5816623ef04a","tags":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"context":{"hash":"67069c2f578b","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}]},"tab-the-argument":{"hash":"426655f7c582","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"},{"fw":"al","code":"6b","role":"teach"},{"fw":"al","code":"1b","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"}]},"four-questions":{"hash":"a669e66eb410","tags":[{"fw":"al","code":"1b","role":"assess"},{"fw":"al","code":"6b","role":"assess"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"}]},"your-response":{"hash":"784869307e17","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"al","code":"1a","role":"teach"},{"fw":"al","code":"1b","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"al","code":"6b","role":"assess"},{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}],"blocks":{"part-the-terms":{"hash":"70395d399a02","tags":[{"fw":"al","code":"1b","role":"teach"}]},"deviance-is-2":{"hash":"9fbba37c1001","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"}]},"the-society-of-resemblance":{"hash":"904ed8bd1fde","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"ar","code":"SS.2.SOC.10","role":"teach"},{"fw":"al","code":"6b","role":"teach"}]},"the-society-of-interdependence":{"hash":"7fb3c9b54f97","tags":[{"fw":"fl","code":"SS.912.S.2.8","role":"teach"},{"fw":"mde","code":"SOC.10","role":"teach"},{"fw":"ar","code":"SS.2.SOC.14","role":"teach"}]},"context":{"hash":"540b28d76b82","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}]},"tab-the-argument":{"hash":"6e548a891528","tags":[{"fw":"fl","code":"SS.912.S.4.7","role":"teach"},{"fw":"al","code":"6b","role":"teach"},{"fw":"al","code":"1b","role":"teach"},{"fw":"mde","code":"SOC.9","role":"teach"}]},"four-questions":{"hash":"46e571adfb31","tags":[{"fw":"al","code":"1b","role":"assess"},{"fw":"al","code":"6b","role":"assess"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"assess"},{"fw":"fl","code":"ELA.K12.EE.3.1","role":"assess"}]},"your-response":{"hash":"f89f5f8d0d3a","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

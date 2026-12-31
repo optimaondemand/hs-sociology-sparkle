@@ -40,113 +40,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sociology &middot; Lesson 11.01</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
     /* ===== WIDGET CSS — byte-consistent with references/widgets.md ===== */
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #6B1F2A; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1F3B2D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1F3B2D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFCF3; border: 1.5px solid #D9CBA6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1F3B2D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6EFDD; border-color: #E2C277; }
+    .widget-options button.selected { background: #1F3B2D; color: #FFFFFF; border-color: #1F3B2D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFCF3; border-left: 3px solid #B8923A; padding: 10px 14px; font-size: 15px; color: #1E1A16; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B8923A; color: #B8923A; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FBF4DF; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1E1A16; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
 
     /* ===== Core visual: the arithmetic of specialization ===== */
-    .pin { background: #0E1C42; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
-    .pin-title { font-size: 12px; color: #55C8E8; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
+    .pin { background: #1F3B2D; border-radius: 10px; padding: 26px 28px 22px 28px; margin: 4px 0 18px 0; }
+    .pin-title { font-size: 12px; color: #E2C277; letter-spacing: 0.6px; text-align: center; margin-bottom: 5px; }
     .pin-sub { font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; margin-bottom: 20px; font-style: italic; }
     .pin-row { display: flex; align-items: flex-end; gap: 22px; justify-content: center; }
     .pin-box { flex: 0 0 200px; text-align: center; }
     .pin-n { font-size: 11px; letter-spacing: 0.5px; color: rgba(255,255,255,0.55); margin-bottom: 8px; }
-    .pin-bar { background: rgba(85,200,232,0.35); border-top: 3px solid #55C8E8; border-radius: 4px 4px 0 0; margin: 0 auto; width: 70px; }
-    .pin-box.good .pin-bar { background: rgba(199,146,44,0.45); border-top-color: #C7922C; }
+    .pin-bar { background: rgba(85,200,232,0.35); border-top: 3px solid #E2C277; border-radius: 4px 4px 0 0; margin: 0 auto; width: 70px; }
+    .pin-box.good .pin-bar { background: rgba(199,146,44,0.45); border-top-color: #B8923A; }
     .pin-v { font-size: 18px; color: #ffffff; margin: 10px 0 6px 0; }
     .pin-b { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.45; }
     .pin-arrow { color: rgba(255,255,255,0.35); font-size: 22px; padding-bottom: 40px; }
     .pin-note { margin-top: 18px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; text-align: center; font-style: italic; }
 
-    .kt { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
-    .kt-t { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
-    .kt-d { font-size: 16px; color: #1a2340; line-height: 1.55; }
+    .kt { background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 13px 17px; margin-bottom: 9px; }
+    .kt-t { font-size: 16px; color: #1F3B2D; margin-bottom: 4px; }
+    .kt-d { font-size: 16px; color: #1E1A16; line-height: 1.55; }
 
     .two { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
-    .two th { background: #0E1C42; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
-    .two td { border: 1px solid #D0D9E8; padding: 10px 13px; color: #1a2340; line-height: 1.5; vertical-align: top; }
-    .two tr:nth-child(even) td { background: #F8FAFD; }
-    .two td:first-child { color: #0E1C42; width: 22%; }
+    .two th { background: #1F3B2D; color: #fff; text-align: left; padding: 10px 13px; font-size: 12px; letter-spacing: 0.4px; font-weight: normal; }
+    .two td { border: 1px solid #D9CBA6; padding: 10px 13px; color: #1E1A16; line-height: 1.5; vertical-align: top; }
+    .two tr:nth-child(even) td { background: #FAF4E4; }
+    .two td:first-child { color: #1F3B2D; width: 22%; }
 
     /* ---- styles of the embedded reading ---- */
 
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
-    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6EFDD; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #FFFCF3; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #C7922C; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
+    .src { background: #FCFCF8; border: 1px solid #E3DFD2; border-left: 5px solid #B8923A; border-radius: 8px; padding: 26px 32px; margin: 18px 0; }
     .src p { font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #241f18; line-height: 1.78; margin: 0 0 15px 0; }
     .src p:last-child { margin-bottom: 0; }
     .src .sect { font-family: "Segoe UI", sans-serif; font-size: 11px; letter-spacing: 1px; color: #8a7a55; margin: 24px 0 12px 0; padding-top: 16px; border-top: 1px solid #E3DFD2; }
     .src .ed { font-family: "Segoe UI", sans-serif; font-size: 14px; color: #7a6a45; font-style: italic; background: #F5F2E8; border-radius: 5px; padding: 10px 14px; line-height: 1.55; margin-bottom: 15px; }
 
     .q-list { counter-reset: qq; list-style: none; padding: 0; margin: 0; }
-    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1a2340; line-height: 1.6; }
-    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .q-list li { counter-increment: qq; position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 17px; color: #1E1A16; line-height: 1.6; }
+    .q-list li::before { content: counter(qq); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-family: "Segoe UI", sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 
     /* ===== sparkle build: answer boxes and turn-in (added by _build/sparkle/transform.py) ===== */
-    :root { --obl-ink: #0E1C42; --obl-accent: #0E1C42; --obl-soft: #EEF1F8; --obl-line: #D0D9E8; }
-    .sp-card { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
-    .sp-l { font-size: 11px; color: #c7922c; margin-bottom: 14px; }
-    .sp-focusq { font-size: 20px; color: #0e1c42; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
-    .sp-how { font-size: 16px; color: #4a5a78; line-height: 1.6; margin: 0 0 10px 0; }
+    :root { --obl-ink: #1F3B2D; --obl-accent: #1F3B2D; --obl-soft: #F0E6CC; --obl-line: #D9CBA6; }
+    .sp-card { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+    .sp-l { font-size: 11px; color: #B8923A; margin-bottom: 14px; }
+    .sp-focusq { font-size: 20px; color: #1F3B2D; font-style: italic; margin: 0 0 10px 0; line-height: 1.45; }
+    .sp-how { font-size: 16px; color: #5F5340; line-height: 1.6; margin: 0 0 10px 0; }
     .sp-q { margin: 0 0 18px 0; }
-    .sp-qt { font-size: 17px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
-    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .sp-qt { font-size: 17px; color: #1E1A16; line-height: 1.6; margin: 0 0 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+    .sp-qn { min-width: 27px; height: 27px; border-radius: 50%; background: #1F3B2D; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .sp-box { margin: 10px 0 12px 0; }
-    .sp-box label, .sp-name { display: block; font-size: 12px; color: #6b7a99; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2340; padding: 11px 13px; border: 1.5px solid #C9D3DE; border-radius: 8px; background: #FCFDFE; resize: vertical; }
-    .canvas-frame textarea:focus { outline: 3px solid #55C8E8; outline-offset: 1px; border-color: #0E1C42; }
-    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #C9D3DE; border-radius: 8px; }
+    .sp-box label, .sp-name { display: block; font-size: 12px; color: #5F5340; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .canvas-frame textarea { width: 100%; min-height: 120px; box-sizing: border-box; font: 16px/1.55 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1E1A16; padding: 11px 13px; border: 1.5px solid #D9CBA6; border-radius: 8px; background: #FCFDFE; resize: vertical; }
+    .canvas-frame textarea:focus { outline: 3px solid #E2C277; outline-offset: 1px; border-color: #1F3B2D; }
+    .sp-name input { display: block; margin-top: 5px; width: 100%; max-width: 360px; box-sizing: border-box; font: 16px "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 9px 11px; border: 1.5px solid #D9CBA6; border-radius: 8px; }
     .sp-turnin .obl-pdfbar { margin-top: 14px; }
     .sp-read { margin: 0 0 20px 0; }
     .canvas-frame .obl-tabs { position: static; }   /* a sticky tab bar covers the reading toolbar */
     .sp-immersive { margin: 0 0 20px 0; }
-    .sp-immersive iframe { width: 100%; border: 1px solid #D0D9E8; border-radius: 8px; display: block; }
+    .sp-immersive iframe { width: 100%; border: 1px solid #D9CBA6; border-radius: 8px; display: block; }
     @media (max-width: 600px) { .sp-card { padding: 16px 14px; } }
     /* Professor Elwin, the AI tutor: an opening mini-lesson that builds beat by beat */
-    .pe { border-top: 3px solid #C7922C; }
+    .pe { border-top: 3px solid #B8923A; }
     .pe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D0D9E8; flex-shrink: 0; }
-    .pe-name { font-size: 18px; color: #0E1C42; font-weight: 700; }
-    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #0E1C42; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
-    .pe-label { font-size: 15px; color: #4a5a78; margin-top: 2px; }
+    .pe-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #D9CBA6; flex-shrink: 0; }
+    .pe-name { font-size: 18px; color: #1F3B2D; font-weight: 700; }
+    .pe-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #1F3B2D; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+    .pe-label { font-size: 15px; color: #5F5340; margin-top: 2px; }
     .pe-beats { list-style: none; margin: 0 0 14px 0; padding: 0; display: grid; gap: 8px; }
-    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D0D9E8; border-radius: 8px; background: #FFFFFF; transition: opacity .35s, border-color .35s, background .35s; }
-    .pe-show { font-size: 15px; font-weight: 700; color: #0E1C42; line-height: 1.3; }
+    .pe-beat { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid #D9CBA6; border-radius: 8px; background: #FFFCF3; transition: opacity .35s, border-color .35s, background .35s; }
+    .pe-show { font-size: 15px; font-weight: 700; color: #1F3B2D; line-height: 1.3; }
     .pe-say { font-size: 17px; line-height: 1.55; color: #1c2a4a; margin: 0; }
     .pe.pe-js .pe-beat { opacity: .38; }
     .pe.pe-js .pe-beat.pe-on { opacity: 1; }
-    .pe.pe-js .pe-beat.pe-now { border-color: #55C8E8; background: #F1FAFD; }
+    .pe.pe-js .pe-beat.pe-now { border-color: #E2C277; background: #F1FAFD; }
     .pe-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #0E1C42; background: #FFFFFF; color: #0E1C42; cursor: pointer; }
-    .pe-ctl button.pe-play { background: #0E1C42; color: #FFFFFF; }
-    .pe-count { font-size: 14px; color: #4a5a78; }
-    .pe-note { font-size: 13px; color: #4a5a78; margin: 12px 0 0 0; }
+    .pe-ctl button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 6px; border: 2px solid #1F3B2D; background: #FFFCF3; color: #1F3B2D; cursor: pointer; }
+    .pe-ctl button.pe-play { background: #1F3B2D; color: #FFFFFF; }
+    .pe-count { font-size: 14px; color: #5F5340; }
+    .pe-note { font-size: 13px; color: #5F5340; margin: 12px 0 0 0; }
     @media (max-width: 600px) { .pe-beat { grid-template-columns: 1fr; gap: 4px; } }
     /* on a phone a wide diagram or table scrolls inside itself, never the page */
     @media (max-width: 700px) {
@@ -158,65 +158,39 @@
       .obl-panel, .sp-card { min-width: 0; max-width: 100%; }
     }
 </style>
+<link rel="stylesheet" href="../oxford/oxford.css">
 </head>
 <body>
 <div class="canvas-frame">
 
-<!-- ===== HEADER ===== -->
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
-        <div>
-            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
-        </div>
-    </div>
-    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">SOCIOLOGY</div>
+<header class="ox-mast" data-ra-skip>
+<div class="ox-room" data-ox-room>
+<div class="ox-layer"><img src="../media/oxford/room.jpg" alt="A painted old college library with a lectern by the fire, tall bookshelves, a long seminar table, a writing desk under a window, and an open door." width="1280" height="720"><button type="button" class="ox-spot" data-ox-go="focus" data-ox-tabs="focus" style="left:11.5%;top:44.0%" aria-label="Go to The Lectern"><i></i><span>The Lectern</span></button><button type="button" class="ox-spot" data-ox-go="parts-1-3" data-ox-tabs="parts-1-3 parts-4-5" style="left:50.0%;top:60.0%" aria-label="Go to The Seminar Table"><i></i><span>The Seminar Table</span></button><button type="button" class="ox-spot" data-ox-go="r-before" data-ox-tabs="r-before r-read" style="left:33.0%;top:30.0%" aria-label="Go to The Stacks"><i></i><span>The Stacks</span></button><button type="button" class="ox-spot" data-ox-go="r-answers" data-ox-tabs="r-answers respond" style="left:70.5%;top:50.0%" aria-label="Go to The Writing Desk"><i></i><span>The Writing Desk</span></button></div>
+<div class="ox-plaque"><div class="ox-course"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online">Optima Academy Online &middot; Sociology Honors</div><h1>Division of Labor: Durkheim and Adam Smith</h1><div class="ox-sub">Lesson 11.01 &middot; Division of Labor and Social Class</div></div>
 </div>
-
-<!-- ===== METADATA STRIP ===== -->
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 11</div>
-        <div style="font-size: 12px; color: #666;">Division of Labor and Social Class</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 11.01</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Division of Labor: Durkheim and Adam Smith</div>
-    </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">Division of Labor and Social Class</div>
-    </div>
-</div>
-
-<!-- ===== BODY WRAPPER ===== -->
-<div style="padding: 24px 34px;">
+<div class="ox-bar"><div class="ox-where" data-ox-where aria-live="polite"></div><div class="ox-marks" data-ox-marks aria-live="polite"></div><span class="ox-credit">Illustration made with AI</span><button type="button" data-ox-whole>See the whole room</button></div>
+</header>
+<div class="ox-body">
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play { background: #1F3B2D; color: #FFFFFF; border: 1.5px solid #1F3B2D; }
     #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-play:disabled { background: #D9CBA6; border-color: #D9CBA6; color: #5F5340; cursor: default; }
+    #ora-stop { background: #FFFCF3; color: #1F3B2D; border: 1.5px solid #D9CBA6; }
+    #ora-stop:hover:enabled { background: #F6EFDD; border-color: #E2C277; }
     #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #5F5340; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1F3B2D; border: 1.5px solid #D9CBA6; border-radius: 6px; padding: 5px 8px; background: #FFFCF3; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FBF4DF !important; box-shadow: inset 4px 0 0 #B8923A; border-radius: 4px; transition: background 0.2s; }
 </style>
-    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-kicker"> READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
-        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654; Listen</button>
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -400,20 +374,20 @@
 
 
 <nav class="obl-tabs" aria-label="Lesson sections">
-    <button class="obl-tab" data-obl-tab="focus">1 Focus</button>
-    <button class="obl-tab" data-obl-tab="parts-1-3">2 Parts 1&ndash;3</button>
-    <button class="obl-tab" data-obl-tab="parts-4-5">3 Parts 4&ndash;5</button>
-    <button class="obl-tab" data-obl-tab="r-before">4 Before you read</button>
-    <button class="obl-tab" data-obl-tab="r-read">5 Read</button>
-    <button class="obl-tab" data-obl-tab="r-answers">6 Reading questions</button>
-    <button class="obl-tab" data-obl-tab="respond">7 Respond</button>
+    <button class="obl-tab" data-obl-tab="focus"><small>Lectern</small><span class="ox-sep"> · </span>Opening</button>
+    <button class="obl-tab" data-obl-tab="parts-1-3"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 1–3</button>
+    <button class="obl-tab" data-obl-tab="parts-4-5"><small>Seminar Table</small><span class="ox-sep"> · </span>Parts 4–5</button>
+    <button class="obl-tab" data-obl-tab="r-before"><small>Stacks</small><span class="ox-sep"> · </span>Before you read</button>
+    <button class="obl-tab" data-obl-tab="r-read"><small>Stacks</small><span class="ox-sep"> · </span>Read</button>
+    <button class="obl-tab" data-obl-tab="r-answers"><small>Writing Desk</small><span class="ox-sep"> · </span>Reading questions</button>
+    <button class="obl-tab" data-obl-tab="respond"><small>Writing Desk</small><span class="ox-sep"> · </span>Respond</button>
 </nav>
 
 <section class="obl-panel" data-obl-panel="focus">
 <!-- Tab Focus -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 11.01</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Division of Labor: Durkheim and Adam Smith</div>
+    <div class="ox-title" style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">Lesson 11.01</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 4px;">Division of Labor: Durkheim and Adam Smith</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
@@ -431,33 +405,33 @@
 <p class="pe-note">Professor Elwin is an AI tutor. His picture and voice were made with AI, and his words were written ahead of time for this lesson.</p>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Can the very same process that makes a society rich also make it fall apart?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Adam Smith and Emile Durkheim both looked at the specialization of labor and saw something enormous. Smith saw the engine of a nation's wealth. Durkheim saw the structure holding, or failing to hold, a society together. They are not disagreeing about the facts. They are asking different questions of the same phenomenon.</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1F3B2D; font-style: italic; margin-bottom: 10px;">Can the very same process that makes a society rich also make it fall apart?</div>
+        <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;">Adam Smith and Emile Durkheim both looked at the specialization of labor and saw something enormous. Smith saw the engine of a nation's wealth. Durkheim saw the structure holding, or failing to hold, a society together. They are not disagreeing about the facts. They are asking different questions of the same phenomenon.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> compare Smith's economic account of the division of labor with Durkheim's sociological account, and state what each treats as the relevant unit of analysis.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> compare Smith's economic account of the division of labor with Durkheim's sociological account, and state what each treats as the relevant unit of analysis.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish the forced from the anomic division of labor, and explain why Durkheim treats both as pathologies rather than as mere inefficiencies.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> distinguish the forced from the anomic division of labor, and explain why Durkheim treats both as pathologies rather than as mere inefficiencies.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> evaluate whether Smith's own worry about the pin-maker's mind is closer to Durkheim's diagnosis than a purely economic account would predict.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B8923A; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E1A16; line-height: 1.65;"><strong>I will be able to</strong> evaluate whether Smith's own worry about the pin-maker's mind is closer to Durkheim's diagnosis than a purely economic account would predict.</div>
         </div>
     </div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-1-3">
 <!-- Tab Parts 1-3 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE PIN FACTORY</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 1 &middot; THE PIN FACTORY</div>
 
         <div class="pin">
             <div class="pin-title">THE ARITHMETIC OF SPECIALIZATION</div>
@@ -480,44 +454,45 @@
             <div class="pin-note">Per worker, roughly 4,800 pins a day against at most 20 alone. This is the observation classical economics is built on.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In the first chapter of <em>The Wealth of Nations</em> (1776), Adam Smith describes a pin factory. A single untrained worker, working alone, could not make twenty pins a day, perhaps not one. But with the division of labor, ten workers each specializing in one of the eighteen distinct operations required to produce a pin can produce 48,000 pins per day. Smith's arithmetic is famous: specialization produces an almost unimaginable increase in productive output. This observation forms the foundation of classical economics and, through it, of the modern industrial economy.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">In the first chapter of <em>The Wealth of Nations</em> (1776), Adam Smith describes a pin factory. A single untrained worker, working alone, could not make twenty pins a day, perhaps not one. But with the division of labor, ten workers each specializing in one of the eighteen distinct operations required to produce a pin can produce 48,000 pins per day. Smith's arithmetic is famous: specialization produces an almost unimaginable increase in productive output. This observation forms the foundation of classical economics and, through it, of the modern industrial economy.</p>
 
-        <figure data-pd="w11-pin-makers-plate.jpg" style="margin: 22px 0; text-align: center;"><img src="../media/w11-pin-makers-plate.jpg" alt="Engraved plate titled Epinglier from Diderot's Encyclopedie: a workshop where several men and boys each tend a separate operation, a wheel, a heated vessel, a bench, with diagrams of the tools below." style="max-width: 100%; width: 760px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #4a5a78; line-height: 1.5; margin-top: 8px;">Pin-making as a sequence of separate operations, each tended by a different worker: the division of labor Smith describes, pictured in the French <em>Encyclop&eacute;die</em>, 1762. <span style="font-size: 12px; color: #6b7a99;">Goussier and Defehrt, plate for the <em>Encyclop&eacute;die</em>, 1762. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+        <figure data-pd="w11-pin-makers-plate.jpg" style="margin: 22px 0; text-align: center;"><img src="../media/w11-pin-makers-plate.jpg" alt="Engraved plate titled Epinglier from Diderot's Encyclopedie: a workshop where several men and boys each tend a separate operation, a wheel, a heated vessel, a bench, with diagrams of the tools below." style="max-width: 100%; width: 760px; height: auto; border-radius: 6px;" /><figcaption style="font-size: 14px; color: #5F5340; line-height: 1.5; margin-top: 8px;">Pin-making as a sequence of separate operations, each tended by a different worker: the division of labor Smith describes, pictured in the French <em>Encyclop&eacute;die</em>, 1762. <span style="font-size: 12px; color: #5F5340;">Goussier and Defehrt, plate for the <em>Encyclop&eacute;die</em>, 1762. Public domain, via Wikimedia Commons.</span></figcaption></figure>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">But Smith himself was troubled by one implication of his observation. The worker who spends her entire working life performing one of eighteen pin operations becomes, he acknowledged elsewhere in the same book, "as stupid and ignorant as it is possible for a human creature to become." Her cognitive and moral faculties atrophy from disuse. The social benefit of specialization is bought at a real cost to the individual workers whose specialization makes it possible. This tension between social efficiency and individual flourishing runs through every serious treatment of the division of labor, from Smith and Durkheim to the present.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">But Smith himself was troubled by one implication of his observation. The worker who spends her entire working life performing one of eighteen pin operations becomes, he acknowledged elsewhere in the same book, "as stupid and ignorant as it is possible for a human creature to become." Her cognitive and moral faculties atrophy from disuse. The social benefit of specialization is bought at a real cost to the individual workers whose specialization makes it possible. This tension between social efficiency and individual flourishing runs through every serious treatment of the division of labor, from Smith and Durkheim to the present.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; KEY TERMS</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 2 &middot; KEY TERMS</div>
 
         <div class="kt"><div class="kt-t">Division of Labor</div><div class="kt-d">The specialization of economic and social tasks across a population. A feature of all complex societies, though its scope and organization vary enormously.</div></div>
         <div class="kt"><div class="kt-t">Forced Division of Labor</div><div class="kt-d">Durkheim's term for a division of labor that is not genuinely organic, in which the specialization of roles does not reflect the actual talents and capacities of the individuals filling those roles but reflects inherited social position, class, or other non-meritocratic factors. Durkheim saw this as a source of social pathology.</div></div>
         <div class="kt"><div class="kt-t">Anomic Division of Labor</div><div class="kt-d">Durkheim's term for a division of labor in which specialization has outrun the normative framework that should regulate it, a condition in which workers have no sense of the larger social function their work serves and no normative orientation toward it beyond immediate self-interest.</div></div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; SMITH'S ECONOMIC ACCOUNT</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 3 &middot; SMITH'S ECONOMIC ACCOUNT</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Smith's account of the division of labor is primarily economic. Specialization increases productivity because workers become more skilled at their narrow task through repetition, time is saved by not switching between tasks, and specialized workers more readily develop or adopt specialized tools for their particular task. The market mechanism coordinates the specialized activities of millions of individuals without any central planner, through the price system. The result is an unintended order, what Smith calls in a famous phrase the "invisible hand," that serves the general welfare even though each individual is pursuing only his own interest.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Smith's account of the division of labor is primarily economic. Specialization increases productivity because workers become more skilled at their narrow task through repetition, time is saved by not switching between tasks, and specialized workers more readily develop or adopt specialized tools for their particular task. The market mechanism coordinates the specialized activities of millions of individuals without any central planner, through the price system. The result is an unintended order, what Smith calls in a famous phrase the "invisible hand," that serves the general welfare even though each individual is pursuing only his own interest.</p>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0;">Smith is deeply aware, however, that this economic efficiency comes with social costs. The division of mental labor between those who plan and design and those who execute produces a class of workers whose intellectual capacities are systematically underdeveloped. Smith's remedy was public education, on the model of the Scottish parish schools he cites (Wealth of Nations V.1). The state should counteract the intellectual effects of the division of labor by providing the general education that the market does not incentivize.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0;">Smith is deeply aware, however, that this economic efficiency comes with social costs. The division of mental labor between those who plan and design and those who execute produces a class of workers whose intellectual capacities are systematically underdeveloped. Smith's remedy was public education, on the model of the Scottish parish schools he cites (Wealth of Nations V.1). The state should counteract the intellectual effects of the division of labor by providing the general education that the market does not incentivize.</p>
         <!-- CASE IN POINT id=11-01-pin-makers | Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations I.1 -->
-        <div class="case-in-point" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128205; CASE IN POINT &middot; TEN PIN-MAKERS SMITH WATCHED</div>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">The pin factory is not a parable. Smith says he saw one. &ldquo;I have seen a small manufactory of this kind, where ten men only were employed, and where some of them consequently performed two or three distinct operations. But though they were very poor, and therefore but indifferently accommodated with the necessary machinery, they could, when they exerted themselves, make among them about twelve pounds of pins in a day.&rdquo; At upwards of four thousand pins to the pound, that is &ldquo;upwards of forty-eight thousand pins in a day,&rdquo; or about 4,800 per man, against the &ldquo;twenty, perhaps not one pin in a day&rdquo; he thinks an untrained worker could manage alone.</p>
-            <p style="font-size: 17px; color: #0E1C42; line-height: 1.6; margin: 0 0 8px 0;">The ten men are the only people in the chapter Smith claims to have observed directly, and he does not say where or when. Everything else in the argument is inference from this one workshop and from the general fact of separated trades. Durkheim will ask a different question of the same ten men: what did the arrangement do to them?</p>
-            <div style="font-size: 12px; color: #1B6A94; margin-top: 10px; line-height: 1.5;">Source: Adam Smith, <em>An Inquiry into the Nature and Causes of the Wealth of Nations</em> I.1 (1776), English original (public domain).</div>
+        <div class="case-in-point" style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin: 18px 0 4px 0;">
+            <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> CASE IN POINT &middot; TEN PIN-MAKERS SMITH WATCHED</div>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">The pin factory is not a parable. Smith says he saw one. &ldquo;I have seen a small manufactory of this kind, where ten men only were employed, and where some of them consequently performed two or three distinct operations. But though they were very poor, and therefore but indifferently accommodated with the necessary machinery, they could, when they exerted themselves, make among them about twelve pounds of pins in a day.&rdquo; At upwards of four thousand pins to the pound, that is &ldquo;upwards of forty-eight thousand pins in a day,&rdquo; or about 4,800 per man, against the &ldquo;twenty, perhaps not one pin in a day&rdquo; he thinks an untrained worker could manage alone.</p>
+            <p style="font-size: 17px; color: #1F3B2D; line-height: 1.6; margin: 0 0 8px 0;">The ten men are the only people in the chapter Smith claims to have observed directly, and he does not say where or when. Everything else in the argument is inference from this one workshop and from the general fact of separated trades. Durkheim will ask a different question of the same ten men: what did the arrangement do to them?</p>
+            <div style="font-size: 12px; color: #6B1F2A; margin-top: 10px; line-height: 1.5;">Source: Adam Smith, <em>An Inquiry into the Nature and Causes of the Wealth of Nations</em> I.1 (1776), English original (public domain).</div>
         </div>
         <!-- /CASE IN POINT id=11-01-pin-makers -->
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w11_reading-1" data-obl-part="Check 1" data-obl-done="class:done"><div class="ox-q"><b>1</b><span>Adam Smith's pin factory example illustrates the economic benefits of:</span></div><div class="ox-opts"><button>Factory ownership by workers</button><button>Government regulation of industrial production</button><button data-ok="1">Specialization through division of labor</button><button>Vertical integration of supply chains</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w11_reading-2" data-obl-part="Check 2" data-obl-done="class:done"><div class="ox-q"><b>2</b><span>What concern does Adam Smith himself raise about the division of labor in The Wealth of Nations?</span></div><div class="ox-opts"><button data-ok="1">That workers who spend their lives on one narrow task may have their intellectual and moral faculties atrophied</button><button>That it will make goods too cheap to be profitable</button><button>That specialized workers will demand higher wages</button><button>That specialized production cannot serve diverse markets</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w11_reading-5" data-obl-part="Check 3" data-obl-done="class:done"><div class="ox-q"><b>3</b><span>Smith's "invisible hand" refers to:</span></div><div class="ox-opts"><button data-ok="1">The unintended social order produced when individuals pursuing self-interest coordinate through the price system</button><button>The hidden power of monopolies to distort markets</button><button>The ability of government regulation to guide markets toward social welfare</button><button>The moral conscience of the market that punishes unfair dealing</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w11_reading-7" data-obl-part="Check 4" data-obl-done="class:done"><div class="ox-q"><b>4</b><span>Smith published The Wealth of Nations in:</span></div><div class="ox-opts"><button>1748</button><button data-ok="1">1776</button><button>1815</button><button>1848</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="parts-4-5">
 <!-- Tab Parts 4-5 -->
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; DURKHEIM'S SOCIOLOGICAL ACCOUNT</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 4 &middot; DURKHEIM'S SOCIOLOGICAL ACCOUNT</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Durkheim's account of the division of labor is primarily sociological. He is not primarily interested in its effects on productivity but in its effects on social cohesion. A well-functioning division of labor, in which each worker understands the social function her work serves and feels morally connected to the larger social whole of which it is a part, is a source of social solidarity. A pathological division of labor, either anomic or forced, is a source of social fragmentation and alienation. The goal of social policy, in Durkheim's view, is not simply to maximize economic output but to ensure that the division of labor produces genuine organic solidarity rather than mere mechanical interdependence without normative content.</p>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">Durkheim's account of the division of labor is primarily sociological. He is not primarily interested in its effects on productivity but in its effects on social cohesion. A well-functioning division of labor, in which each worker understands the social function her work serves and feels morally connected to the larger social whole of which it is a part, is a source of social solidarity. A pathological division of labor, either anomic or forced, is a source of social fragmentation and alienation. The goal of social policy, in Durkheim's view, is not simply to maximize economic output but to ensure that the division of labor produces genuine organic solidarity rather than mere mechanical interdependence without normative content.</p>
 
         <table class="two">
             <tr><th></th><th>Smith</th><th>Durkheim</th></tr>
@@ -528,16 +503,16 @@
         </table>
 
         <div style="background: #FDECEC; border-left: 5px solid #C0392B; border-top: 3px solid #E74C3C; border-radius: 6px; padding: 14px 20px; margin: 14px 0 0 0;">
-            <div style="font-size: 11px; color: #8A1F16; margin-bottom: 8px;">&#9888;&#65039; A FAIR OBJECTION</div>
-            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Notice that Smith's own worry about the pin-maker's stultified mind is not, on its face, a Durkheimian worry. Smith is concerned with what specialization does to a single mind. Durkheim is concerned with what it does to the bonds between minds. But a critic could press Smith here: if the division of labor produces workers "as stupid and ignorant as it is possible for a human creature to become," has it also severed those workers from any sense of the larger purpose their narrow task serves, which is exactly Durkheim's anomic condition? Smith may have glimpsed Durkheim's problem without having Durkheim's vocabulary for it. Decide for yourself whether that is a fair reading or an anachronistic one.</div>
+            <div style="font-size: 11px; color: #8A1F16; margin-bottom: 8px;">&#9888; A FAIR OBJECTION</div>
+            <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">Notice that Smith's own worry about the pin-maker's stultified mind is not, on its face, a Durkheimian worry. Smith is concerned with what specialization does to a single mind. Durkheim is concerned with what it does to the bonds between minds. But a critic could press Smith here: if the division of labor produces workers "as stupid and ignorant as it is possible for a human creature to become," has it also severed those workers from any sense of the larger purpose their narrow task serves, which is exactly Durkheim's anomic condition? Smith may have glimpsed Durkheim's problem without having Durkheim's vocabulary for it. Decide for yourself whether that is a fair reading or an anachronistic one.</div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 5 &middot; WHOSE ACCOUNT?</div>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> PART 5 &middot; WHOSE ACCOUNT?</div>
 
         <div class="optima-widget ow-select">
-            <div class="widget-kicker">&#9889; TRY IT &middot; WHOSE ACCOUNT?</div>
+            <div class="widget-kicker"> TRY IT &middot; WHOSE ACCOUNT?</div>
             <div class="widget-question">Sort each claim by the framework it comes from. Judge by what the claim is actually measuring.</div>
 
             <div class="widget-row" data-correct="0" data-fb="Smith. This is pure output arithmetic, the pin factory itself, and it says nothing about whether the workers feel connected to one another." data-hint="Is this claim about how much gets produced, or about whether the group holds together?">
@@ -579,37 +554,38 @@
         </div>
 
         <div class="sp-box"><label for="nb1">Your answer</label><textarea id="nb1" rows="5" data-obl-label="In your notebook, name one thing a purely economic measure of a society&#x27;s division of labo"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; In the box above, name one thing a purely economic measure of a society's division of labor could never tell you. 
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 14px 0 0 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; In the box above, name one thing a purely economic measure of a society's division of labor could never tell you. 
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 It could not tell you whether the people doing the work feel any tie to one another or to a shared purpose beyond their paycheck. Output per worker can rise while the collective conscience that Durkheim described thins out to nothing. That gap, between a society that is producing more and a society that is holding together, is the entire reason Durkheim thought economics needed a sociology standing next to it rather than instead of it.
             </div>
         </details>
     </div>
+<div class="ox-checks"><div class="ox-checks-h"><div class="ox-kick">Check your understanding</div><div class="ox-checks-n">Marked automatically. First try, full credit; second try, half.</div></div><div class="ox-check" data-ox-check="q_w11_reading-3" data-obl-part="Check 5" data-obl-done="class:done"><div class="ox-q"><b>5</b><span>What was Adam Smith's proposed remedy for the intellectual costs of the division of labor?</span></div><div class="ox-opts"><button>Limiting the extent of specialization by law</button><button>Worker ownership of the means of production</button><button>Shorter working hours and leisure time</button><button data-ok="1">Public education provided by the state</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w11_reading-4" data-obl-part="Check 6" data-obl-done="class:done"><div class="ox-q"><b>6</b><span>Durkheim's concept of "anomic division of labor" describes a situation where:</span></div><div class="ox-opts"><button>Workers are assigned roles based on inherited status rather than talent</button><button data-ok="1">Specialization has outrun the normative framework that should give it meaning, leaving workers with no sense of the larger social function of their work</button><button>Too many workers compete for too few specialized roles</button><button>The division of labor is not sufficiently specialized to produce efficiency</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w11_reading-6" data-obl-part="Check 7" data-obl-done="class:done"><div class="ox-q"><b>7</b><span>Durkheim's "forced division of labor" is a social pathology because:</span></div><div class="ox-opts"><button>It forces workers to take jobs they do not want</button><button>It creates too much specialization for the market to coordinate</button><button data-ok="1">It allocates specialized roles not by talent and capacity but by inherited social position, creating a mismatch between workers and their functions</button><button>It produces workers who lack the skills needed for modern industry</button></div><div class="ox-fb" aria-live="polite"></div></div><div class="ox-check" data-ox-check="q_w11_reading-8" data-obl-part="Check 8" data-obl-done="class:done"><div class="ox-q"><b>8</b><span>The primary difference between Smith's and Durkheim's analyses of the division of labor is that Smith focuses primarily on <strong><em>_</em> effects while Durkheim focuses primarily on </strong>___ effects.</span></div><div class="ox-opts"><button>political; economic</button><button>individual; collective</button><button>short-term; long-term</button><button data-ok="1">economic; social</button></div><div class="ox-fb" aria-live="polite"></div></div></div>
 </section>
 
 <section class="obl-panel" data-obl-panel="r-before">
 <!-- Tab Before you read -->
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">PRIMARY SOURCE 11A</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 6px;">Of the Division of Labour</div>
+    <div style="background: #F0E6CC; border-left: 5px solid #1F3B2D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1F3B2D; margin-bottom: 6px;">PRIMARY SOURCE 11A</div>
+        <div style="font-size: 22px; color: #1F3B2D; margin-bottom: 6px;">Of the Division of Labour</div>
         <div style="font-size: 16px; color: #444;">Adam Smith, <em>An Inquiry into the Nature and Causes of the Wealth of Nations</em>, Book I, Chapter I.</div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; WHERE THIS FITS</div>
-        <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">This lesson gives Smith's arithmetic secondhand. This is the chapter itself, in full. Smith spends most of it on the celebration of specialization and little on the worry, and the proportion is itself an argument. The day-labourer's coat comes at the end, as the payoff for everything before it.</div>
+    <div style="background: #FFFCF3; border-left: 5px solid #6B1F2A; border-top: 3px solid #E2C277; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #6B1F2A; margin-bottom: 8px;"> WHERE THIS FITS</div>
+        <div style="font-size: 17px; color: #1F3B2D; line-height: 1.6;">This lesson gives Smith's arithmetic secondhand. This is the chapter itself, in full. Smith spends most of it on the celebration of specialization and little on the worry, and the proportion is itself an argument. The day-labourer's coat comes at the end, as the payoff for everything before it.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; THE CHAPTER</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This is among the most famous chapters in the history of economics. Smith is establishing the intellectual foundation for classical economics: the argument that specialization, carried far enough, produces an increase in output that looks less like improvement and more like a different order of magnitude entirely. Smith himself says, briefly, what it leaves out: watch for that sentence.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> THE CHAPTER</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0 0 10px 0;">This is among the most famous chapters in the history of economics. Smith is establishing the intellectual foundation for classical economics: the argument that specialization, carried far enough, produces an increase in output that looks less like improvement and more like a different order of magnitude entirely. Smith himself says, briefly, what it leaves out: watch for that sentence.</p>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; READ FOR THESE FOUR QUESTIONS</div>
+    <div style="background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> READ FOR THESE FOUR QUESTIONS</div>
         <ol class="q-list">
             <li>Smith says the pin factory's ten workers make forty-eight thousand pins a day, "upwards of four thousand eight hundred pins" each, when "certainly" none of them could make even twenty pins working alone. Is that comparison an empirical claim you could go verify, or an illustration meant to make a point vivid? Does the distinction matter to his argument?</li>
             <li>In the closing passage, Smith traces the "accommodation of the most common artificer or day-labourer" back through shepherds, wool-combers, dyers, miners, ship-builders, and glass-makers. What is he trying to prove by making the chain this long, and does the length of the chain change what he is arguing?</li>
@@ -663,32 +639,32 @@
 <section class="obl-panel" data-obl-panel="r-answers">
 <!-- Tab Reading questions -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR ANSWERS</div>
+<div class="sp-l"> YOUR ANSWERS</div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">1</span><span>Smith says the pin factory's ten workers make forty-eight thousand pins a day, "upwards of four thousand eight hundred pins" each, when "certainly" none of them could make even twenty pins working alone. Is that comparison an empirical claim you could go verify, or an illustration meant to make a point vivid? Does the distinction matter to his argument?</span></div><div class="sp-box"><label for="rq1">Your answer</label><textarea id="rq1" rows="5" data-obl-label="Question 1"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">2</span><span>In the closing passage, Smith traces the "accommodation of the most common artificer or day-labourer" back through shepherds, wool-combers, dyers, miners, ship-builders, and glass-makers. What is he trying to prove by making the chain this long, and does the length of the chain change what he is arguing?</span></div><div class="sp-box"><label for="rq2">Your answer</label><textarea id="rq2" rows="5" data-obl-label="Question 2"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">3</span><span>Smith describes a general plenty that "diffuses itself through all the different ranks of the society" once each worker can exchange his surplus for the surplus of others. This is close to what later became known as the "invisible hand," though he does not use that phrase in this chapter. What is the mechanism by which individual specialization produces a social benefit nobody planned? Under what conditions would this mechanism fail?</span></div><div class="sp-box"><label for="rq3">Your answer</label><textarea id="rq3" rows="5" data-obl-label="Question 3"></textarea></div></div>
 <div class="sp-q"><div class="sp-qt"><span class="sp-qn">4</span><span>Smith's analysis of the division of labor takes the individual worker primarily as a unit of productive capacity, not as a person with a full human life. What does Durkheim's analysis of the division of labor add to Smith's that Smith's economics cannot see?</span></div><div class="sp-box"><label for="rq4">Your answer</label><textarea id="rq4" rows="5" data-obl-label="Question 4"></textarea></div></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; AFTER YOU READ</div>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 14px 0;">Write short answers to the four questions.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 14px;"> AFTER YOU READ</div>
+        <p style="font-size: 17px; color: #1E1A16; line-height: 1.65; margin: 0 0 14px 0;">Write short answers to the four questions.</p>
 
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Answer question 2 in its box above first, then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0 0 12px 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Answer question 2 in its box above first, then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 Smith is not merely showing off. The chain matters because he wants you to feel the distance between how simple the day-labourer's life looks and how enormous the cooperative structure standing behind it actually is. If the chain were short, one could imagine a single skilled craftsman supplying the coat alone, and specialization would look like a convenience rather than a necessity. Because the chain runs from a shepherd's shears through a dyer's imported drugs to a ship-builder's trade, Smith is arguing that even the "easy and simple" accommodation of the poorest worker in a commercial society depends on cooperation among thousands of strangers who will never meet him and do not intend to help him in particular. That is the same insight Durkheim will later formalise as organic solidarity, though Smith reaches it as an economist marvelling at complexity, not as a sociologist asking what holds a society together.
             </div>
         </details>
 
         <div class="sp-box"><label for="nb2">Your answer</label><textarea id="nb2" rows="5" data-obl-label="Write down, in your notebook, one place in this chapter where Smith&#x27;s economics and Durkhe"></textarea></div>
-        <details style="background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 4px solid #C7922C; border-radius: 6px; padding: 12px 18px; margin: 0;">
-            <summary style="font-size: 16px; color: #0E1C42; cursor: pointer; list-style: none;">
-                <span style="color: #C7922C;">&#9654;</span>&nbsp; Write down, in the box above, one place in this chapter where Smith's economics and Durkheim's sociology would agree, and one place where they would talk past each other. Then open this.
+        <details style="background: #FFFCF3; border: 1px solid #D9CBA6; border-left: 4px solid #B8923A; border-radius: 6px; padding: 12px 18px; margin: 0;">
+            <summary style="font-size: 16px; color: #1F3B2D; cursor: pointer; list-style: none;">
+                <span style="color: #B8923A;">&#9654;</span>&nbsp; Write down, in the box above, one place in this chapter where Smith's economics and Durkheim's sociology would agree, and one place where they would talk past each other. Then open this.
             </summary>
-            <div style="font-size: 17px; color: #1a2340; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF1F8;">
+            <div style="font-size: 17px; color: #1E1A16; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #F0E6CC;">
                 They would agree that specialization creates interdependence: Smith's day-labourer literally cannot survive without the shepherd, dyer, and ship-builder, which is Durkheim's organic solidarity in everything but name. They would talk past each other on whether that interdependence is enough by itself. Smith's chapter treats the coat as proof that the system works: everyone gets more than they could alone. Durkheim, reading the same fact, would ask a further question Smith never raises here: do the workers in this chain feel any moral connection to one another, or only a cash relationship, and does the answer to that question change whether the interdependence counts as genuine solidarity or mere mechanical dependence? Chapter I of the <em>Wealth of Nations</em> has no resources to answer that question, because it is not the question Smith is asking.
             </div>
         </details>
@@ -698,19 +674,19 @@
 <section class="obl-panel" data-obl-panel="respond">
 <!-- Tab Respond -->
     <div class="sp-card">
-<div class="sp-l">&#9999;&#65039; YOUR RESPONSE</div>
+<div class="sp-l"> YOUR RESPONSE</div>
 <p class="sp-focusq">Can the very same process that makes a society rich also make it fall apart?</p>
 <p class="sp-how">Write a short paragraph. Use at least two terms from this lesson.</p>
 <div class="sp-box"><label for="response">Your response</label><textarea id="response" rows="8" data-obl-label="Your response"></textarea></div>
 </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; TWO STORIES, ONE FACT</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Specialization is not one story but two, told by two different disciplines about the same fact. Smith's story is about wealth: what a society can produce once individuals stop trying to do everything themselves. Durkheim's story is about solidarity: what holds a society of specialists together once nobody does the same work as anyone else. Neither story cancels the other. The same question, who is bound to whom and on what terms, divides Marx from Weber on social class.</p>
+    <div style="background: #FFFCF3; border-top: 3px solid #B8923A; border: 1px solid #D9CBA6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div class="ox-kick" style=" margin-bottom: 12px;"> TWO STORIES, ONE FACT</div>
+        <p style="font-size: 18px; color: #1E1A16; line-height: 1.65; margin: 0;">Specialization is not one story but two, told by two different disciplines about the same fact. Smith's story is about wealth: what a society can produce once individuals stop trying to do everything themselves. Durkheim's story is about solidarity: what holds a society of specialists together once nobody does the same work as anyone else. Neither story cancels the other. The same question, who is bound to whom and on what terms, divides Marx from Weber on social class.</p>
     </div>
 
     <div class="sp-card sp-turnin">
-<div class="sp-l">&#128228; TURN IN</div>
+<div class="sp-l"> TURN IN</div>
 <label class="sp-name">Your name <input data-obl-name autocomplete="name"></label>
 <div class="obl-pdfbar"><button class="obl-btn" data-obl-pdf>Download your PDF</button><div class="obl-note obl-print-note" aria-live="polite"></div></div>
 </div>
@@ -719,8 +695,8 @@
 </div>
 
 <!-- ===== FOOTER ===== -->
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div style="background: #1F3B2D; border-top: 3px solid #E2C277; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #E2C277;">Optima Academy Online</span> &middot; SOCIOLOGY &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 11.01 &middot; Division of Labor: Durkheim and Adam Smith</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
@@ -770,13 +746,16 @@
 </script>
 
 <script>(function(){var c=document.querySelector('[data-pe]');if(!c)return;c.classList.add('pe-js');var b=[].slice.call(c.querySelectorAll('.pe-beat')),a=c.querySelector('audio'),play=c.querySelector('.pe-play'),cnt=c.querySelector('.pe-count'),i=-1,t=null,on=false,w=b.map(function(x){return x.querySelector('.pe-say').textContent.split(/\s+/).length;}),tot=w.reduce(function(p,q){return p+q;},0);function show(n){i=Math.max(-1,Math.min(b.length-1,n));b.forEach(function(x,k){x.classList.toggle('pe-on',k<=i);x.classList.toggle('pe-now',k===i);});cnt.textContent=(i+1)+' of '+b.length;}function stop(){on=false;clearTimeout(t);if(a)a.pause();play.textContent=i>=b.length-1?'Replay':'Play';}function step(){if(!on)return;if(i>=b.length-1){stop();return;}show(i+1);t=setTimeout(step,w[i]*400+900);}function start(){if(i>=b.length-1)show(-1);on=true;play.textContent='Pause';if(a){if(i<0||a.ended)a.currentTime=0;a.play().catch(function(){a=null;step();});}else step();}if(a){a.addEventListener('timeupdate',function(){if(!on||!a.duration)return;var k=0,s=0,f;if(b[0].hasAttribute('data-t')){for(var j=0;j<b.length;j++){if(a.currentTime+0.15>=parseFloat(b[j].getAttribute('data-t')))k=j;}}else{f=a.currentTime/a.duration*tot;for(;k<w.length;k++){s+=w[k];if(f<s)break;}}show(Math.min(k,b.length-1));});a.addEventListener('ended',function(){show(b.length-1);stop();});a.addEventListener('error',function(){a=null;});}play.addEventListener('click',function(){on?stop():start();});function seek(){if(a&&i>=0&&b[i].hasAttribute('data-t'))a.currentTime=parseFloat(b[i].getAttribute('data-t'));}c.querySelector('.pe-back').addEventListener('click',function(){stop();show(i-1);seek();play.textContent='Play';});c.querySelector('.pe-next').addEventListener('click',function(){stop();show(i+1);seek();});show(-1);})();</script>
-<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-11-w11-lesson1-division-of-labor-durkheim-and-adam-smith", "title": "Lesson 11.01 · Division of Labor: Durkheim and Adam Smith", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<script type="application/json" id="obl-config">{"subject": "social-studies", "lesson": "2108300-week-11-w11-lesson1-division-of-labor-durkheim-and-adam-smith", "title": "Lesson 11.01 · Division of Labor: Durkheim and Adam Smith", "grading": {"points": 4, "checks": 6}, "pad": {"paper": "lined", "required": false}}</script>
 <!-- OBL:start -->
 <link rel="stylesheet" href="../obl/obl.css">
+<script type="application/json" id="ox-config">{"lesson": "2108300-week-11-w11-lesson1-division-of-labor-durkheim-and-adam-smith", "first": "focus", "stations": {"focus": {"place": "The Lectern", "label": "Opening", "x": 0.11, "y": 0.52, "s": 1.75}, "parts-1-3": {"place": "The Seminar Table", "label": "Parts 1–3", "x": 0.47, "y": 0.62, "s": 1.6}, "parts-4-5": {"place": "The Seminar Table", "label": "Parts 4–5", "x": 0.47, "y": 0.62, "s": 1.6}, "r-before": {"place": "The Stacks", "label": "Before you read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-read": {"place": "The Stacks", "label": "Read", "x": 0.31, "y": 0.38, "s": 1.7}, "r-answers": {"place": "The Writing Desk", "label": "Reading questions", "x": 0.71, "y": 0.52, "s": 1.75}, "respond": {"place": "The Writing Desk", "label": "Respond", "x": 0.71, "y": 0.52, "s": 1.75}}}</script>
+<script>window.OBL_WORDS={pset:"Checks",panelHead:"Lesson grade",completion:"Completion"};</script>
+<script src="../oxford/oxford.js"></script>
 <script src="../obl/obl.js"></script>
 <script src="../obl/obl-pad.js"></script>
 <script src="../obl/obl-reader.js"></script>
 <!-- OBL:end -->
-<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}],"blocks":{"tab-parts-4-5":{"hash":"e1b574a57a7c","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}]},"part-whose-account":{"hash":"ff1e3c217573","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"practice"},{"fw":"fl","code":"SS.912.S.1.3","role":"practice"}]},"in-the-box-above-name-one-thing-a-purely":{"hash":"a14ead95628f","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}]},"your-answers":{"hash":"8e7c3d38cb00","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"after-you-read":{"hash":"67a0c48b0eef","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}]},"your-response":{"hash":"6912d426ab67","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"2108300","tagged":"2026-12-31","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mde","state":"MS","label":"Mississippi College- and Career-Readiness Standards"}],"item":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"},{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}],"blocks":{"tab-parts-4-5":{"hash":"5537ab9a9460","tags":[{"fw":"al","code":"1a","role":"teach"},{"fw":"tx","code":"113.46(c)(1)(B)","role":"teach"}]},"part-whose-account":{"hash":"ce234d21dc8c","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"practice"},{"fw":"fl","code":"SS.912.S.1.3","role":"practice"}]},"in-the-box-above-name-one-thing-a-purely":{"hash":"bf700b3fbf48","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}]},"your-answers":{"hash":"9cf315ec9698","tags":[{"fw":"tx","code":"113.46(c)(19)(B)","role":"assess"}]},"after-you-read":{"hash":"df04f58edbfa","tags":[{"fw":"fl","code":"SS.912.S.1.3","role":"teach"}]},"your-response":{"hash":"e35b41835b3c","tags":[{"fw":"tx","code":"113.46(c)(20)(A)","role":"assess"}]}}}</script>
 </body>
 </html>

@@ -45,7 +45,7 @@
   var MODE = IS_MATH && PSET_EL && G.mode !== 'completion' ? 'graded' : 'completion';
   var CP, KP, MAXA = Math.max(1, numOr(G.attempts, 3));
   if (MODE === 'graded') { CP = numOr(G.completion, 2); KP = numOr(G.correct, 8); }
-  else { CP = numOr(G.points, G.completion !== undefined || G.correct !== undefined ? numOr(G.completion, 2) + numOr(G.correct, 8) : 10); KP = 0; }
+  else { CP = numOr(G.points, G.completion !== undefined || G.correct !== undefined ? numOr(G.completion, 2) + numOr(G.correct, 8) : 10); KP = W.OXCHECKS ? numOr(G.checks, 0) : 0; }
   var PADC = CFG.pad || {};
   var PAD_REQ = PADC.required === undefined ? IS_MATH : !!PADC.required;
   var LESSON = String(CFG.lesson || location.pathname.replace(/^.*\//, '').replace(/\.html?$/, '') || 'lesson');
@@ -492,11 +492,11 @@
     function row(t){ if (!by[t]) { by[t] = { tab: t, name: t ? NAV.name(t) : (NAV.ids.length ? 'Whole lesson' : 'This lesson'), done: 0, n: 0, left: [], leftI: [] }; order.push(t); } return by[t]; }
     NAV.ids.forEach(row);
     U.forEach(function(u){ var b = row(NAV.ids.indexOf(u.tab) > -1 ? u.tab : ''); b.n++; if (u.done) { b.done++; done++; } else { b.left.push(u.label); b.leftI.push(u.i); } });
-    var n = U.length, comp = n ? CP * done / n : 0, corr = PSET ? KP * PSET.avg() : 0;
+    var n = U.length, comp = n ? CP * done / n : 0, corr = PSET ? KP * PSET.avg() : (KP && W.OXCHECKS ? KP * W.OXCHECKS.frac() : 0);
     order.forEach(function(t){ var b = by[t]; b.pts = n ? CP * b.done / n : 0; b.max = n ? CP * b.n / n : 0; });
     lastU = U;
     return { rows: order.map(function(t){ return by[t]; }).filter(function(b){ return b.n; }), done: done, n: n, pct: n ? 100 * done / n : 0,
-      comp: r1(comp), corr: r1(corr), total: r1(r1(comp) + r1(corr)), max: r1(CP + KP), cp: CP, kp: KP, graded: !!PSET, subs: PSET ? PSET.subs() : 0 };
+      comp: r1(comp), corr: r1(corr), total: r1(r1(comp) + r1(corr)), max: r1(CP + KP), cp: CP, kp: KP, graded: !!PSET || !!(KP && W.OXCHECKS), subs: PSET ? PSET.subs() : (W.OXCHECKS ? W.OXCHECKS.answered() : 0) };
   }
   var TRACK = CFG.tracker !== false;
   /* a math kit with its own grading engine (kitA1 GRADE) keeps its numbers; the light shows them */
@@ -613,7 +613,7 @@
   }
   function pointsHtml(T){
     var h = '';
-    h += '<table class="tot">' + (T.graded ? '<tr><td>Completion</td><td>' + f1(T.comp) + ' / ' + T.cp + '</td></tr><tr><td>Problem Set</td><td>' + f1(T.corr) + ' / ' + T.kp + '</td></tr>' : '<tr><td>' + wd('partsRow', 'Parts done') + '</td><td>' + T.done + ' of ' + T.n + '</td></tr>') +
+    h += '<table class="tot">' + (T.graded ? '<tr><td>Completion</td><td>' + f1(T.comp) + ' / ' + T.cp + '</td></tr><tr><td>' + wd('pset', 'Problem Set') + '</td><td>' + f1(T.corr) + ' / ' + T.kp + '</td></tr>' : '<tr><td>' + wd('partsRow', 'Parts done') + '</td><td>' + T.done + ' of ' + T.n + '</td></tr>') +
       '<tr class="sum"><td>' + wd('panelHead', 'Lesson points') + '</td><td>' + f1(T.total) + ' / ' + T.max + '</td></tr></table>';
     h += '<h2>Completion · ' + T.cp + ' points</h2><table class="ps"><tr><th>' + wd('pdfPart', 'Part of the lesson') + '</th><th>' + wd('pdfDone', 'Done') + '</th></tr>';
     T.rows.forEach(function(b){ h += '<tr><td>' + esc(b.name) + '</td><td>' + b.done + ' of ' + b.n + '</td></tr>'; });

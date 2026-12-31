@@ -22,43 +22,43 @@
 <title>Sociology &middot; What Holds Them Together</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 10px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; }
-  .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 12px 18px; margin: 0 auto; max-width: 1000px; }
-  .widget-kicker { font-size:12px; color: #1B6A94; margin-bottom: 8px; letter-spacing: 0.4px; }
-  .setup { font-size: 17px; color: #0E1C42; margin: 0 0 9px; line-height: 1.45; }
+  body { margin: 0; padding: 10px; font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; background: #FFFCF3; color: #1E1A16; }
+  .optima-widget { background: linear-gradient(135deg, #FFFCF3 0%, #FFFCF3 100%); border: 1px solid #D9CBA6; border-left: 5px solid #6B1F2A; border-radius: 8px; padding: 12px 18px; margin: 0 auto; max-width: 1000px; }
+  .widget-kicker { font-size:12px; color: #6B1F2A; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .setup { font-size: 17px; color: #1F3B2D; margin: 0 0 9px; line-height: 1.45; }
   button { font-family: inherit; cursor: pointer; }
-  button:focus-visible, input:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #B8923A; outline-offset: 2px; }
   button:disabled { cursor: default; opacity: 0.45; }
-  .controls { background: #0E1C42; border-radius: 8px; padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin-bottom: 9px; color: #FFFFFF; }
-  .controls label { display: block; font-size: 13px; color: #55C8E8; letter-spacing: 0.4px; }
+  .controls { background: #1F3B2D; border-radius: 8px; padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin-bottom: 9px; color: #FFFFFF; }
+  .controls label { display: block; font-size: 13px; color: #E2C277; letter-spacing: 0.4px; }
   .val { font-size: 16px; color: #FFFFFF; min-height: 22px; }
-  input[type=range] { width: 100%; accent-color: #55C8E8; height: 26px; margin: 0; }
-  .ends { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #C5DCE5; }
+  input[type=range] { width: 100%; accent-color: #E2C277; height: 26px; margin: 0; }
+  .ends { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #D9CBA6; }
   .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
-  .acts button { flex: 1 1 200px; background: #FFFFFF; color: #0E1C42; border: 2px solid #FFFFFF; border-radius: 6px; padding: 6px 10px; font-size: 16px; }
-  .acts button[aria-pressed="true"] { background: #55C8E8; border-color: #55C8E8; }
+  .acts button { flex: 1 1 200px; background: #FFFCF3; color: #1F3B2D; border: 2px solid #FFFFFF; border-radius: 6px; padding: 6px 10px; font-size: 16px; }
+  .acts button[aria-pressed="true"] { background: #E2C277; border-color: #E2C277; }
   .main { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 9px; }
-  .panel { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 10px 12px; }
-  .lbl { font-size: 13px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .panel { background: #FFFCF3; border: 1px solid #D9CBA6; border-radius: 8px; padding: 10px 12px; }
+  .lbl { font-size: 13px; color: #6B1F2A; letter-spacing: 0.4px; margin-bottom: 6px; }
   .people { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 7px; }
-  .p { height: 32px; border-radius: 12px 12px 4px 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #0E1C42; border: 2px solid transparent; }
+  .p { height: 32px; border-radius: 12px 12px 4px 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #1F3B2D; border: 2px solid transparent; }
   .p.farm { background: #E9D7AC; } .p.priest { background: #D5CDEB; } .p.teach { background: #C4E8F4; } .p.judge { background: #C9D3EA; }
   .p.surg { background: #CFE8DA; } .p.clean { background: #E3E6EA; } .p.make { background: #F3D5BE; } .p.code { background: #B5DCF2; }
-  .p.adrift { background: #FFFFFF; border: 2px dashed #8A1F16; color: #8A1F16; }
+  .p.adrift { background: #FFFCF3; border: 2px dashed #8A1F16; color: #8A1F16; }
   .p.hungry { box-shadow: inset 0 -5px 0 #8A1F16; }
-  .note { font-size: 13px; color: #4a5a78; line-height: 1.4; }
-  .m { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; color: #0E1C42; }
-  .bar { height: 11px; background: #EEF1F8; border-radius: 6px; overflow: hidden; margin: 2px 0 7px; }
-  .bar span { display: block; height: 100%; background: #2196D0; transition: width 0.3s; }
-  .bar.gold span { background: #C7922C; }
+  .note { font-size: 13px; color: #5F5340; line-height: 1.4; }
+  .m { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; color: #1F3B2D; }
+  .bar { height: 11px; background: #F0E6CC; border-radius: 6px; overflow: hidden; margin: 2px 0 7px; }
+  .bar span { display: block; height: 100%; background: #6B1F2A; transition: width 0.3s; }
+  .bar.gold span { background: #B8923A; }
   .bar.risk span { background: #8A1F16; }
-  .law { background: #EEF1F8; border-radius: 6px; padding: 7px 10px; font-size: 16px; line-height: 1.4; }
-  .read { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 9px 16px; font-size: 16px; line-height: 1.45; min-height: 148px; }
-  .read h3 { margin: 0 0 3px; font-size: 17px; color: #0E1C42; }
+  .law { background: #F0E6CC; border-radius: 6px; padding: 7px 10px; font-size: 16px; line-height: 1.4; }
+  .read { background: #FFFCF3; border: 1px solid #D9CBA6; border-top: 3px solid #B8923A; border-radius: 8px; padding: 9px 16px; font-size: 16px; line-height: 1.45; min-height: 148px; }
+  .read h3 { margin: 0 0 3px; font-size: 17px; color: #1F3B2D; }
   .read p { margin: 0 0 5px; }
-  .read .event { background: #FDF3E3; border-radius: 5px; padding: 6px 10px; }
-  .widget-reset { background: transparent; border: 1px solid #C7922C; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; margin-top: 8px; }
-  .widget-reset:hover { background: #FDF3E3; }
+  .read .event { background: #FBF4DF; border-radius: 5px; padding: 6px 10px; }
+  .widget-reset { background: transparent; border: 1px solid #B8923A; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; margin-top: 8px; }
+  .widget-reset:hover { background: #FBF4DF; }
   @media (max-width: 720px) {
     body { padding: 8px; }
     .optima-widget { padding: 12px; }
@@ -69,7 +69,7 @@
 </head>
 <body>
 <div class="optima-widget">
-  <div class="widget-kicker">&#9889; SIMULATION &middot; SOLIDARITY AND ANOMIE</div>
+  <div class="widget-kicker"> SIMULATION &middot; SOLIDARITY AND ANOMIE</div>
   <p class="setup">You watch a society whose growth and pace of change are in your hands. Move them, then test what holds its people together.</p>
 
   <div class="controls">
