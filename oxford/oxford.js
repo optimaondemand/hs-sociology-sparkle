@@ -75,6 +75,54 @@
   }
   D.addEventListener('obl:ready', function(){ if (W.OXCHECKS && W.OBL) OBL.pdf.add(W.OXCHECKS.html); refresh(); });
 
+  /* ---------- week questions with a choice to make: recorded, never marked right or wrong ---------- */
+  var PK = 'ox:' + (CFG.lesson || location.pathname) + ':picks', PS = {};
+  try { PS = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch(e){ PS = {}; }
+  var PICKS = $$('[data-ox-pick]').map(function(el){
+    var id = el.getAttribute('data-ox-pick'), bs = $$('.ox-opts button', el), q = el.querySelector('p');
+    function show(){ bs.forEach(function(b, i){ b.classList.toggle('on', PS[id] === i); b.setAttribute('aria-pressed', PS[id] === i ? 'true' : 'false'); }); el.classList.toggle('done', PS[id] !== undefined); }
+    bs.forEach(function(b, i){ b.type = 'button'; b.addEventListener('click', function(){ PS[id] = i; try { localStorage.setItem(PK, JSON.stringify(PS)); } catch(e){} show(); refresh(); }); });
+    show();
+    return { q: q ? q.textContent : '', a: function(){ return PS[id] === undefined ? '' : bs[PS[id]].textContent; } };
+  });
+  function picksHtml(){ return '<h2>Week questions: choices</h2><table class="ps"><tr><th>Question</th><th>Choice</th></tr>' + PICKS.map(function(p){ return '<tr><td>' + esc(p.q) + '</td><td>' + (p.a() ? esc(p.a()) : '<span class="missing">(not answered)</span>') + '</td></tr>'; }).join('') + '</table>'; }
+  if (PICKS.length) D.addEventListener('obl:ready', function(){ if (W.OBL) OBL.pdf.add(picksHtml); });
+
+  /* ---------- the journal: typed in this page, word by word ---------- */
+  if (CFG.guard) (function(){
+    var GK = 'ox:' + CFG.lesson + ':typing', G = { keys: 0, ms: 0, blocked: 0, sessions: 0 };
+    try { var g0 = JSON.parse(localStorage.getItem(GK) || 'null'); if (g0) G = g0; } catch(e){}
+    G.sessions++;
+    function keep(){ try { localStorage.setItem(GK, JSON.stringify(G)); } catch(e){} }
+    var tip = D.createElement('div'); tip.className = 'ox-guard'; tip.setAttribute('role', 'status'); D.body.appendChild(tip); var tt;
+    function say(m){ tip.textContent = m; tip.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ tip.classList.remove('show'); }, 2600); }
+    function stop(e){ e.preventDefault(); G.blocked++; keep(); say('Pasting is switched off here. Type your entry.'); }
+    var boxes = $$('textarea'), last = 0;
+    boxes.forEach(function(t){
+      t.setAttribute('autocomplete', 'off'); t.setAttribute('spellcheck', 'true');
+      var prev = t.value, composing = false;
+      t.addEventListener('paste', stop); t.addEventListener('drop', stop);
+      t.addEventListener('beforeinput', function(e){ if (/^insertFrom(Paste|Drop|Yank)$/.test(e.inputType || '')) stop(e); });
+      t.addEventListener('compositionstart', function(){ composing = true; }); t.addEventListener('compositionend', function(){ composing = false; prev = t.value; });
+      t.addEventListener('focus', function(){ prev = t.value; });
+      t.addEventListener('keydown', function(e){ if (e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey) { G.keys++; var n = Date.now(); if (last && n - last < 15000) G.ms += n - last; last = n; } });
+      t.addEventListener('input', function(){
+        /* text that arrives many characters at once did not come from the keyboard */
+        if (!composing && t.value.length - prev.length > 30) { var at = t.selectionStart; t.value = prev; G.blocked++; say('Text has to be typed here, a word at a time.'); try { t.setSelectionRange(Math.min(at, prev.length), Math.min(at, prev.length)); } catch(e){} }
+        prev = t.value; keep(); counts();
+      });
+    });
+    var wc = function(v){ var m = (v || '').trim().match(/\S+/g); return m ? m.length : 0; };
+    function counts(){
+      $$('[data-ox-count]').forEach(function(n){ var t = D.getElementById(n.getAttribute('data-ox-count')), lo = +n.getAttribute('data-lo') || 0, hi = +n.getAttribute('data-hi') || 0, w = wc(t && t.value); n.textContent = w + ' words' + (lo ? ' \u00b7 aim for ' + lo + ' to ' + hi : ''); n.classList.toggle('ok', !!lo && w >= lo && w <= hi); });
+      $$('[data-ox-needs]').forEach(function(t){ var ids = t.getAttribute('data-ox-needs').split(' '), need = +t.getAttribute('data-ox-min') || 20, have = ids.reduce(function(a, id){ var x = D.getElementById(id); return a + wc(x && x.value); }, 0), open = have >= need || wc(t.value) > 0; t.disabled = !open; var l = D.querySelector('[data-ox-lock="' + t.id + '"]'); if (l) l.hidden = open; });
+    }
+    D.addEventListener('obl:ready', function(){ boxes.forEach(function(t){ t.dispatchEvent(new Event('focus')); }); counts(); setTimeout(counts, 600);
+      if (W.OBL) OBL.pdf.add(function(){ var total = boxes.reduce(function(a, t){ return a + t.value.length; }, 0);
+        return '<h2>Writing record</h2><table class="ps"><tr><th>Typed in the page</th><th>Value</th></tr><tr><td>Characters now in the entry and notes</td><td>' + total + '</td></tr><tr><td>Keys pressed</td><td>' + G.keys + '</td></tr><tr><td>Minutes spent typing</td><td>' + Math.round(G.ms / 60000) + '</td></tr><tr><td>Sittings</td><td>' + G.sessions + '</td></tr><tr><td>Paste or bulk-insert attempts stopped</td><td>' + G.blocked + '</td></tr></table><p class="calc">Keys pressed should be at least the number of characters. A much smaller number means the text did not come from this keyboard.</p>'; }); });
+    D.addEventListener('tabchange', function(){ setTimeout(counts, 50); });
+  })();
+
   /* ---------- the room follows the lesson ---------- */
   var room = D.querySelector('[data-ox-room]'); if (!room) return;
   var layer = room.querySelector('.ox-layer'), where = D.querySelector('[data-ox-where]'), toggle = D.querySelector('[data-ox-whole]');

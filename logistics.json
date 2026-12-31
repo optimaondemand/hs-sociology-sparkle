@@ -28,6 +28,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-01/journal-01.html",
+   "week": 1,
+   "lesson": 3,
+   "title": "Sociological Journal 1",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-02/w2-lesson1-culture-tradition-and-social-norms.html",
    "week": 2,
    "lesson": 1,
@@ -40,6 +50,16 @@
    "lesson": 2,
    "title": "Lesson 2.02 · Socialization: Family, Childhood, and Language",
    "kind": "lesson"
+  },
+  {
+   "page": "week-02/journal-02.html",
+   "week": 2,
+   "lesson": 3,
+   "title": "Sociological Journal 2",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   },
   {
    "page": "week-03/w3-lesson1-democracy-equality-and-voluntary-associations.html",
@@ -56,6 +76,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-03/journal-03.html",
+   "week": 3,
+   "lesson": 3,
+   "title": "Sociological Journal 3",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-04/w4-lesson1-solidarity-what-holds-societies-together.html",
    "week": 4,
    "lesson": 1,
@@ -68,6 +98,16 @@
    "lesson": 2,
    "title": "Lesson 4.02 · Interaction, Money, and the Metropolitan Mind",
    "kind": "lesson"
+  },
+  {
+   "page": "week-04/journal-04.html",
+   "week": 4,
+   "lesson": 3,
+   "title": "Sociological Journal 4",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   },
   {
    "page": "week-05/w5-lesson1-berger-an-invitation-to-sociology.html",
@@ -84,6 +124,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-05/journal-05.html",
+   "week": 5,
+   "lesson": 3,
+   "title": "Sociological Journal 5",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-06/w6-lesson1-marriage-kinship-and-household-organization.html",
    "week": 6,
    "lesson": 1,
@@ -96,6 +146,16 @@
    "lesson": 2,
    "title": "Lesson 6.02 · Religion through History: Durkheim and Weber",
    "kind": "lesson"
+  },
+  {
+   "page": "week-06/journal-06.html",
+   "week": 6,
+   "lesson": 3,
+   "title": "Sociological Journal 6",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   },
   {
    "page": "week-07/w7-lesson1-education-from-apprenticeship-to-public-schools.html",
@@ -112,6 +172,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-07/journal-07.html",
+   "week": 7,
+   "lesson": 3,
+   "title": "Sociological Journal 7",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-08/w8-lesson1-the-quest-for-community-and-the-intermediate-ins.html",
    "week": 8,
    "lesson": 1,
@@ -124,6 +194,16 @@
    "lesson": 2,
    "title": "Lesson 8.02 · Social Capital and the Decline of Community",
    "kind": "lesson"
+  },
+  {
+   "page": "week-08/journal-08.html",
+   "week": 8,
+   "lesson": 3,
+   "title": "Sociological Journal 8",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   },
   {
    "page": "week-09/w9-lesson1-quarter-1-recap-from-social-bonds-to-social-inst.html",
@@ -147,6 +227,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-09/journal-09.html",
+   "week": 9,
+   "lesson": 4,
+   "title": "Sociological Journal 9",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-10/w10-lesson1-bureaucracy-rationalization-and-the-iron-cage.html",
    "week": 10,
    "lesson": 1,
@@ -159,6 +249,16 @@
    "lesson": 2,
    "title": "Lesson 10.02 · The Industrial Revolution and Marx",
    "kind": "lesson"
+  },
+  {
+   "page": "week-10/journal-10.html",
+   "week": 10,
+   "lesson": 3,
+   "title": "Sociological Journal 10",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   },
   {
    "page": "week-11/w11-lesson1-division-of-labor-durkheim-and-adam-smith.html",
@@ -175,6 +275,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-11/journal-11.html",
+   "week": 11,
+   "lesson": 3,
+   "title": "Sociological Journal 11",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-12/w12-lesson1-crime-deviance-and-social-order.html",
    "week": 12,
    "lesson": 1,
@@ -187,6 +297,16 @@
    "lesson": 2,
    "title": "Lesson 12.02 · American Institutions through Tocqueville",
    "kind": "lesson"
+  },
+  {
+   "page": "week-12/journal-12.html",
+   "week": 12,
+   "lesson": 3,
+   "title": "Sociological Journal 12",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   },
   {
    "page": "week-13/w13-lesson1-urbanization-and-modern-society.html",
@@ -203,6 +323,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-13/journal-13.html",
+   "week": 13,
+   "lesson": 3,
+   "title": "Sociological Journal 13",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-14/w14-lesson1-media-culture-and-identity.html",
    "week": 14,
    "lesson": 1,
@@ -215,6 +345,16 @@
    "lesson": 2,
    "title": "Lesson 14.02 · Globalization and Cultural Change",
    "kind": "lesson"
+  },
+  {
+   "page": "week-14/journal-14.html",
+   "week": 14,
+   "lesson": 3,
+   "title": "Sociological Journal 14",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   },
   {
    "page": "week-15/w15-lesson1-culture-wars-and-moral-conflict.html",
@@ -231,6 +371,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-15/journal-15.html",
+   "week": 15,
+   "lesson": 3,
+   "title": "Sociological Journal 15",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-16/w16-lesson1-bellah-berger-nisbet-community-and-the-search-fo.html",
    "week": 16,
    "lesson": 1,
@@ -245,6 +395,16 @@
    "kind": "lesson"
   },
   {
+   "page": "week-16/journal-16.html",
+   "week": 16,
+   "lesson": 3,
+   "title": "Sociological Journal 16",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
+  },
+  {
    "page": "week-17/w17-lesson1-the-sociological-imagination-a-return-to-the-beg.html",
    "week": 17,
    "lesson": 1,
@@ -257,6 +417,16 @@
    "lesson": 2,
    "title": "Lesson 17.02 · Final Examination Preparation and Capstone Workshop",
    "kind": "lesson"
+  },
+  {
+   "page": "week-17/journal-17.html",
+   "week": 17,
+   "lesson": 3,
+   "title": "Sociological Journal 17",
+   "kind": "journal",
+   "grading": {
+    "points": 20
+   }
   }
  ],
  "immersive": [
