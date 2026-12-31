@@ -1,0 +1,223 @@
+<!--
+  Sociology Honors, immersive simulation, Week 7.
+  Built from: 03_Development/week-07/lesson-07-02.html
+
+  Grounding (term or claim : lesson PART)
+    Gemeinschaft and Gesellschaft; community based on personal bonds and shared tradition,
+      society based on contract, calculation and impersonal exchange : PART 1, PART 2
+    natural will and rational will : PART 2
+    village: you know the neighbor's family, share festivals, owe harvest help and receive it;
+      identity inseparable from place (someone's child, neighbor, parishioner, guild member);
+      obligations given, not chosen; dense mutual support; restrictive to one who does not fit : PART 3
+    city: relationships contractual, impersonal, partial; the plumber hired for skill at an
+      agreed price; relationship complete when the work is done; freedom to choose occupation
+      and associations; thinness of bonds; technically free but effectively isolated : PART 3
+    whether the change is a loss or a trade is a value judgment : PART 5
+  The people, places, requests and coin amounts are invented for this model.
+  No quotation from any thinker is used.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; One Day, Two Worlds</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; font-size: 16px; }
+  .optima-widget { background: #EEF1F8; border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
+  .widget-kicker { font-size:12px; color: #1B6A94; letter-spacing: .4px; margin-bottom: 8px; }
+  .setup { font-size: 17px; color: #0E1C42; line-height: 1.5; margin: 0 0 12px; }
+  .days { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .day { border: 1.5px solid #D0D9E8; background: #fff; border-radius: 7px; padding: 7px 10px; font-size: 15px; line-height: 1.3; }
+  .day.on { background: #0E1C42; border-color: #0E1C42; color: #fff; }
+  .cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  .ties { display: flex; flex-direction: column; gap: 6px; }
+  .tie { display: grid; grid-template-columns: 56px 64px minmax(0,1fr); align-items: center; gap: 6px; }
+  .you { font-size: 14px; background: #2196D0; color: #fff; border-radius: 6px; text-align: center; padding: 8px 2px; }
+  .line { height: 0; border-top: 4px solid transparent; }
+  .line.bond { border-top: 7px solid #C7922C; }
+  .line.paid { border-top: 3px dashed #2196D0; }
+  .line.none { border-top: 2px dotted #b8c1d3; }
+  .line.strain { border-top: 4px dashed #8A1F16; }
+  .who { border: 1px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; font-size: 15px; line-height: 1.3; background: #F4F9FC; }
+  .who small { display: block; font-size: 13px; color: #4a5a78; }
+  .meters { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 10px; }
+  .meter { background: #0E1C42; color: #fff; border-radius: 7px; padding: 7px 4px; text-align: center; }
+  .meter b { display: block; font-size: 21px; font-weight: 600; }
+  .meter span { display: block; font-size: 13px; line-height: 1.25; }
+  .when { font-size: 14px; color: #1B6A94; margin-bottom: 6px; }
+  .scene { font-size: 16px; line-height: 1.55; margin: 0 0 10px; }
+  .after { font-size: 15px; line-height: 1.5; background: #F4F9FC; border-left: 4px solid #2196D0; border-radius: 4px; padding: 8px 10px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button.opt { font-size: 16px; text-align: left; background: #fff; color: #0E1C42; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 10px 12px; line-height: 1.4; }
+  button.opt:hover { border-color: #2196D0; background: #F4F9FC; }
+  .read { background: #fff; border: 1px solid #D0D9E8; border-top: 4px solid #C7922C; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  .read-l { font-size: 12px; color: #8a6418; margin-bottom: 4px; }
+  .read-t { font-size: 18px; color: #0E1C42; margin-bottom: 4px; }
+  .read-b { font-size: 16px; line-height: 1.55; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
+  th, td { border: 1px solid #D0D9E8; padding: 5px 7px; font-size: 14px; text-align: left; vertical-align: top; line-height: 1.35; overflow-wrap: break-word; }
+  th { background: #EEF1F8; color: #0E1C42; font-weight: 600; }
+  .widget-reset { font-size: 14px; background: #fff; border: 1px solid #C7922C; color: #7d5a14; border-radius: 6px; padding: 7px 14px; margin-top: 10px; }
+  @media (max-width: 700px) { body { padding: 8px; } .optima-widget { padding: 12px 10px; } .cols { grid-template-columns: minmax(0,1fr); } .panel { padding: 10px; } th, td { font-size: 13px; padding: 4px; } .day { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; TRY IT &middot; THE VILLAGE AND THE CITY</div>
+  <p class="setup">You live the same day twice. Your ladder is broken, your roof leaks, your father is ill, and you have been thinking of leaving your family's trade. First you are in a village where you were born. Then you are in a city where you arrived last year.</p>
+  <div class="days"><div class="day" id="d0">First: the village</div><div class="day" id="d1">Then: the city</div></div>
+  <div class="cols">
+    <div class="panel">
+      <div class="ties" id="ties"></div>
+      <div class="meters">
+        <div class="meter"><b id="m1"></b><span>needs met today</span></div>
+        <div class="meter"><b id="m2"></b><span>coins paid (model)</span></div>
+        <div class="meter"><b id="m3"></b><span>obligations still open</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="when" id="when"></div>
+      <div class="after" id="after" aria-live="polite"></div>
+      <p class="scene" id="scene"></p>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite">
+    <div class="read-l">WHAT IS HOLDING THIS TOGETHER</div>
+    <div class="read-t" id="rt"></div>
+    <div class="read-b" id="rb"></div>
+    <div id="table"></div>
+    <button type="button" class="widget-reset" id="reset">Reset</button>
+  </div>
+</div>
+<script>
+(function () {
+  var TIE = 'Ask as one who belongs', PAY = 'Offer an agreed price';
+  var NEEDS = ['Borrow a ladder', 'Mend the roof', 'Night care for your father', 'Your own trade'];
+  var TIMES = ['Morning', 'Noon', 'Evening', 'Before sleep'];
+  var W = [
+    { name: 'the village',
+      people: [['Your neighbor the miller', 'you share the festivals'], ['The thatcher', 'your cousin, same guild'], ['The women of your parish', 'they knew your mother'], ['The whole village', 'you are someone\'s child here']],
+      steps: [
+        { scene: 'You need a ladder. The miller next door has one.',
+          a: { btn: TIE + ': "We have always helped each other."', met: 1, coins: 0, owe: 1, link: 'bond', cell: 'Lent. You now owe a turn.', out: 'The miller carries the ladder over himself. Nothing is paid. At harvest you will be expected in the miller\'s field, as the miller has been in yours.' },
+          b: { btn: PAY + ': three coins for the use of it.', met: 1, coins: 0, owe: 1, link: 'bond', cell: 'Coin refused; lent. You owe a turn.', out: 'The miller lends the ladder and will not take the coins. Between neighbors the loan is not a sale, so it does not end when the ladder comes back.' } },
+        { scene: 'The roof must be mended before rain. The thatcher is your cousin.',
+          a: { btn: TIE + ': "You are family. Will you come?"', met: 1, coins: 0, owe: 1, link: 'bond', cell: 'Done. A family claim on you.', out: 'Your cousin comes at once. No terms are discussed. The claim your cousin now has on you was in place before either of you was born, and today adds to it.' },
+          b: { btn: PAY + ': eight coins when the work is finished.', met: 1, coins: 8, owe: 1, link: 'bond', cell: 'Paid and done. Still owe each other.', out: 'Your cousin does the work and takes the coins. The matter is still not closed: paid or not, you remain cousins and guild members who owe each other help.' } },
+        { scene: 'Your father is ill and someone must sit with him through the night while you sleep.',
+          a: { btn: TIE + ': "My father needs you."', met: 1, coins: 0, owe: 1, link: 'bond', cell: 'They take turns. You owe in turn.', out: 'Three women arrange the hours among themselves before you finish asking. When illness reaches one of their houses, you will sit there.' },
+          b: { btn: PAY + ': five coins for the night.', met: 1, coins: 0, owe: 1, link: 'bond', cell: 'Coin refused; they come anyway.', out: 'They put the coins back on your table and stay the night. The care was owed to your family already. It was never for hire, and it leaves you owing.' } },
+        { scene: 'You have a talent for drawing maps and would leave your family\'s trade to practice it.',
+          a: { btn: 'Say so openly and begin.', met: 0, coins: 0, owe: 0, link: 'strain', cell: 'Talk and cold looks; ties strain.', out: 'By nightfall it is talked over at every door. People who helped you this morning ask who will carry on your father\'s work. The same web that supports you presses on the one who does not fit.' },
+          b: { btn: 'Put the maps away and keep your family\'s trade.', met: 0, coins: 0, owe: 0, link: 'bond', cell: 'Place kept; path set for you.', out: 'Nothing is said, because nothing has changed. You know who you are and who will stand by you. You did not choose it.' } } ] },
+    { name: 'the city',
+      people: [['The tenant across the hall', 'you have nodded twice'], ['A roofing firm', 'found by its sign'], ['A care agency', 'sends whoever is free'], ['Everyone else', 'no prior claim on you']],
+      steps: [
+        { scene: 'You need a ladder. The tenant across the hall has one.',
+          a: { btn: TIE + ': "We are neighbors, after all."', met: 0, coins: 0, owe: 0, link: 'none', cell: 'Politely declined.', out: 'The tenant is courteous and says no. You share a wall, not a history. Nothing either of you has done or inherited obliges the loan.' },
+          b: { btn: PAY + ': three coins for the use of it.', met: 1, coins: 3, owe: 0, link: 'paid', cell: 'Hired. Closed on return.', out: 'Agreed. You pay, you use the ladder, you return it. The relationship is complete, and neither of you will owe the other anything.' } },
+        { scene: 'The roof must be mended before rain. A roofing firm has a sign two streets away.',
+          a: { btn: TIE + ': "Surely you can help someone from your own street."', met: 0, coins: 0, owe: 0, link: 'none', cell: 'Not taken on. Roof leaks.', out: 'The clerk asks what the job pays. Living nearby is not a claim on the firm, and no one is sent.' },
+          b: { btn: PAY + ': eight coins when the work is finished.', met: 1, coins: 8, owe: 0, link: 'paid', cell: 'Done for the price. Closed.', out: 'A skilled roofer you have never met does the job well, takes the price and leaves. You chose the firm for its skill, and nothing remains owing.' } },
+        { scene: 'Your father is ill and someone must sit with him through the night while you sleep.',
+          a: { btn: TIE + ': ask a coworker, "as a friend."', met: 0, coins: 0, owe: 0, link: 'none', cell: 'Sorry, busy. You sit up alone.', out: 'Your coworker is sorry and has an evening of their own. What you share is the work, and the tie stops there. You sit up alone.' },
+          b: { btn: PAY + ': five coins for the night.', met: 1, coins: 5, owe: 0, link: 'paid', cell: 'Attendant hired until dawn.', out: 'A capable attendant arrives, keeps watch and leaves at the agreed hour. Your father is cared for. Tomorrow night must be bought again.' } },
+        { scene: 'You have a talent for drawing maps and would leave your family\'s trade to practice it.',
+          a: { btn: 'Say so openly and begin.', met: 0, coins: 0, owe: 0, link: 'none', cell: 'Free to begin; no one remarks.', out: 'No one objects, and no one asks. You may choose your occupation and your associates. There is also nobody whose duty it is to see how you fare.' },
+          b: { btn: 'Put the maps away and keep your family\'s trade.', met: 0, coins: 0, owe: 0, link: 'none', cell: 'Kept by your own choice.', out: 'You keep the trade. No neighbor required it of you, and you could decide otherwise next month without explaining yourself to anyone.' } } ] }
+  ];
+  var picks = [], told = false;
+  function $(id) { return document.getElementById(id); }
+  function first() { if (!told) { told = true; try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {} } }
+
+  function end() {
+    var villagePay = picks.slice(0, 3).filter(function (p) { return p === 'b'; }).length;
+    var cityTie = picks.slice(4, 7).filter(function (p) { return p === 'a'; }).length;
+    var t, b;
+    if (cityTie === 0 && villagePay === 0) {
+      t = 'You asked each world on its own terms';
+      b = 'In the village, belonging was enough and every answer bound you further. In the city, the price was enough and every answer ended when it was paid. Your needs were met both times; what differs is what is left afterward.';
+    } else if (cityTie > 0 && villagePay > 0) {
+      t = 'You spoke each language in the wrong place';
+      b = 'The village would not let your coins turn a tie into a sale, and the city would not let an appeal to nearness stand in for an agreement. Where you stand decides what a request rests on.';
+    } else if (cityTie > 0) {
+      t = 'You carried the village into the city';
+      b = 'Asking as one who belongs works where people already owe one another. In the city, ' + cityTie + (cityTie === 1 ? ' request' : ' requests') + ' found no bond to rest on. Freedom from inherited obligation is also the absence of anyone obliged to you.';
+    } else {
+      t = 'You carried the city into the village';
+      b = 'You offered prices where obligations were given with your position. The work was done, but payment could not finish the relationship: in Gemeinschaft the tie is there before the request and remains after it.';
+    }
+    var v = picks[3] === 'a', c = picks[7] === 'a';
+    if (v && c) b += ' You began the new trade in both places: the village made you pay for it in standing, and the city let you have it without caring much either way.';
+    else if (v) b += ' You broke from the family trade only where it cost you, in the village, and kept it where you were free to leave.';
+    else if (c) b += ' You waited for the city to begin the new trade, where no one had a say in it.';
+    else b += ' You kept the family trade in both places, once because much depended on it and once by choice alone.';
+    b += ' Whether the passage from one world to the other is a loss or a trade is a judgment these results do not settle by themselves.';
+    return [t, b];
+  }
+
+  function render() {
+    var n = picks.length, done = n >= 8;
+    var wi = n < 4 ? 0 : 1, si = n % 4;
+    /* after the fourth village request the screen moves to the city */
+    if (done) { wi = 1; si = 3; }
+    var world = W[wi];
+    var today = picks.slice(wi * 4, done ? 8 : n);
+    $('d0').className = 'day' + (wi === 0 ? ' on' : ''); $('d1').className = 'day' + (wi === 1 ? ' on' : '');
+
+    var box = $('ties'); box.innerHTML = '';
+    var strained = wi === 0 && today[3] === 'a';
+    world.people.forEach(function (p, k) {
+      var link = wi === 0 ? 'bond' : 'none';
+      if (today[k]) link = world.steps[k][today[k]].link;
+      if (strained) link = 'strain';
+      var words = { bond: 'standing tie', paid: 'paid and closed', none: 'no tie', strain: 'strained tie' }[link];
+      var row = document.createElement('div'); row.className = 'tie';
+      row.innerHTML = '<div class="you">You</div><div class="line ' + link + '" aria-hidden="true"></div><div class="who">' + p[0] + '<small>' + p[1] + ' &middot; <strong>' + words + '</strong></small></div>';
+      box.appendChild(row);
+    });
+    var met = 0, coins = 0, owe = 0;
+    today.forEach(function (c, k) { var o = world.steps[k][c]; met += o.met; coins += o.coins; owe += o.owe; });
+    $('m1').textContent = met + ' of 3'; $('m2').textContent = coins; $('m3').textContent = owe;
+
+    var lastOut = null;
+    if (n) { var j = n - 1; lastOut = W[j < 4 ? 0 : 1].steps[j % 4][picks[j]].out; }
+    $('after').style.display = lastOut ? 'block' : 'none';
+    $('after').textContent = lastOut ? (n === 4 ? 'In the village: ' : '') + lastOut : '';
+    $('when').textContent = done ? 'Both days are over' : TIMES[si] + ' in ' + world.name + ' \u00b7 ' + NEEDS[si];
+    $('scene').textContent = done ? 'Compare the two days below, then press Reset and ask differently.' : (n === 4 ? 'The same day starts again, now in the city. ' : '') + world.steps[si].scene;
+    var opts = $('opts'); opts.innerHTML = '';
+    if (!done) ['a', 'b'].forEach(function (key) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = world.steps[si][key].btn;
+      b.addEventListener('click', function () {
+        first(); picks.push(key); render();
+        var nx = $('opts').querySelector('button'); (nx || $('reset')).focus({ preventScroll: true });
+      });
+      opts.appendChild(b);
+    });
+
+    var t, body;
+    if (done) { var r = end(); t = r[0]; body = r[1]; }
+    else if (wi === 0) { t = 'Gemeinschaft: bonds that were there before you asked'; body = 'Natural will treats the relationship and the shared life as ends in themselves. Your obligations came with your place: someone\'s child, neighbor, parishioner, guild member.'; }
+    else { t = 'Gesellschaft: bonds made for a purpose'; body = 'Rational will treats a relationship as a means to an end you chose. A contract says what is owed, and when it is fulfilled nothing is left over.'; }
+    $('rt').textContent = t; $('rb').textContent = body;
+
+    var tb = $('table'); tb.innerHTML = '';
+    if (done) {
+      var h = '<table><tr><th>Need</th><th>Village</th><th>City</th></tr>';
+      NEEDS.forEach(function (nm, k) { h += '<tr><th>' + nm + '</th><td>' + W[0].steps[k][picks[k]].cell + '</td><td>' + W[1].steps[k][picks[4 + k]].cell + '</td></tr>'; });
+      tb.innerHTML = h + '</table>';
+    }
+  }
+  $('reset').addEventListener('click', function () { first(); picks = []; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

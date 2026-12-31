@@ -1,0 +1,366 @@
+{
+ "schema": "optima-build-logistics/1",
+ "course": {
+  "code": "2108300",
+  "title": "Sociology Honors",
+  "subject": "social-studies"
+ },
+ "grading": {
+  "points": 10
+ },
+ "pad": {
+  "paper": "lined"
+ },
+ "shared": "obl",
+ "lessons": [
+  {
+   "page": "week-01/w1-lesson1-what-is-sociology-the-birth-of-a-science.html",
+   "week": 1,
+   "lesson": 1,
+   "title": "Lesson 1.01 · What Is Sociology? The Birth of a Science",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-01/w1-lesson2-human-nature-before-sociology.html",
+   "week": 1,
+   "lesson": 2,
+   "title": "Lesson 1.02 · Human Nature Before Sociology",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-02/w2-lesson1-culture-tradition-and-social-norms.html",
+   "week": 2,
+   "lesson": 1,
+   "title": "Lesson 2.01 · Culture, Tradition, and Social Norms",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-02/w2-lesson2-socialization-family-childhood-and-language.html",
+   "week": 2,
+   "lesson": 2,
+   "title": "Lesson 2.02 · Socialization: Family, Childhood, and Language",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-03/w3-lesson1-democracy-equality-and-voluntary-associations.html",
+   "week": 3,
+   "lesson": 1,
+   "title": "Lesson 3.01 · Democracy, Equality, and Voluntary Associations",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-03/w3-lesson2-social-facts-the-hidden-forces-of-society.html",
+   "week": 3,
+   "lesson": 2,
+   "title": "Lesson 3.02 · Social Facts: The Hidden Forces of Society",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-04/w4-lesson1-solidarity-what-holds-societies-together.html",
+   "week": 4,
+   "lesson": 1,
+   "title": "Lesson 4.01 · Solidarity: What Holds Societies Together?",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-04/w4-lesson2-interaction-money-and-the-metropolitan-mind.html",
+   "week": 4,
+   "lesson": 2,
+   "title": "Lesson 4.02 · Interaction, Money, and the Metropolitan Mind",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-05/w5-lesson1-berger-an-invitation-to-sociology.html",
+   "week": 5,
+   "lesson": 1,
+   "title": "Lesson 5.01 · Berger: An Invitation to Sociology",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-05/w5-lesson2-the-historical-development-of-family-and-kinship.html",
+   "week": 5,
+   "lesson": 2,
+   "title": "Lesson 5.02 · The Historical Development of Family and Kinship",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-06/w6-lesson1-marriage-kinship-and-household-organization.html",
+   "week": 6,
+   "lesson": 1,
+   "title": "Lesson 6.01 · Marriage, Kinship, and Household Organization",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-06/w6-lesson2-religion-through-history-durkheim-and-weber.html",
+   "week": 6,
+   "lesson": 2,
+   "title": "Lesson 6.02 · Religion through History: Durkheim and Weber",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-07/w7-lesson1-education-from-apprenticeship-to-public-schools.html",
+   "week": 7,
+   "lesson": 1,
+   "title": "Lesson 7.01 · Education: From Apprenticeship to Public Schools",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-07/w7-lesson2-tonnies-gemeinschaft-gesellschaft-and-community.html",
+   "week": 7,
+   "lesson": 2,
+   "title": "Lesson 7.02 · Tönnies: Gemeinschaft, Gesellschaft, and Community",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-08/w8-lesson1-the-quest-for-community-and-the-intermediate-ins.html",
+   "week": 8,
+   "lesson": 1,
+   "title": "Lesson 8.01 · The Quest for Community and the Intermediate Institution",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-08/w8-lesson2-social-capital-and-the-decline-of-community.html",
+   "week": 8,
+   "lesson": 2,
+   "title": "Lesson 8.02 · Social Capital and the Decline of Community",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-09/w9-lesson1-quarter-1-recap-from-social-bonds-to-social-inst.html",
+   "week": 9,
+   "lesson": 1,
+   "title": "Lesson 9.01 · Quarter 1 Recap: From Social Bonds to Social Institutions",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-09/w9-lesson2-origins-of-government-and-law.html",
+   "week": 9,
+   "lesson": 2,
+   "title": "Lesson 9.02 · Origins of Government and Law",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-09/w9-lesson3-weber-three-types-of-legitimate-authority.html",
+   "week": 9,
+   "lesson": 3,
+   "title": "Lesson 9.03 · Weber: Three Types of Legitimate Authority",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-10/w10-lesson1-bureaucracy-rationalization-and-the-iron-cage.html",
+   "week": 10,
+   "lesson": 1,
+   "title": "Lesson 10.01 · Bureaucracy, Rationalization, and the Iron Cage",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-10/w10-lesson2-the-industrial-revolution-and-marx.html",
+   "week": 10,
+   "lesson": 2,
+   "title": "Lesson 10.02 · The Industrial Revolution and Marx",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-11/w11-lesson1-division-of-labor-durkheim-and-adam-smith.html",
+   "week": 11,
+   "lesson": 1,
+   "title": "Lesson 11.01 · Division of Labor: Durkheim and Adam Smith",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-11/w11-lesson2-social-class-marx-and-weber-compared.html",
+   "week": 11,
+   "lesson": 2,
+   "title": "Lesson 11.02 · Social Class: Marx and Weber Compared",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-12/w12-lesson1-crime-deviance-and-social-order.html",
+   "week": 12,
+   "lesson": 1,
+   "title": "Lesson 12.01 · Crime, Deviance, and Social Order",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-12/w12-lesson2-american-institutions-through-tocqueville.html",
+   "week": 12,
+   "lesson": 2,
+   "title": "Lesson 12.02 · American Institutions through Tocqueville",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-13/w13-lesson1-urbanization-and-modern-society.html",
+   "week": 13,
+   "lesson": 1,
+   "title": "Lesson 13.01 · Urbanization and Modern Society",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-13/w13-lesson2-technology-and-social-relationships.html",
+   "week": 13,
+   "lesson": 2,
+   "title": "Lesson 13.02 · Technology and Social Relationships",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-14/w14-lesson1-media-culture-and-identity.html",
+   "week": 14,
+   "lesson": 1,
+   "title": "Lesson 14.01 · Media, Culture, and Identity",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-14/w14-lesson2-globalization-and-cultural-change.html",
+   "week": 14,
+   "lesson": 2,
+   "title": "Lesson 14.02 · Globalization and Cultural Change",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-15/w15-lesson1-culture-wars-and-moral-conflict.html",
+   "week": 15,
+   "lesson": 1,
+   "title": "Lesson 15.01 · Culture Wars and Moral Conflict",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-15/w15-lesson2-character-moral-formation-and-religious-communit.html",
+   "week": 15,
+   "lesson": 2,
+   "title": "Lesson 15.02 · Character, Moral Formation, and Religious Community",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-16/w16-lesson1-bellah-berger-nisbet-community-and-the-search-fo.html",
+   "week": 16,
+   "lesson": 1,
+   "title": "Lesson 16.01 · Bellah, Berger, Nisbet: Community and the Search for Meaning",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-16/w16-lesson2-capstone-preparation-the-sociology-of-community.html",
+   "week": 16,
+   "lesson": 2,
+   "title": "Lesson 16.02 · Capstone Preparation: The Sociology of Community Flourishing",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-17/w17-lesson1-the-sociological-imagination-a-return-to-the-beg.html",
+   "week": 17,
+   "lesson": 1,
+   "title": "Lesson 17.01 · The Sociological Imagination: A Return to the Beginning",
+   "kind": "lesson"
+  },
+  {
+   "page": "week-17/w17-lesson2-final-examination-preparation-and-capstone-works.html",
+   "week": 17,
+   "lesson": 2,
+   "title": "Lesson 17.02 · Final Examination Preparation and Capstone Workshop",
+   "kind": "lesson"
+  }
+ ],
+ "immersive": [
+  {
+   "week": 1,
+   "where": "week-01/w1-lesson2-human-nature-before-sociology.html",
+   "what": "first-person simulation: the student chooses company, land and rule in a place with no government and reads what Aristotle, Hobbes, Locke and Rousseau each say follows",
+   "source": "built"
+  },
+  {
+   "week": 2,
+   "where": "week-02/w2-lesson1-culture-tradition-and-social-norms.html",
+   "what": "first-person simulation: the student arrives in an unfamiliar community, keeps or breaks rules at eight stops, and sees folkways, mores, laws and taboos answered differently while their standing changes",
+   "source": "built"
+  },
+  {
+   "week": 3,
+   "where": "week-03/w3-lesson1-democracy-equality-and-voluntary-associations.html",
+   "what": "first-person simulation: the student spends free hours year by year in a New England township, joining or withdrawing, and watches Tocqueville's chain from individualism to soft despotism advance or be interrupted",
+   "source": "built"
+  },
+  {
+   "week": 4,
+   "where": "week-04/w4-lesson1-solidarity-what-holds-societies-together.html",
+   "what": "first-person simulation: the student grows and specialises a society, sets the pace of change and watches Durkheim's two solidarities, the character of law and the risk of anomie shift",
+   "source": "built"
+  },
+  {
+   "week": 5,
+   "where": "week-05/w5-lesson1-berger-an-invitation-to-sociology.html",
+   "what": "first-person simulation: the student attends a charity's cocktail party, chooses what to notice at five moments, and sees the notebook become the official account, a debunking account of both layers, or cynicism",
+   "source": "built"
+  },
+  {
+   "week": 6,
+   "where": "week-06/w6-lesson1-marriage-kinship-and-household-organization.html",
+   "what": "first-person simulation: the student sets the marriage rule and the number of multiple-wife households in a village of 20 men and 20 women and watches marriages and unmarried men recounted, following the lesson's worked example",
+   "source": "built"
+  },
+  {
+   "week": 7,
+   "where": "week-07/w7-lesson2-tonnies-gemeinschaft-gesellschaft-and-community.html",
+   "what": "first-person simulation: the student makes the same requests in a village and then a city, asking by belonging or by price, and sees which ties answer, what stays owed and what an unusual choice costs",
+   "source": "built"
+  },
+  {
+   "week": 8,
+   "where": "week-08/w8-lesson1-the-quest-for-community-and-the-intermediate-ins.html",
+   "what": "first-person simulation: the student assigns seven years of town needs to family, neighborhood association, church or guild, town council or central state and watches intermediate institutions thrive or go quiet",
+   "source": "built"
+  },
+  {
+   "week": 9,
+   "where": "week-09/w9-lesson3-weber-three-types-of-legitimate-authority.html",
+   "what": "first-person simulation: the student, a villager whose leader is gone, chooses whom to obey under Weber's three types of legitimate authority and watches the order hold, routinize or dissolve",
+   "source": "built"
+  },
+  {
+   "week": 10,
+   "where": "week-10/w10-lesson1-bureaucracy-rationalization-and-the-iron-cage.html",
+   "what": "first-person simulation: the student, a licensing clerk, handles six cases by rule or by personal exception and watches Weber's ideal type of bureaucracy, its costs and the iron cage operate",
+   "source": "built"
+  },
+  {
+   "week": 11,
+   "where": "week-11/w11-lesson2-social-class-marx-and-weber-compared.html",
+   "what": "simulation: the student moves one person along Weber's class, status and party scales and watches that person's life chances change",
+   "source": "built"
+  },
+  {
+   "week": 12,
+   "where": "week-12/w12-lesson1-crime-deviance-and-social-order.html",
+   "what": "first-person simulation: the student lives in a model town, accepts or rejects its goal and approved means as circumstances change, and sees Merton's adaptation named and Durkheim's community response",
+   "source": "built"
+  },
+  {
+   "week": 13,
+   "where": "week-13/w13-lesson1-urbanization-and-modern-society.html",
+   "what": "first-person simulation: the student walks five city blocks, sets how much to attend at each, and watches strain, the blase reserve and others' trust respond as Simmel, Wirth and Jacobs describe",
+   "source": "built"
+  },
+  {
+   "week": 14,
+   "where": "week-14/w14-lesson2-globalization-and-cultural-change.html",
+   "what": "first-person simulation: the student runs a small eating house after a large chain arrives, reorganises it along efficiency, calculability, predictability and control, and watches which of the three lenses fits and what happens to shared understandings",
+   "source": "built"
+  },
+  {
+   "week": 15,
+   "where": "week-15/w15-lesson2-character-moral-formation-and-religious-communit.html",
+   "what": "first-person simulation: the student lives the same four ordinary moments three times as a young person, inside or outside family, school, church and civic organization, and watches repeated acts form or fail to form dispositions",
+   "source": "built"
+  },
+  {
+   "week": 16,
+   "where": "week-16/w16-lesson2-capstone-preparation-the-sociology-of-community.html",
+   "what": "first-person simulation: the student surveys an invented town institution by institution, chooses which course framework to look through at each, and builds field notes whose strengths and weaknesses depend on the choice",
+   "source": "built"
+  },
+  {
+   "week": 17,
+   "where": "week-17/w17-lesson1-the-sociological-imagination-a-return-to-the-beg.html",
+   "what": "first-person simulation: the student, as a neighbour, changes how many in a model town share one person's trouble and what lies behind it, reads it as a personal trouble or a public issue, and sees what people then do",
+   "source": "built"
+  }
+ ]
+}

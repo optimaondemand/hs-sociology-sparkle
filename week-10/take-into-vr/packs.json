@@ -1,0 +1,94 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w10-lesson1-bureaucracy-rationalization-and-the-iron-cage.html",
+   "week": 10,
+   "lesson": 1,
+   "title": "Weber: Bureaucracy, Rationalization, and the Iron Cage",
+   "folder": "Week 10/Lesson 1",
+   "heading": "Week 10 · Lesson 10.01",
+   "activities": [
+    {
+     "name": "Lesson 10.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Weber: Bureaucracy, Rationalization, and the Iron Cage"
+      },
+      {
+       "type": "moment",
+       "text": "What if the most efficient way of organising human beings is also the most dangerous?"
+      },
+      {
+       "type": "picture",
+       "img": "w10-gov-clerks-a.jpg",
+       "label": "Appointment by examination rather than patronage",
+       "caption": "Appointment by examination rather than patronage: Weber’s third feature, technical qualification, in the United States civil service, about 1900.",
+       "credit": "African American Photographs Assembled for the 1900 Paris Exposition, Library of Congress, 1900. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w10-census-card-puncher.jpg",
+       "label": "Every case reduced to the same fields, recorded the same way, kept in the",
+       "credit": "U.S. National Archives, about 1950. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w10-lesson2-the-industrial-revolution-and-marx.html",
+   "week": 10,
+   "lesson": 2,
+   "title": "The Industrial Revolution and Marx: Society Transformed",
+   "folder": "Week 10/Lesson 2",
+   "heading": "Week 10 · Lesson 10.02",
+   "activities": [
+    {
+     "name": "Lesson 10.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "The Industrial Revolution and Marx: Society Transformed"
+      },
+      {
+       "type": "moment",
+       "text": "When the way people work changes, what else changes with it?"
+      },
+      {
+       "type": "moment",
+       "text": "Marx and Engels write that the history of all hitherto existing society is the history of class struggles. What do they mean? Is this a purely empirical claim about history, or does it contain theoretical assumptions that could be questioned?"
+      },
+      {
+       "type": "moment",
+       "text": "They describe the bourgeoisie in deeply ambivalent terms, crediting it with transforming the world. Find the passages where the admiration is clearest. What is being praised, and what is that praise doing in the argument?"
+      },
+      {
+       "type": "moment",
+       "text": "Track the historical sequence they give: guilds, then manufacture, then modern industry. What drives each transition? Is the mechanism they propose sufficient to explain the change?"
+      },
+      {
+       "type": "moment",
+       "text": "The chapter ends with a prediction. What exactly is predicted, on what grounds, and what would count as evidence against it? Answer the last part carefully. It is the hardest and the most useful."
+      },
+      {
+       "type": "picture",
+       "img": "w10-bep-stamp-room.jpg",
+       "label": "One overhead shaft drives the machine, and the machine sets the pace for",
+       "credit": "Frances Benjamin Johnston, 1895. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+<!--
+  Sociology Honors, immersive simulation, Week 5.
+  Built from: 03_Development/week-05/lesson-05-01.html
+
+  Grounding (term or claim : lesson PART)
+    cocktail party; watching the room, patterns of movement, implied hierarchies,
+      social choreography; what people are doing by saying a thing : PART 1
+    not a gossip, not a reformer (framing of attention, not opinion) : PART 1
+    double vision; sociological consciousness : PART 1, PART 2
+    social control: approval and disapproval, belonging and exclusion : PART 2
+    debunking; official account conceals as much as it reveals : PART 2, PART 3
+    charitable organization: relief of need is real; prestige-seeking, networking
+      among donors, exercise of influence also present : PART 3
+    cynicism denies the first layer; debunking does not : PART 3
+    keep values and observations analytically separate; report honestly : PART 4
+  The guests, the room and their remarks are invented for the simulation.
+  No quotation from any thinker is used.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Watch the Room</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; font-size: 16px; }
+  .optima-widget { background: #EEF1F8; border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
+  .widget-kicker { font-size:12px; color: #1B6A94; letter-spacing: .4px; margin-bottom: 8px; }
+  .setup { font-size: 17px; color: #0E1C42; line-height: 1.5; margin: 0 0 12px; }
+  .cols { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  .stopline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 14px; color: #1B6A94; margin-bottom: 8px; }
+  .room { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: repeat(3, 66px); gap: 4px; background: #F4F9FC; border: 2px solid #0E1C42; border-radius: 8px; padding: 8px; }
+  .fig { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 8px; border: 2px solid transparent; font-size: 13px; line-height: 1.15; }
+  .fig i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #0E1C42; }
+  .fig u { display: block; width: 28px; height: 16px; border-radius: 12px 12px 3px 3px; background: #0E1C42; margin: 2px 0 3px; }
+  .fig.you i, .fig.you u { background: #2196D0; }
+  .fig.speak { border-color: #2196D0; background: #E2F4FB; }
+  .fig.mark { border-color: #C7922C; background: #FDF3E3; }
+  .roomkey { font-size: 13px; color: #4a5a78; margin: 6px 0 10px; min-height: 36px; line-height: 1.4; }
+  .scene { font-size: 16px; line-height: 1.55; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  button.opt { font: inherit; font-size: 16px; text-align: left; background: #fff; color: #0E1C42; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 10px 12px; cursor: pointer; line-height: 1.4; }
+  button.opt:hover { border-color: #2196D0; background: #F4F9FC; }
+  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: #0E1C42; display: flex; justify-content: space-between; gap: 8px; }
+  .book { border-top: 4px solid #2196D0; padding: 8px 0 10px; }
+  .book.b2 { border-top-color: #C7922C; }
+  .book.b3 { border-top-color: #0E1C42; border-top-style: dashed; padding-bottom: 0; }
+  .book ol { margin: 0; padding: 0; list-style: none; }
+  .book li { font-size: 14px; line-height: 1.4; padding: 4px 0; border-bottom: 1px solid #EEF1F8; }
+  .book li.none { color: #6b7a99; font-style: italic; }
+  .meter { display: grid; grid-template-columns: repeat(5,1fr); gap: 3px; margin-bottom: 6px; }
+  .meter span { height: 8px; border-radius: 3px; background: #E3E8F2; }
+  .book.b1 .meter span.on { background: #2196D0; }
+  .book.b2 .meter span.on { background: #C7922C; }
+  .book.b3 .meter span.on { background: #0E1C42; }
+  .read { background: #fff; border: 1px solid #D0D9E8; border-top: 4px solid #C7922C; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  .read-l { font-size: 12px; color: #8a6418; margin-bottom: 4px; }
+  .read-t { font-size: 18px; color: #0E1C42; margin-bottom: 4px; }
+  .read-b { font-size: 16px; line-height: 1.55; }
+  .widget-reset { font: inherit; font-size: 14px; background: #fff; border: 1px solid #C7922C; color: #7d5a14; border-radius: 6px; padding: 7px 14px; cursor: pointer; margin-top: 10px; }
+  @media (max-width: 700px) { body { padding: 8px; } .optima-widget { padding: 12px 10px; } .cols { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; TRY IT &middot; THE SOCIOLOGIST AT THE PARTY</div>
+  <p class="setup">You are a guest at a cocktail party given by a charity that feeds hungry families. You have one notebook and can attend to only one thing at each of five moments. What you attend to is what your account of the evening is made of.</p>
+  <div class="cols">
+    <div class="panel">
+      <div class="stopline"><span id="where"></span><span id="count"></span></div>
+      <div class="room" id="room" role="img"></div>
+      <div class="roomkey" id="key"></div>
+      <p class="scene" id="scene"></p>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="panel">
+      <div class="book b1"><h3><span>The official account</span><span id="n1"></span></h3><div class="meter" id="m1"></div><ol id="l1"></ol></div>
+      <div class="book b2"><h3><span>Also present, beneath it</span><span id="n2"></span></h3><div class="meter" id="m2"></div><ol id="l2"></ol></div>
+      <div class="book b3"><h3><span>Your own verdicts</span><span id="n3"></span></h3><div class="meter" id="m3"></div><ol id="l3"></ol></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite">
+    <div class="read-l">WHAT YOUR NOTEBOOK CAN SHOW</div>
+    <div class="read-t" id="rt"></div>
+    <div class="read-b" id="rb"></div>
+    <button type="button" class="widget-reset" id="reset">Reset</button>
+  </div>
+</div>
+<script>
+(function () {
+  var NAMES = { you: 'You', host: 'Host', chair: 'Chair', big: 'Large donor', donor: 'Donor', vol: 'Volunteer', neu: 'Newcomer' };
+  /* positions: [column, row] */
+  var STOPS = [
+    { where: 'The door', scene: 'The host greets each arrival warmly: tonight is about putting meals on family tables. A volunteer in an apron waits beside the door.',
+      pos: { you:[1,3], host:[2,2], chair:[4,1], big:[3,2], donor:[1,2], vol:[1,1], neu:[2,3] },
+      order: ['said','done','verdict'],
+      said: { btn: 'Write down the welcome and what the evening is for.', note: 'The evening exists to raise money for meals.', on: ['host'] },
+      done: { btn: 'Watch whom the host walks across the room, and whom the host passes by.', note: 'The host walks the large donor straight to the chair and passes the volunteer without stopping.', on: ['host','big','chair','vol'] },
+      verdict: { btn: 'Note that the warmth is an act and that nobody here means it.', note: 'Nobody here means the welcome.', cyn: true, on: [] } },
+    { where: 'The middle of the room', scene: 'The chair tells a funny story about a delivery van that would not start. A ring of guests has formed, and the room is loud with laughter.',
+      pos: { you:[1,3], host:[1,1], chair:[2,2], big:[3,1], donor:[3,2], vol:[4,3], neu:[2,3] },
+      order: ['done','verdict','said'],
+      said: { btn: 'Follow the story and set down how the guests enjoy it.', note: 'Friends of the charity enjoy one another and share stories of the work.', on: ['chair'] },
+      done: { btn: 'Watch who laughs first and whose face the others check before laughing.', note: 'Guests glance at the large donor and laugh once that donor laughs. Approval is being handed out and collected.', on: ['big','donor','neu'] },
+      verdict: { btn: 'Note that you find these people tiresome.', note: 'These people are tiresome.', cyn: false, on: [] } },
+    { where: 'The pledge board', scene: 'The chair raises a glass: every pledge tonight buys meals. Pledges are then read aloud by name, and each name goes up on a board.',
+      pos: { you:[4,3], host:[1,2], chair:[2,1], big:[3,1], donor:[3,2], vol:[1,3], neu:[2,3] },
+      order: ['verdict','said','done'],
+      said: { btn: 'Record the toast and the total that will go to meals.', note: 'The pledges pay for meals that hungry families will eat.', on: ['chair'] },
+      done: { btn: 'Watch the order of the names and who moves to stand beside the board.', note: 'Names are read from the largest pledge down, and the large donor stands by the board to be seen. Giving also earns standing.', on: ['big','donor'] },
+      verdict: { btn: 'Note that they give only to be seen.', note: 'They give only to be seen.', cyn: true, on: [] } },
+    { where: 'By the window', scene: 'The newcomer asks, pleasantly, how much of the money raised pays for parties like this one. The chair thanks everyone for their interest and turns to another subject.',
+      pos: { you:[3,3], host:[2,1], chair:[2,2], big:[1,1], donor:[1,2], vol:[1,3], neu:[4,3] },
+      order: ['said','verdict','done'],
+      said: { btn: 'Write down the reply the chair gave.', note: 'The charity welcomes interest and thanks its guests.', on: ['chair'] },
+      done: { btn: 'Watch what the other guests do with their shoulders and feet after the question.', note: 'Guests turn away and the newcomer is left standing alone. Disapproval and exclusion enforce a rule nobody stated.', on: ['neu','chair','donor'] },
+      verdict: { btn: 'Note that it was bad manners to ask such a thing.', note: 'It was bad manners to ask.', cyn: false, on: [] } },
+    { where: 'The coat rack', scene: 'The evening ends. The host thanks everyone and names the date of the next food drive. A few guests linger by the coats.',
+      pos: { you:[1,3], host:[1,2], chair:[3,2], big:[4,2], donor:[3,3], vol:[2,1], neu:[1,1] },
+      order: ['done','said','verdict'],
+      said: { btn: 'Record the thanks and the announcement of the next drive.', note: 'The charity thanks its guests and will collect food again.', on: ['host'] },
+      done: { btn: 'Watch who exchanges cards, and what they arrange.', note: 'The chair and two donors exchange cards and arrange to discuss a building contract. Networking and influence travel through the event.', on: ['chair','big','donor'] },
+      verdict: { btn: 'Note that the charity is only a front for these people.', note: 'The charity is only a front.', cyn: true, on: [] } }
+  ];
+  var picks = [], told = false;
+  function $(id) { return document.getElementById(id); }
+  function first() { if (!told) { told = true; try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {} } }
+
+  function drawRoom(stop, last) {
+    var room = $('room'); room.innerHTML = '';
+    Object.keys(NAMES).forEach(function (k) {
+      var d = document.createElement('div');
+      d.className = 'fig' + (k === 'you' ? ' you' : '');
+      if (last && last.on.indexOf(k) > -1) d.className += last.kind === 'said' ? ' speak' : ' mark';
+      d.style.gridColumn = stop.pos[k][0]; d.style.gridRow = stop.pos[k][1];
+      d.innerHTML = '<i></i><u></u><span>' + NAMES[k] + '</span>';
+      room.appendChild(d);
+    });
+    room.setAttribute('aria-label', 'The room: ' + stop.where);
+  }
+
+  function fill(kind, listId, meterId, countId) {
+    var mine = picks.filter(function (p) { return p.kind === kind; });
+    var ol = $(listId); ol.innerHTML = '';
+    if (!mine.length) { ol.innerHTML = '<li class="none">Nothing written yet.</li>'; }
+    mine.forEach(function (p) { var li = document.createElement('li'); li.textContent = p.note; ol.appendChild(li); });
+    var m = $(meterId); m.innerHTML = '';
+    for (var i = 0; i < 5; i++) { var s = document.createElement('span'); if (i < mine.length) s.className = 'on'; m.appendChild(s); }
+    $(countId).textContent = mine.length + ' of 5';
+    return mine;
+  }
+
+  function verdictOnEnd(s, d, v) {
+    var cyn = v.filter(function (p) { return p.cyn; }).length;
+    if (v.length >= 3 && cyn >= 2) return ['Cynicism: the first layer is gone', 'Your report says the purpose the charity announces is empty. Berger\'s debunking finds what else is going on without denying that the need is real and is being relieved. Cynicism denies it, and nothing you watched could establish that. The meals do not stop being meals because donors also gain by giving them.'];
+    if (v.length >= 3) return ['A report of your reactions', 'Most of your pages record how the evening struck you. A reader learns a good deal about you and very little about who stood where, who was passed by, or what a remark did. The sociologist may hold values, but has to keep them apart from what is observed.'];
+    if (v.length >= 1) return ['Observation and verdict on the same pages', 'Some entries report what happened and others what you think of it. Berger does not ask the sociologist to have no values. He asks that values and observations be kept analytically separate, so that a reader can check the second without accepting the first.'];
+    if (d.length === 0) return ['The official account, taken at face value', 'Every entry is true and every entry is something the charity would happily print. The hierarchy, the approval, the exclusion of a questioner and the business arranged by the coats happened in front of you, and none of it is in the notebook.'];
+    if (d.length === 1) return ['The official account, with one opening', 'You mostly wrote what was announced. One entry looks past it, and one observation is too little to show a pattern: a reader could put it down to chance.'];
+    if (s.length === 0) return ['The second layer alone', 'You saw the choreography: rank, approval, exclusion, influence. Your report never says what the evening is officially for or that the meals are real, so a reader cannot tell your account from the claim that nothing here is genuine.'];
+    return ['Debunking: two layers, both real', 'Your account keeps the announced purpose and sets beside it what was also being done: standing, social control, influence. Nothing in the second column cancels the first. This double vision, the familiar party seen as strange, is what Berger calls the sociological consciousness.'];
+  }
+
+  function render() {
+    var i = picks.length, done = i >= STOPS.length;
+    var stop = STOPS[done ? STOPS.length - 1 : i];
+    var last = i ? picks[i - 1] : null;
+    $('where').textContent = done ? 'The party is over' : 'You are at: ' + stop.where.toLowerCase();
+    $('count').textContent = done ? 'Five moments recorded' : 'Moment ' + (i + 1) + ' of 5';
+    var shown = done ? last : null;
+    drawRoom(stop, shown);
+    $('key').textContent = done ? 'Highlighted: the last thing you attended to.' : '';
+    if (!done && last) {
+      /* show where the previous choice pointed your eyes before the room rearranges */
+      var names = last.on.map(function (k) { return NAMES[k].toLowerCase(); });
+      $('key').textContent = names.length ? 'A moment ago your attention was on the ' + names.join(', ') + '. Now the room has shifted.' : 'A moment ago your attention was on your own opinion. Meanwhile the room has shifted.';
+    }
+    if (!done && !last) $('key').textContent = 'You stand just inside the door.';
+    $('scene').textContent = done ? 'You close the notebook. Read the three lists: this is the evening as your account has it.' : stop.scene;
+    var box = $('opts'); box.innerHTML = '';
+    if (!done) stop.order.forEach(function (kind) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = stop[kind].btn;
+      b.addEventListener('click', function () {
+        first();
+        var c = stop[kind];
+        picks.push({ kind: kind, note: c.note, cyn: !!c.cyn, on: c.on });
+        render();
+        var n = $('opts').querySelector('button'); (n || $('reset')).focus({ preventScroll: true });
+      });
+      box.appendChild(b);
+    });
+    var s = fill('said', 'l1', 'm1', 'n1'), d = fill('done', 'l2', 'm2', 'n2'), v = fill('verdict', 'l3', 'm3', 'n3');
+    var t, body;
+    if (done) { var r = verdictOnEnd(s, d, v); t = r[0]; body = r[1]; }
+    else if (!last) { t = 'An empty notebook'; body = 'The sociologist Berger describes is not there to collect gossip or to improve anyone. The question is what people are doing, including what they are doing by saying what they say.'; }
+    else if (last.kind === 'said') { t = 'You recorded what was announced'; body = 'This is the official version, and it is not a cover story: the need and the relief are real. While you wrote it down, something else in the room went unrecorded.'; }
+    else if (last.kind === 'done') { t = 'You recorded what was being done'; body = 'You looked at movement, rank and response instead of the words. This is a pattern nobody announced and nobody was asked to perform.'; }
+    else { t = 'You recorded your verdict'; body = 'The entry states what you think of the guests or their motives. It reports no movement or pattern that another observer in the room could check.'; }
+    $('rt').textContent = t; $('rb').textContent = body;
+  }
+
+  $('reset').addEventListener('click', function () { first(); picks = []; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

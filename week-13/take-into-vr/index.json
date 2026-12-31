@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "module": "Sociology Honors",
+ "made": "2026-12-31",
+ "lessons": [
+  {
+   "page": "w13-lesson1-urbanization-and-modern-society.html",
+   "heading": "Week 13 · Lesson 13.01",
+   "title": "Urbanization and Modern Society",
+   "folder": "Week 13/Lesson 1",
+   "combined": {
+    "path": "Week 13/Lesson 1/Week 13 Lesson 13.01 - all cards.pdf",
+    "bytes": 2218706
+   },
+   "files": [
+    {
+     "path": "Week 13/Lesson 1/Cards/01 - Sign - Urbanization and Modern Society.pdf",
+     "thumb": "thumbs/Week 13/Lesson 1/Cards/01 - Sign - Urbanization and Modern Society.jpg",
+     "activity": "Lesson 13.01",
+     "label": "Urbanization and Modern Society",
+     "bytes": 18268
+    },
+    {
+     "path": "Week 13/Lesson 1/Cards/02 - Moment 1 - Does living among strangers change the kind of m.pdf",
+     "thumb": "thumbs/Week 13/Lesson 1/Cards/02 - Moment 1 - Does living among strangers change the kind of m.jpg",
+     "activity": "Lesson 13.01",
+     "label": "Does living among strangers change the kind of mind you have?",
+     "bytes": 20182
+    },
+    {
+     "path": "Week 13/Lesson 1/Cards/03 - The city sorted into districts of different social character, street b.pdf",
+     "thumb": "thumbs/Week 13/Lesson 1/Cards/03 - The city sorted into districts of different social character, street b.jpg",
+     "activity": "Lesson 13.01",
+     "label": "The city sorted into districts of different social character, street by street:",
+     "bytes": 1517768
+    },
+    {
+     "path": "Week 13/Lesson 1/Cards/04 - Objective culture made visible.pdf",
+     "thumb": "thumbs/Week 13/Lesson 1/Cards/04 - Objective culture made visible.jpg",
+     "activity": "Lesson 13.01",
+     "label": "Objective culture made visible",
+     "bytes": 717446
+    }
+   ]
+  },
+  {
+   "page": "w13-lesson2-technology-and-social-relationships.html",
+   "heading": "Week 13 · Lesson 13.02",
+   "title": "Technology and Social Relationships",
+   "folder": "Week 13/Lesson 2",
+   "combined": {
+    "path": "Week 13/Lesson 2/Week 13 Lesson 13.02 - all cards.pdf",
+    "bytes": 1195729
+   },
+   "files": [
+    {
+     "path": "Week 13/Lesson 2/Cards/01 - Sign - Technology and Social Relationships.pdf",
+     "thumb": "thumbs/Week 13/Lesson 2/Cards/01 - Sign - Technology and Social Relationships.jpg",
+     "activity": "Lesson 13.02",
+     "label": "Technology and Social Relationships",
+     "bytes": 18446
+    },
+    {
+     "path": "Week 13/Lesson 2/Cards/02 - Moment 1 - Can a person be surrounded by connection and sti.pdf",
+     "thumb": "thumbs/Week 13/Lesson 2/Cards/02 - Moment 1 - Can a person be surrounded by connection and sti.jpg",
+     "activity": "Lesson 13.02",
+     "label": "Can a person be surrounded by connection and still be alone?",
+     "bytes": 19829
+    },
+    {
+     "path": "Week 13/Lesson 2/Cards/03 - Telephone operators at a switchboard, about 1914 to 1917.pdf",
+     "thumb": "thumbs/Week 13/Lesson 2/Cards/03 - Telephone operators at a switchboard, about 1914 to 1917.jpg",
+     "activity": "Lesson 13.02",
+     "label": "Telephone operators at a switchboard, about 1914 to 1917",
+     "bytes": 610936
+    },
+    {
+     "path": "Week 13/Lesson 2/Cards/04 - A railway carriage.pdf",
+     "thumb": "thumbs/Week 13/Lesson 2/Cards/04 - A railway carriage.jpg",
+     "activity": "Lesson 13.02",
+     "label": "A railway carriage",
+     "bytes": 602138
+    }
+   ]
+  }
+ ]
+}

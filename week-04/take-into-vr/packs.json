@@ -1,0 +1,80 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w4-lesson1-solidarity-what-holds-societies-together.html",
+   "week": 4,
+   "lesson": 1,
+   "title": "Solidarity: What Holds Societies Together?",
+   "folder": "Week 4/Lesson 1",
+   "heading": "Week 4 · Lesson 4.01",
+   "activities": [
+    {
+     "name": "Lesson 4.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Solidarity: What Holds Societies Together?"
+      },
+      {
+       "type": "moment",
+       "text": "Why does a city of three million strangers not fall apart?"
+      },
+      {
+       "type": "picture",
+       "img": "w04-pillory-charing-cross.jpg",
+       "label": "Punishment as a public event",
+       "caption": "Punishment as a public event: the whole crowd, not just the injured party, turns out to answer the offence.",
+       "credit": "Thomas Rowlandson and Augustus Charles Pugin, 1809. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w04-court-of-chancery.jpg",
+       "label": "A civil court",
+       "caption": "A civil court: specialists handling disputes over property, wills, and contracts, with no crowd.",
+       "credit": "Thomas Rowlandson and Augustus Charles Pugin, 1808. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w4-lesson2-interaction-money-and-the-metropolitan-mind.html",
+   "week": 4,
+   "lesson": 2,
+   "title": "Simmel: Interaction, Money, and the Metropolitan Mind",
+   "folder": "Week 4/Lesson 2",
+   "heading": "Week 4 · Lesson 4.02",
+   "activities": [
+    {
+     "name": "Lesson 4.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Simmel: Interaction, Money, and the Metropolitan Mind"
+      },
+      {
+       "type": "moment",
+       "text": "What does a city do to the mind of the person living in it?"
+      },
+      {
+       "type": "picture",
+       "img": "w04-friedrichstrasse-1900.jpg",
+       "label": "Friedrichstraße, Berlin, about 1900",
+       "caption": "Friedrichstraße, Berlin, about 1900: traffic, posters, signs, and strangers competing for attention at a single crossing.",
+       "credit": "F. Albert, c. 1900. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

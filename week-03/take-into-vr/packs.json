@@ -1,0 +1,91 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w3-lesson1-democracy-equality-and-voluntary-associations.html",
+   "week": 3,
+   "lesson": 1,
+   "title": "Tocqueville: Democracy, Equality, and Voluntary Associations",
+   "folder": "Week 3/Lesson 1",
+   "heading": "Week 3 · Lesson 3.01",
+   "activities": [
+    {
+     "name": "Lesson 3.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Democracy, Equality, and Voluntary Associations"
+      },
+      {
+       "type": "moment",
+       "text": "Can a society be free, comfortable, and losing its liberty at the same time?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Tocqueville describe the citizens who live under the new despotism? What are their characteristic activities and concerns? Does the description remind you of anything you observe now?"
+      },
+      {
+       "type": "moment",
+       "text": "What is the role of the immense tutelary power he describes, and how does it differ from the despotisms of the ancient world?"
+      },
+      {
+       "type": "moment",
+       "text": "He writes that under this despotism citizens remain free in name while having surrendered the capacity for self-government. How does the surrender happen? Is it forced or voluntary, and does that distinction hold up?"
+      },
+      {
+       "type": "moment",
+       "text": "What does the passage imply about the purpose of voluntary associations? If soft despotism is the disease, what exactly are associations the medicine for?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w3-lesson2-social-facts-the-hidden-forces-of-society.html",
+   "week": 3,
+   "lesson": 2,
+   "title": "Social Facts: The Hidden Forces of Society",
+   "folder": "Week 3/Lesson 2",
+   "heading": "Week 3 · Lesson 3.02",
+   "activities": [
+    {
+     "name": "Lesson 3.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Social Facts: The Hidden Forces of Society"
+      },
+      {
+       "type": "moment",
+       "text": "If a force acts on everyone and nobody can see it, how would you prove it exists?"
+      },
+      {
+       "type": "moment",
+       "text": "Durkheim defines social facts as ways of acting, thinking, and feeling external to the individual. Why does he include feeling? Can a feeling really be external to the person who feels it?"
+      },
+      {
+       "type": "moment",
+       "text": "He argues that social facts can be recognised by the resistance they offer when you try to violate them. Give an example he does not use, where you have felt that resistance yourself."
+      },
+      {
+       "type": "moment",
+       "text": "He wants sociology to have an object of study irreducibly its own, not reducible to psychology or biology. Why does that matter for establishing sociology as a legitimate science? What would be lost if social facts could be explained entirely by psychology?"
+      },
+      {
+       "type": "moment",
+       "text": "Near the end he addresses the objection that he is materialising social life by treating it as a thing. How does he answer, and do you find the answer convincing?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w5-lesson1-berger-an-invitation-to-sociology.html",
+   "week": 5,
+   "lesson": 1,
+   "title": "Berger: An Invitation to Sociology",
+   "folder": "Week 5/Lesson 1",
+   "heading": "Week 5 · Lesson 5.01",
+   "activities": [
+    {
+     "name": "Lesson 5.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Berger: An Invitation to Sociology"
+      },
+      {
+       "type": "moment",
+       "text": "If a sociologist is not a gossip, a reformer, or a bureaucrat, what exactly is left?"
+      },
+      {
+       "type": "picture",
+       "img": "w05-holbein-merchant-gisze.jpg",
+       "label": "Georg Gisze, a German merchant of the Hanseatic League, painted at his trading",
+       "credit": "Hans Holbein the Younger, 1532. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w5-lesson2-the-historical-development-of-family-and-kinship.html",
+   "week": 5,
+   "lesson": 2,
+   "title": "The Historical Development of Family and Kinship",
+   "folder": "Week 5/Lesson 2",
+   "heading": "Week 5 · Lesson 5.02",
+   "activities": [
+    {
+     "name": "Lesson 5.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "The Historical Development of Family and Kinship"
+      },
+      {
+       "type": "moment",
+       "text": "Anthropologists agree on almost nothing across cultures. Why do they all agree on this one?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle identifies three relationships as constitutive of the household. What are they, and what function does each serve in his account?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Aristotle's analysis of the household connect to his claim that man is a political animal? Is the household already a form of political life, or is it pre-political?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle's treatment of slavery is morally unacceptable by any modern standard. How should a student engage with it? Should it be dismissed, or does careful engagement with the argument reveal something about the limits and the logic of the rest of his political philosophy?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle says the household is prior to the individual in a way analogous to how the city is prior to the household. What does this mean? Is he right that individuals cannot be fully understood outside the household and political communities that formed them?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

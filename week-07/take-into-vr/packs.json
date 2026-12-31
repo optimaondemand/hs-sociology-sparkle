@@ -1,0 +1,89 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w7-lesson1-education-from-apprenticeship-to-public-schools.html",
+   "week": 7,
+   "lesson": 1,
+   "title": "Education: From Apprenticeship to Public Schools",
+   "folder": "Week 7/Lesson 1",
+   "heading": "Week 7 · Lesson 7.01",
+   "activities": [
+    {
+     "name": "Lesson 7.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Education: From Apprenticeship to Public Schools"
+      },
+      {
+       "type": "moment",
+       "text": "If nobody ever assigned it, how did you learn to raise your hand before speaking?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Durkheim define education? What does his definition reveal about his view of the relationship between society and the individual?"
+      },
+      {
+       "type": "moment",
+       "text": "Durkheim says that the \"ideal of education\" varies from society to society and from period to period. What does this imply about the claim that there is a universal standard of good education?"
+      },
+      {
+       "type": "moment",
+       "text": "Does Durkheim's account of education as social transmission leave any room for individual critical thinking and moral development, or does it reduce education entirely to social control?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle argued in the Politics that education is the responsibility of the state because citizens are the raw material of the polis. How does this compare to Durkheim's account? Where do they agree and disagree?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w7-lesson2-tonnies-gemeinschaft-gesellschaft-and-community.html",
+   "week": 7,
+   "lesson": 2,
+   "title": "Tönnies: Gemeinschaft, Gesellschaft, and Community",
+   "folder": "Week 7/Lesson 2",
+   "heading": "Week 7 · Lesson 7.02",
+   "activities": [
+    {
+     "name": "Lesson 7.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Tönnies: Gemeinschaft, Gesellschaft, and Community"
+      },
+      {
+       "type": "moment",
+       "text": "A neighbor who owes you a debt neither of you could ever repay, or a stranger who owes you nothing once the invoice clears: which one is your community actually made of?"
+      },
+      {
+       "type": "picture",
+       "img": "w07-bruegel-harvesters.jpg",
+       "label": "Gemeinschaft of place",
+       "caption": "Gemeinschaft of place: one village working its fields and sharing its meal.",
+       "credit": "Pieter Bruegel the Elder, 1565. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w07-degas-stock-exchange.jpg",
+       "label": "Gesellschaft",
+       "caption": "Gesellschaft: men joined only by a deal, each pursuing his own end.",
+       "credit": "Edgar Degas, 1878–1879. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

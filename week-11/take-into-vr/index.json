@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "module": "Sociology Honors",
+ "made": "2026-12-31",
+ "lessons": [
+  {
+   "page": "w11-lesson1-division-of-labor-durkheim-and-adam-smith.html",
+   "heading": "Week 11 · Lesson 11.01",
+   "title": "Division of Labor: Durkheim and Adam Smith",
+   "folder": "Week 11/Lesson 1",
+   "combined": {
+    "path": "Week 11/Lesson 1/Week 11 Lesson 11.01 - all cards.pdf",
+    "bytes": 255002
+   },
+   "files": [
+    {
+     "path": "Week 11/Lesson 1/Cards/01 - Sign - Division of Labor Durkheim and Adam Smith.pdf",
+     "thumb": "thumbs/Week 11/Lesson 1/Cards/01 - Sign - Division of Labor Durkheim and Adam Smith.jpg",
+     "activity": "Lesson 11.01",
+     "label": "Division of Labor: Durkheim and Adam Smith",
+     "bytes": 19300
+    },
+    {
+     "path": "Week 11/Lesson 1/Cards/02 - Moment 1 - Can the very same process that makes a society r.pdf",
+     "thumb": "thumbs/Week 11/Lesson 1/Cards/02 - Moment 1 - Can the very same process that makes a society r.jpg",
+     "activity": "Lesson 11.01",
+     "label": "Can the very same process that makes a society rich also make it fall apart?",
+     "bytes": 19861
+    },
+    {
+     "path": "Week 11/Lesson 1/Cards/03 - Moment 2 - In the closing passage, Smith traces the accommo.pdf",
+     "thumb": "thumbs/Week 11/Lesson 1/Cards/03 - Moment 2 - In the closing passage, Smith traces the accommo.jpg",
+     "activity": "Lesson 11.01",
+     "label": "In the closing passage, Smith traces the \"accommodation of the most common artificer or day-labourer\" back through shepherds, wool-combers, dyers, miners, ship-builders, and glass-makers. What is he trying to prove by making the chain this long, and does the length of the chain change what he is arguing?",
+     "bytes": 22237
+    },
+    {
+     "path": "Week 11/Lesson 1/Cards/04 - Moment 3 - Smith's analysis of the division of labor takes.pdf",
+     "thumb": "thumbs/Week 11/Lesson 1/Cards/04 - Moment 3 - Smith's analysis of the division of labor takes.jpg",
+     "activity": "Lesson 11.01",
+     "label": "Smith's analysis of the division of labor takes the individual worker primarily as a unit of productive capacity, not as a person with a full human life. What does Durkheim's analysis of the division of labor add to Smith's that Smith's economics cannot see?",
+     "bytes": 21855
+    },
+    {
+     "path": "Week 11/Lesson 1/Cards/05 - Pin-making as a sequence of separate operations, each tended by a diff.pdf",
+     "thumb": "thumbs/Week 11/Lesson 1/Cards/05 - Pin-making as a sequence of separate operations, each tended by a diff.jpg",
+     "activity": "Lesson 11.01",
+     "label": "Pin-making as a sequence of separate operations, each tended by a different",
+     "bytes": 248468
+    }
+   ]
+  },
+  {
+   "page": "w11-lesson2-social-class-marx-and-weber-compared.html",
+   "heading": "Week 11 · Lesson 11.02",
+   "title": "Social Class: Marx and Weber Compared",
+   "folder": "Week 11/Lesson 2",
+   "combined": {
+    "path": "Week 11/Lesson 2/Week 11 Lesson 11.02 - all cards.pdf",
+    "bytes": 2388606
+   },
+   "files": [
+    {
+     "path": "Week 11/Lesson 2/Cards/01 - Sign - Social Class Marx and Weber Compared.pdf",
+     "thumb": "thumbs/Week 11/Lesson 2/Cards/01 - Sign - Social Class Marx and Weber Compared.jpg",
+     "activity": "Lesson 11.02",
+     "label": "Social Class: Marx and Weber Compared",
+     "bytes": 19011
+    },
+    {
+     "path": "Week 11/Lesson 2/Cards/02 - Moment 1 - Where Do You Fit.pdf",
+     "thumb": "thumbs/Week 11/Lesson 2/Cards/02 - Moment 1 - Where Do You Fit.jpg",
+     "activity": "Lesson 11.02",
+     "label": "Where Do You Fit?",
+     "bytes": 18519
+    },
+    {
+     "path": "Week 11/Lesson 2/Cards/03 - Status is honor displayed and claimed.pdf",
+     "thumb": "thumbs/Week 11/Lesson 2/Cards/03 - Status is honor displayed and claimed.jpg",
+     "activity": "Lesson 11.02",
+     "label": "Status is honor displayed and claimed",
+     "bytes": 1822113
+    },
+    {
+     "path": "Week 11/Lesson 2/Cards/04 - Class as market situation.pdf",
+     "thumb": "thumbs/Week 11/Lesson 2/Cards/04 - Class as market situation.jpg",
+     "activity": "Lesson 11.02",
+     "label": "Class as market situation",
+     "bytes": 583899
+    }
+   ]
+  }
+ ]
+}

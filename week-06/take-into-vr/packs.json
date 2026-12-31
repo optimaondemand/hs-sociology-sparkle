@@ -1,0 +1,91 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w6-lesson1-marriage-kinship-and-household-organization.html",
+   "week": 6,
+   "lesson": 1,
+   "title": "Marriage, Kinship, and Household Organization",
+   "folder": "Week 6/Lesson 1",
+   "heading": "Week 6 · Lesson 6.01",
+   "activities": [
+    {
+     "name": "Lesson 6.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Marriage, Kinship, and Household Organization"
+      },
+      {
+       "type": "moment",
+       "text": "Why does every known society regulate marriage, when the rules vary so widely?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Tocqueville say democracy changes the relationship between fathers and sons? What does equality do to paternal authority?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville's account of American women is complex: he sees them as constrained in some ways and as exercising genuine moral influence in others. What is his argument?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville contrasts the aristocratic family, in which ties are formal and legal, with the democratic family, in which ties are emotional and personal. Which type does he think produces stronger bonds, and why?"
+      },
+      {
+       "type": "moment",
+       "text": "What concern does Tocqueville express about the long-term effects of democratic equality on family bonds? Does this concern seem relevant today?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w6-lesson2-religion-through-history-durkheim-and-weber.html",
+   "week": 6,
+   "lesson": 2,
+   "title": "Religion through History: Durkheim and Weber",
+   "folder": "Week 6/Lesson 2",
+   "heading": "Week 6 · Lesson 6.02",
+   "activities": [
+    {
+     "name": "Lesson 6.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Religion through History: Durkheim and Weber"
+      },
+      {
+       "type": "moment",
+       "text": "Is what a religion does socially the same question as what it means to believers?"
+      },
+      {
+       "type": "moment",
+       "text": "Durkheim defines religion as \"a unified system of beliefs and practices relative to sacred things.\" Why does he include \"practices\" as well as beliefs? What does this imply about the relationship between belief and ritual?"
+      },
+      {
+       "type": "moment",
+       "text": "Durkheim argues that the totem is simultaneously the symbol of God and the symbol of the clan. What exactly is he claiming? Is this the same as saying that God does not exist?"
+      },
+      {
+       "type": "moment",
+       "text": "What does Durkheim mean by \"collective effervescence\"? Give an example from your own experience of a moment when you felt something like what he is describing."
+      },
+      {
+       "type": "moment",
+       "text": "Weber would object that Durkheim's account of religion misses the specific content of religious beliefs and how those beliefs motivate individual behavior. Is this a fair objection? What would Durkheim say in response?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w12-lesson1-crime-deviance-and-social-order.html",
+   "week": 12,
+   "lesson": 1,
+   "title": "Crime, Deviance, and Social Order",
+   "folder": "Week 12/Lesson 1",
+   "heading": "Week 12 · Lesson 12.01",
+   "activities": [
+    {
+     "name": "Lesson 12.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Crime, Deviance, and Social Order"
+      },
+      {
+       "type": "moment",
+       "text": "Could a society ever eliminate crime, and would that be good news?"
+      },
+      {
+       "type": "picture",
+       "img": "w12-death-of-socrates-david.jpg",
+       "label": "Condemned under Athenian law, Socrates is Durkheim’s test case for an offence",
+       "credit": "Jacques-Louis David, 1787. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w12-crime-instruction-map-1829.jpg",
+       "label": "An early statistical map of crime in France",
+       "caption": "An early statistical map of crime in France: crime counted as a regular feature of a whole society, the kind of general fact Durkheim’s test depends on.",
+       "credit": "André-Michel Guerry and Adriano Balbi, 1829. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w12-lesson2-american-institutions-through-tocqueville.html",
+   "week": 12,
+   "lesson": 2,
+   "title": "American Institutions through Tocqueville",
+   "folder": "Week 12/Lesson 2",
+   "heading": "Week 12 · Lesson 12.02",
+   "activities": [
+    {
+     "name": "Lesson 12.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "American Institutions through Tocqueville"
+      },
+      {
+       "type": "moment",
+       "text": "Can a free country punish disagreement without ever passing a law against it?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville distinguishes \"legal\" tyranny of the majority from \"social\" tyranny of the majority. What is the difference? Which does he consider more dangerous, and why?"
+      },
+      {
+       "type": "moment",
+       "text": "In the next chapter (I.2.8), Tocqueville proposes the legal profession and the jury system as counterweights to the tyranny of the majority. Why does he think lawyers can play this role? Is this argument convincing today?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Tocqueville's concern about the tyranny of the majority connect to his concern about soft despotism and democratic individualism? Are these the same problem, or different dimensions of the same deeper problem?"
+      },
+      {
+       "type": "picture",
+       "img": "w12-bingham-county-election-1852.jpg",
+       "label": "Public life in Tocqueville’s America",
+       "caption": "Public life in Tocqueville’s America: voting, argument, and neighborly judgment all happen in view of the whole community.",
+       "credit": "George Caleb Bingham, 1852. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

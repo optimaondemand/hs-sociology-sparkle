@@ -1,0 +1,94 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w15-lesson1-culture-wars-and-moral-conflict.html",
+   "week": 15,
+   "lesson": 1,
+   "title": "Hunter: Culture Wars and Moral Conflict",
+   "folder": "Week 15/Lesson 1",
+   "heading": "Week 15 · Lesson 15.01",
+   "activities": [
+    {
+     "name": "Lesson 15.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Hunter: Culture Wars and Moral Conflict"
+      },
+      {
+       "type": "moment",
+       "text": "Can two people disagree about what makes something right at all, not just about policy, and still belong to one society?"
+      },
+      {
+       "type": "picture",
+       "img": "w15-kulturkampf-cartoon.png",
+       "label": "The Kulturkampf, 1875",
+       "caption": "The Kulturkampf, 1875: a German cartoon casts the struggle between the Prussian state and the Catholic Church as a chess game.",
+       "credit": "Wilhelm Scholz, Kladderadatsch , 16 May 1875. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w15-paris-classroom-1912.jpg",
+       "label": "A French primary classroom, 1912",
+       "credit": "Agence Rol, 1912. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w15-lesson2-character-moral-formation-and-religious-communit.html",
+   "week": 15,
+   "lesson": 2,
+   "title": "Christian Smith: Character, Moral Formation, and Religious Community",
+   "folder": "Week 15/Lesson 2",
+   "heading": "Week 15 · Lesson 15.02",
+   "activities": [
+    {
+     "name": "Lesson 15.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Character, Moral Formation, and Religious Community"
+      },
+      {
+       "type": "moment",
+       "text": "If virtue is not innate, where does it actually come from, and what happens to it when the institutions that used to supply it weaken?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle says none of the moral virtues \"arises in us by nature,\" yet also says we are \"adapted by nature to receive them.\" Reconstruct how these two claims fit together without contradiction."
+      },
+      {
+       "type": "moment",
+       "text": "He raises a puzzle: if men do just and temperate acts, are they not already just and temperate, the way a grammarian is a grammarian simply by doing something grammatical? Identify the three conditions he gives to resolve this, and explain which one the comparison to the arts fails to capture."
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle uses pleasure and pain as a diagnostic of a person's state of character. State the test in your own words and apply it to a case of your own choosing."
+      },
+      {
+       "type": "moment",
+       "text": "He closes by comparing people who study ethics without practicing it to patients who listen to their doctor but never follow the treatment. Evaluate the analogy: is it a fair criticism of studying ethics, or does it prove too much?"
+      },
+      {
+       "type": "picture",
+       "img": "w15-franklin-virtues.jpg",
+       "label": "Benjamin Franklin’s chart for training thirteen virtues, as printed in his",
+       "credit": "Benjamin Franklin, chart from his Autobiography , Part Two (written 1784). Public domain (CC0), via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

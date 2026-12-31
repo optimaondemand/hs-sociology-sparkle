@@ -1,0 +1,228 @@
+<!--
+    Built from: 03_Development/week-04/lesson-04-01.html
+    Grounding (concept or term : PART of the lesson)
+      City of three million strangers; village versus industrial city; solidarity matched to how
+        a society is organised : PART 1
+      Solidarity, mechanical, organic, division of labour, collective conscience, anomie : PART 2
+      Both forms can be present at once; deviance as threat to the whole or disruption of
+        function; repressive versus restitutive law; "this is not who we are" (wording of the
+        lesson, not a quotation); surgeon, farmer, janitor, software engineer, priest, teaching
+        children, adjudicating disputes, making equipment : PART 4
+      Anomie: thin collective conscience; rapid change in either direction, booms as well as
+        slumps, disrupts the norms that regulate desire : PART 5
+      Professional and occupational associations as Durkheim's remedy : PART 6
+      Population figures below three million, meter values and head counts are toy numbers of
+        this simulation, labelled as a model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sociology &middot; What Holds Them Together</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 10px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; }
+  .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 12px 18px; margin: 0 auto; max-width: 1000px; }
+  .widget-kicker { font-size:12px; color: #1B6A94; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .setup { font-size: 17px; color: #0E1C42; margin: 0 0 9px; line-height: 1.45; }
+  button { font-family: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button:disabled { cursor: default; opacity: 0.45; }
+  .controls { background: #0E1C42; border-radius: 8px; padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin-bottom: 9px; color: #FFFFFF; }
+  .controls label { display: block; font-size: 13px; color: #55C8E8; letter-spacing: 0.4px; }
+  .val { font-size: 16px; color: #FFFFFF; min-height: 22px; }
+  input[type=range] { width: 100%; accent-color: #55C8E8; height: 26px; margin: 0; }
+  .ends { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #C5DCE5; }
+  .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  .acts button { flex: 1 1 200px; background: #FFFFFF; color: #0E1C42; border: 2px solid #FFFFFF; border-radius: 6px; padding: 6px 10px; font-size: 16px; }
+  .acts button[aria-pressed="true"] { background: #55C8E8; border-color: #55C8E8; }
+  .main { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 9px; }
+  .panel { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 10px 12px; }
+  .lbl { font-size: 13px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .people { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 7px; }
+  .p { height: 32px; border-radius: 12px 12px 4px 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #0E1C42; border: 2px solid transparent; }
+  .p.farm { background: #E9D7AC; } .p.priest { background: #D5CDEB; } .p.teach { background: #C4E8F4; } .p.judge { background: #C9D3EA; }
+  .p.surg { background: #CFE8DA; } .p.clean { background: #E3E6EA; } .p.make { background: #F3D5BE; } .p.code { background: #B5DCF2; }
+  .p.adrift { background: #FFFFFF; border: 2px dashed #8A1F16; color: #8A1F16; }
+  .p.hungry { box-shadow: inset 0 -5px 0 #8A1F16; }
+  .note { font-size: 13px; color: #4a5a78; line-height: 1.4; }
+  .m { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; color: #0E1C42; }
+  .bar { height: 11px; background: #EEF1F8; border-radius: 6px; overflow: hidden; margin: 2px 0 7px; }
+  .bar span { display: block; height: 100%; background: #2196D0; transition: width 0.3s; }
+  .bar.gold span { background: #C7922C; }
+  .bar.risk span { background: #8A1F16; }
+  .law { background: #EEF1F8; border-radius: 6px; padding: 7px 10px; font-size: 16px; line-height: 1.4; }
+  .read { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 9px 16px; font-size: 16px; line-height: 1.45; min-height: 148px; }
+  .read h3 { margin: 0 0 3px; font-size: 17px; color: #0E1C42; }
+  .read p { margin: 0 0 5px; }
+  .read .event { background: #FDF3E3; border-radius: 5px; padding: 6px 10px; }
+  .widget-reset { background: transparent; border: 1px solid #C7922C; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; margin-top: 8px; }
+  .widget-reset:hover { background: #FDF3E3; }
+  @media (max-width: 720px) {
+    body { padding: 8px; }
+    .optima-widget { padding: 12px; }
+    .main, .controls { grid-template-columns: 1fr; }
+    .people { gap: 3px; }
+  }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; SIMULATION &middot; SOLIDARITY AND ANOMIE</div>
+  <p class="setup">You watch a society whose growth and pace of change are in your hands. Move them, then test what holds its people together.</p>
+
+  <div class="controls">
+    <div>
+      <label for="grow">GROWTH AND SPECIALISATION</label>
+      <div class="val" id="growv"></div>
+      <input type="range" id="grow" min="0" max="4" step="1" value="0">
+      <div class="ends"><span>Alike</span><span>Specialised</span></div>
+    </div>
+    <div>
+      <label for="pace">PACE OF ECONOMIC CHANGE</label>
+      <div class="val" id="pacev"></div>
+      <input type="range" id="pace" min="-2" max="2" step="1" value="0">
+      <div class="ends"><span>Sharp slump</span><span>Steady</span><span>Sudden boom</span></div>
+    </div>
+    <div class="acts">
+      <button id="assoc" aria-pressed="false"></button>
+      <button id="offend">Bring an offender before the law</button>
+      <button id="stop">The farmers stop work</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="panel">
+      <div class="lbl">YOUR PEOPLE (EACH BLOCK IS A SHARE OF THEM)</div>
+      <div class="people" id="people"></div>
+      <div class="note" id="key"></div>
+    </div>
+    <div class="panel">
+      <div class="m"><span>Bound by likeness (mechanical)</span><span id="mv"></span></div>
+      <div class="bar gold"><span id="mb"></span></div>
+      <div class="m"><span>Bound by need (organic)</span><span id="ov"></span></div>
+      <div class="bar"><span id="ob"></span></div>
+      <div class="m"><span>Collective conscience</span><span id="cv"></span></div>
+      <div class="bar gold"><span id="cb"></span></div>
+      <div class="m"><span>Risk of anomie</span><span id="av"></span></div>
+      <div class="bar risk"><span id="ab"></span></div>
+      <div class="law" id="law"></div>
+      <div class="note">Meters are this model&rsquo;s own scale, not measurements.</div>
+    </div>
+  </div>
+
+  <div class="read" id="read" aria-live="polite"></div>
+
+  <button class="widget-reset" id="reset">Reset</button>
+</div>
+
+<script>
+(function () {
+  var STAGES = [
+    { n: 'Village of 200', mech: 95, org: 10, con: 95, mix: ['farm'] },
+    { n: 'Village of 1,000', mech: 80, org: 28, con: 80, mix: ['farm', 'farm', 'farm', 'farm', 'priest'] },
+    { n: 'Town of 20,000', mech: 55, org: 55, con: 58, mix: ['farm', 'teach', 'farm', 'priest', 'judge', 'make'] },
+    { n: 'Industrial city of 400,000', mech: 30, org: 80, con: 36, mix: ['farm', 'make', 'surg', 'teach', 'clean', 'judge', 'priest', 'make'] },
+    { n: 'City of three million', mech: 18, org: 95, con: 22, mix: ['farm', 'surg', 'code', 'clean', 'teach', 'judge', 'make', 'priest', 'code'] }
+  ];
+  var JOBS = { farm: ['Farm', 'farmers'], priest: ['Prst', 'priests'], teach: ['Tchr', 'teachers'], judge: ['Judg', 'judges'], surg: ['Surg', 'surgeons'], clean: ['Jan', 'janitors'], make: ['Make', 'equipment makers'], code: ['Soft', 'software engineers'] };
+  var PACE = { '-2': 'A sharp slump', '-1': 'A slow decline', '0': 'Steady', '1': 'Gentle growth', '2': 'A sudden boom' };
+  var assoc = false, stopped = false, offence = false, prev = null, sent = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function first() {
+    if (sent) return;
+    sent = true;
+    try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {}
+  }
+
+  function state() {
+    var g = +$('grow').value, p = +$('pace').value, a = assoc && g >= 2;
+    var speed = Math.abs(p);
+    var risk = Math.min(100, g * 5 + [0, g * 4, g * 11 + 10][speed]);
+    if (a) risk = Math.round(risk * 0.45);
+    return { g: g, p: p, a: a, speed: speed, risk: risk };
+  }
+
+  function headline(s) {
+    var rapid = s.speed === 2;
+    if (s.risk > 55) return ['Anomie', 'The rules that told people what to want and expect are giving way faster than new ones form. ' + (s.p > 0 ? 'This is a boom: more is on offer, and desire without limit cannot be satisfied.' : 'This is a slump: what people had learned to expect no longer arrives.') + ' The suffering is social: people lose their sense of where they fit.'];
+    if (rapid && s.g >= 2 && s.a) return ['Change strains the norms, and associations hold them', 'Occupational associations stand between the person and the state and supply rules about what is owed and what may be hoped for. The pathology is being treated, which is why Durkheim does not call it the price of progress.'];
+    if (rapid && s.g <= 1) return ['Disturbed, but the common belief holds', 'Rapid change unsettles expectations even here, yet a strong collective conscience still tells people who they are and what they owe.'];
+    if (rapid) return ['Norms under strain', 'Rapid change in either direction disrupts the rules that regulate desire, and the thinning collective conscience offers less to fall back on.'];
+    if (s.g <= 1) return ['Mechanical solidarity: held by likeness', 'Your people do similar work and share one moral code from childhood. They cohere as the parts of a simple machine do, by fitting the same template. The bond is strong, with little room to differ.'];
+    if (s.g === 2) return ['Both bonds at once', 'Likeness still counts, and specialists now need one another. These are forms of cohesion, not two eras with a door between them.'];
+    return ['Organic solidarity: held by difference', 'Your people are strangers in belief and trade, yet each needs an entire system of others to live. Like the organs of a body, they are one because they do different things.'];
+  }
+
+  function render(changed) {
+    var s = state(), st = STAGES[s.g];
+    if (s.g === 0) stopped = false;
+    $('growv').textContent = st.n + ' (in this model)';
+    $('pacev').textContent = PACE[String(s.p)];
+    var b = $('assoc');
+    b.disabled = s.g < 2;
+    b.setAttribute('aria-pressed', String(s.a));
+    b.textContent = s.g < 2 ? 'Occupational associations: too few trades yet' : (s.a ? 'Occupational associations: present' : 'Occupational associations: absent');
+    $('stop').disabled = s.g === 0;
+    $('stop').setAttribute('aria-pressed', String(stopped));
+    $('stop').textContent = stopped ? 'The farmers return to work' : 'The farmers stop work';
+
+    var adrift = s.risk > 25 ? Math.round((s.risk - 25) / 75 * 16) : 0;
+    var html = '', present = {};
+    for (var i = 0; i < 32; i++) {
+      var j = st.mix[i % st.mix.length];
+      present[j] = true;
+      var off = (i * 7) % 32 < adrift;
+      var hungry = stopped && j !== 'farm';
+      html += '<div class="p ' + (off ? 'adrift' : j) + (hungry ? ' hungry' : '') + '">' + JOBS[j][0] + '</div>';
+    }
+    $('people').innerHTML = html;
+    var names = Object.keys(present).map(function (k) { return JOBS[k][0] + ': ' + JOBS[k][1]; }).join('; ');
+    $('key').textContent = names + '.' + (adrift ? ' Dashed blocks: people adrift, without clear norms.' : '') + (stopped ? ' Red base: cannot feed themselves.' : '');
+
+    var word = function (v) { return v >= 70 ? 'strong' : v >= 40 ? 'moderate' : 'thin'; };
+    $('mv').textContent = word(st.mech); $('mb').style.width = st.mech + '%';
+    $('ov').textContent = word(st.org); $('ob').style.width = st.org + '%';
+    $('cv').textContent = word(st.con); $('cb').style.width = st.con + '%';
+    $('av').textContent = s.risk > 55 ? 'acute' : s.risk > 25 ? 'present' : 'low';
+    $('ab').style.width = s.risk + '%';
+    var law = s.g <= 1 ? 'Law here is mainly <b>repressive</b>: it punishes, to reaffirm the shared belief that was violated.' : s.g === 2 ? 'Law here is <b>mixed</b>: some punishment on behalf of everyone, and more settling of harms between parties.' : 'Law here is mainly <b>restitutive</b>: it compensates, adjudicates, and puts arrangements back.';
+    $('law').innerHTML = law;
+
+    var h = headline(s), out = '<h3>' + h[0] + '</h3>';
+    var diff = '';
+    if (prev && changed === 'grow' && prev.g !== s.g) diff = s.g > prev.g ? 'You let the society grow and specialise: likeness binds less, mutual need binds more, and the shared conscience thins. ' : 'You made the society smaller and more alike: the shared conscience thickens and people need each other\u2019s specialities less. ';
+    if (prev && changed === 'pace' && prev.p !== s.p) diff = s.speed === 2 ? 'You set off rapid change. Its direction matters less than its speed. ' : 'You slowed the pace of change, giving the norms time to hold. ';
+    if (changed === 'assoc') diff = s.a ? 'You founded occupational associations. ' : 'You dissolved the occupational associations. ';
+    out += '<p>' + diff + h[1] + '</p>';
+    if (offence) {
+      var o = s.g <= 1 ? 'An offender has broken with the common way. The act threatens the whole, so the answer is severe punishment that declares on behalf of everyone: this is not who we are.' : s.g === 2 ? 'An offender comes before the court. Part of the answer is punishment in the name of shared belief, and part is making good the harm done.' : 'An offender has disrupted an arrangement others depend on. This is treated less as an assault on identity than as a break in function: the court compensates the injured, settles the dispute, and gets the work going again.';
+      out += '<p class="event">' + o + '</p>';
+    }
+    if (stopped) {
+      var f = s.g >= 3 ? 'The farmers have stopped. The surgeon cannot grow her own food, and no one else here can do it for her. The harm runs through the whole body, which shows how tightly difference had bound them.' : 'The farmers have stopped. Some others feel it at once, though many households are still close to the land and alike in their skills. Dependence is real but not yet total.';
+      out += '<p class="event">' + f + '</p>';
+    }
+    $('read').innerHTML = out;
+    prev = s;
+  }
+
+  function reset() {
+    $('grow').value = 0; $('pace').value = 0;
+    assoc = false; stopped = false; offence = false; prev = null;
+    render('');
+  }
+
+  $('grow').addEventListener('input', function () { first(); render('grow'); });
+  $('pace').addEventListener('input', function () { first(); render('pace'); });
+  $('assoc').addEventListener('click', function () { first(); assoc = !assoc; render('assoc'); });
+  $('offend').addEventListener('click', function () { first(); offence = true; render('offend'); });
+  $('stop').addEventListener('click', function () { first(); stopped = !stopped; render('stop'); });
+  $('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

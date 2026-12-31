@@ -1,0 +1,185 @@
+<!--
+  Built from: 03_Development/week-12/lesson-12-01.html (Crime, Deviance, and Social Order)
+  Grounding (concept, term or number -> lesson PART):
+    acts that provoke the collective moral response; punishment reaffirms values; lesser breaches
+      treated as serious when grave ones grow rare -> PART 1
+    deviance, crime, social control (formal and informal: gossip, ostracism), strain -> PART 2
+    boundary maintenance; social change (today's heretics are sometimes tomorrow's saints);
+      no claim that any particular crime is good -> PART 3
+    culturally approved goal (material success), approved means (education, career, hard work),
+      unequal availability, two questions, conformity, ritualism, innovation, retreatism,
+      rebellion -> PART 4
+    selling counterfeit goods as an example of innovation -> PART 5
+    table manners as a small breach -> PART 5
+  The town, the four stages and every percentage are toy values of this model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Goals and Means</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#1a2340;font-size:16px;line-height:1.5}
+.optima-widget{background:#F4F9FC;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:18px 20px;max-width:960px;margin:0 auto}
+.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:6px}
+.setup{font-size:17px;color:#0E1C42;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.panel{background:#fff;border:1px solid #D0D9E8;border-radius:8px;padding:12px 14px}
+.lbl{font-size:13px;color:#1B6A94;margin-bottom:6px}
+.scene{margin:0 0 10px;color:#0E1C42;font-size:17px}
+.ask{font-size:15px;color:#0E1C42;margin:8px 0 4px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button,.go,.rebel{font:inherit;font-size:15px;background:#fff;border:1.5px solid #9AA8C4;border-radius:7px;padding:8px;cursor:pointer;color:#1a2340}
+.seg button[aria-pressed=true],.rebel[aria-pressed=true]{background:#0E1C42;border-color:#0E1C42;color:#fff}
+.rebel{display:block;width:100%;margin-top:10px}
+.rebel:disabled{opacity:.5;cursor:default}
+.go{display:block;width:100%;margin-top:10px;background:#FDF6E6;border-color:#C7922C;font-weight:600}
+.go:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
+.tbl{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px;font-size:14px}
+.tbl .h{font-size:12px;color:#4a5a78;align-self:center;text-align:center;line-height:1.3}
+.cell{border:2px solid #D0D9E8;border-radius:6px;padding:8px 4px;text-align:center;min-height:42px}
+.cell.on{background:#0E1C42;border-color:#C7922C;color:#fff;font-weight:600}
+.reb{grid-column:2/4}
+.meter{margin-top:9px}
+.mh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar{height:11px;background:#EEF1F8;border-radius:6px;overflow:hidden;margin-top:3px}
+.bar div{height:100%;background:#2196D0;transition:width .35s}
+.read{background:#fff;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:12px 16px;margin-top:12px;min-height:150px}
+.read h3{margin:0 0 6px;font-size:18px;color:#0E1C42}
+.read p{margin:0 0 6px}
+.trail{font-size:14px;color:#4a5a78;border-top:1px solid #EEF1F8;padding-top:6px}
+.widget-reset{background:#fff;border:1px solid #C7922C;color:#7a5a12;border-radius:6px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px}
+@media(max-width:700px){.optima-widget{padding:14px 12px}.cols{grid-template-columns:1fr}.tbl{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9879; SIMULATION &middot; GOALS AND MEANS</div>
+  <p class="setup">You live in a model town that prizes one goal, material success: a house and a shop of your own. Its approved means are schooling, a career and hard work. At each stage of your life, answer two questions.</p>
+  <div class="cols">
+    <div class="panel">
+      <div class="lbl" id="step"></div>
+      <p class="scene" id="scene"></p>
+      <div id="controls">
+        <div class="ask" id="q1">Do you still accept the goal?</div>
+        <div class="seg" role="group" aria-labelledby="q1"><button type="button" data-k="goal" data-v="1">Accept it</button><button type="button" data-k="goal" data-v="0">Reject it</button></div>
+        <div class="ask" id="q2">Do you still use the approved means?</div>
+        <div class="seg" role="group" aria-labelledby="q2"><button type="button" data-k="means" data-v="1">Use them</button><button type="button" data-k="means" data-v="0">Reject them</button></div>
+        <button type="button" class="rebel" id="rebel">Also work to replace both with new values</button>
+        <button type="button" class="go" id="go">Live this stage</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="lbl">Your adaptation</div>
+      <div class="tbl">
+        <div></div><div class="h">Accepts the goal</div><div class="h">Rejects the goal</div>
+        <div class="h">Accepts<br>means</div><div class="cell" id="c-Conformity">Conformity</div><div class="cell" id="c-Ritualism">Ritualism</div>
+        <div class="h">Rejects<br>means</div><div class="cell" id="c-Innovation">Innovation</div><div class="cell" id="c-Retreatism">Retreatism</div>
+        <div></div><div class="cell reb" id="c-Rebellion">Rebellion: replaces both</div>
+      </div>
+      <div class="meter"><div class="mh"><span>Approved means open to you</span><b id="v0"></b></div><div class="bar"><div id="b0"></div></div></div>
+      <div class="meter"><div class="mh"><span>Strain: goal held, means blocked</span><b id="v1"></b></div><div class="bar"><div id="b1"></div></div></div>
+      <div class="meter"><div class="mh"><span>Your progress toward the goal</span><b id="v2"></b></div><div class="bar"><div id="b2"></div></div></div>
+      <div class="meter"><div class="mh"><span>Town&rsquo;s shared sense of its limits</span><b id="v3"></b></div><div class="bar"><div id="b3"></div></div></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite"><h3 id="rh"></h3><p id="rb"></p><div class="trail" id="trail"></div></div>
+  <button type="button" class="widget-reset">Reset</button>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var sent=false,S;
+var STAGES=[
+ {open:80,t:'You are young. A place at school and steady work are within your reach.'},
+ {open:40,t:'School fees rise beyond your family. Others still attend. You can find only scattered work.'},
+ {open:15,t:'The workshop that employed you closes. Hard work now leads almost nowhere for you, while the town still admires those with houses and shops.'},
+ {open:60,t:'A new works opens and takes on people without schooling. A road is open again, though not the one you first imagined.'}
+];
+function name(){
+ if(S.goal===null||S.means===null)return null;
+ if(S.reb)return 'Rebellion';
+ if(S.goal&&S.means)return 'Conformity';
+ if(!S.goal&&S.means)return 'Ritualism';
+ if(S.goal&&!S.means)return 'Innovation';
+ return 'Retreatism';
+}
+function reset(){S={i:0,goal:null,means:null,reb:false,prog:0,lim:50,hist:[],h:null,b:null};render();}
+function mark(){if(!sent){sent=true;try{parent.postMessage({oblImmersive:true},'*');}catch(e){}}}
+function live(){
+ mark();
+ var a=name(),o=STAGES[S.i].open,h,b;
+ var prior=S.hist.filter(function(x){return x===a;}).length;
+ if(a==='Conformity'){
+  S.prog+=Math.round(o/3);
+  h='Conformity: the town takes no notice';
+  b=o>=50?'You want what the town wants and get there the way it approves. The means are open enough to carry you.':'You keep to the approved road although it now carries you only a little way. The strain is real, and you absorb it.';
+ } else if(a==='Ritualism'){
+  h='Ritualism: you go through the motions';
+  b='You have given up on the house and the shop but keep the routine of work for its own sake. Nothing you do is a crime, so the town has little to answer, yet on Merton\u2019s account this is still an adaptation to strain.';
+ } else if(a==='Innovation'){
+  S.prog+=prior?5:30;S.lim+=18;
+  h=prior?'Innovation again: the town acts':'Innovation: you sell counterfeit goods';
+  b=(prior?'You are caught a second time, and formal control takes most of what you gained. ':'You keep the goal and drop the approved means. Money comes quickly, and then the town condemns it as a crime. ')+'The shared outrage and punishment reaffirm the value you broke: Durkheim calls this function boundary maintenance. It is a claim about crime across a whole society, not a defence of what you did.';
+ } else if(a==='Retreatism'){
+  S.lim+=7;
+  h='Retreatism: you drop out of the pursuit';
+  b='You give up both the goal and the means. No court is involved. Informal control arrives instead: gossip and distance, which remind everyone else what the town expects.';
+ } else {
+  S.lim+=13;
+  h=prior?'Rebellion again: your case is now argued over':'Rebellion: you propose other values';
+  b=prior?'The town condemns you, but some neighbours now repeat your argument. Durkheim\u2019s second function is social change: today\u2019s heretics are sometimes tomorrow\u2019s saints. Sometimes, not always.':'You reject the whole framework and try to replace it: a shared workshop, with worth measured by what one gives. The town objects, and in objecting states more clearly what it holds.';
+ }
+ S.hist.push(a);S.i++;
+ if(S.i===3&&S.hist.every(function(x){return x==='Conformity';})){S.lim+=10;b+=' Serious breaches have become so rare that the town now scolds a neighbour for poor table manners. Durkheim predicts this: sensitivity rises as grave offences grow scarce.';}
+ S.prog=Math.min(100,S.prog);S.lim=Math.min(100,S.lim);
+ S.h=h;S.b=b;
+ if(S.i===4)finish();
+ S.goal=null;S.means=null;S.reb=false;
+ render();
+ var f=document.querySelector(S.i<4?'.seg button':'.widget-reset');f.focus({preventScroll:true});
+}
+function finish(){
+ var H=S.hist,last=H[3],n={};H.forEach(function(x){n[x]=(n[x]||0)+1;});
+ var h,t;
+ if(n.Conformity===4){h='Where it ends: a conforming life in a watchful town';t='You never deviated. The town still found something to condemn, because a society entirely without crime is, on Durkheim\u2019s account, impossible: smaller breaches take the place of grave ones.';}
+ else if(n.Rebellion>=2){h='Where it ends: the rebel';t='You spent much of your life trying to replace the framework. Whether the town one day calls your values normal is not settled, but on Durkheim\u2019s account challengers like you play a part in how a community learns.';}
+ else if(last==='Conformity'){h='Where it ends: you return to conformity';t='Your adaptation moved as your circumstances did. Merton\u2019s five names describe responses to strain, not fixed kinds of person.';}
+ else if(last==='Innovation'){h='Where it ends: the innovator';t='You still want what the town wants. What separates you from your neighbours is the means you are willing to use.';}
+ else if(last==='Ritualism'){h='Where it ends: the ritualist';t='Outwardly you are a model citizen. The goal that the routine once served is gone.';}
+ else if(last==='Retreatism'){h='Where it ends: the retreatist';t='You stand outside both the goal and the means.';}
+ else {h='Where it ends: a late rebellion';t='You end by trying to replace the goal and the means together.';}
+ S.h=h;S.b=S.b+' '+t;
+}
+function set(i,txt,p){$('v'+i).textContent=txt;$('b'+i).style.width=p+'%';}
+function render(){
+ var over=S.i>=4,a=name();
+ var shown=a||(S.goal===null&&S.means===null?S.hist[S.hist.length-1]:null);
+ ['Conformity','Ritualism','Innovation','Retreatism','Rebellion'].forEach(function(k){$('c-'+k).classList.toggle('on',k===shown);});
+ $('step').textContent=over?'Outcome':'Stage '+(S.i+1)+' of 4';
+ $('scene').textContent=over?'Your life in this town is told. Reset and answer the two questions differently.':STAGES[S.i].t;
+ $('controls').style.display=over?'none':'';
+ [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',S[b.dataset.k]!==null&&+S[b.dataset.k]===+b.dataset.v);});
+ var rb=$('rebel');rb.disabled=!(S.goal===0&&S.means===0);rb.setAttribute('aria-pressed',S.reb);
+ $('go').disabled=!a;
+ var o=STAGES[Math.min(S.i,3)].open;
+ var holds=S.goal===null?(S.hist.length?!/Ritualism|Retreatism|Rebellion/.test(S.hist[S.hist.length-1]):true):!!S.goal;
+ var strain=holds?100-o:10;
+ set(0,o+'%',o);set(1,strain>=60?'high':strain>=40?'rising':'low',strain);
+ set(2,S.prog+'%',S.prog);set(3,S.lim>=80?'very sharp':S.lim>=65?'sharp':'settled',S.lim);
+ $('rh').textContent=S.h||'Two questions, asked separately';
+ $('rb').textContent=S.b||'Merton separates what someone wants from how they are willing to get it. Answer both, then live the stage and see how the town responds.';
+ $('trail').textContent=S.hist.length?'Your path: '+S.hist.join(' \u2192 '):'Your path will be listed here.';
+}
+[].forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){mark();S[b.dataset.k]=+b.dataset.v;if(!(S.goal===0&&S.means===0))S.reb=false;render();};});
+$('rebel').onclick=function(){mark();S.reb=!S.reb;render();};
+$('go').onclick=live;
+document.querySelector('.widget-reset').onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w11-lesson1-division-of-labor-durkheim-and-adam-smith.html",
+   "week": 11,
+   "lesson": 1,
+   "title": "Division of Labor: Durkheim and Adam Smith",
+   "folder": "Week 11/Lesson 1",
+   "heading": "Week 11 · Lesson 11.01",
+   "activities": [
+    {
+     "name": "Lesson 11.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Division of Labor: Durkheim and Adam Smith"
+      },
+      {
+       "type": "moment",
+       "text": "Can the very same process that makes a society rich also make it fall apart?"
+      },
+      {
+       "type": "moment",
+       "text": "In the closing passage, Smith traces the \"accommodation of the most common artificer or day-labourer\" back through shepherds, wool-combers, dyers, miners, ship-builders, and glass-makers. What is he trying to prove by making the chain this long, and does the length of the chain change what he is arguing?"
+      },
+      {
+       "type": "moment",
+       "text": "Smith's analysis of the division of labor takes the individual worker primarily as a unit of productive capacity, not as a person with a full human life. What does Durkheim's analysis of the division of labor add to Smith's that Smith's economics cannot see?"
+      },
+      {
+       "type": "picture",
+       "img": "w11-pin-makers-plate.jpg",
+       "label": "Pin-making as a sequence of separate operations, each tended by a different",
+       "credit": "Goussier and Defehrt, plate for the Encyclopédie , 1762. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w11-lesson2-social-class-marx-and-weber-compared.html",
+   "week": 11,
+   "lesson": 2,
+   "title": "Social Class: Marx and Weber Compared",
+   "folder": "Week 11/Lesson 2",
+   "heading": "Week 11 · Lesson 11.02",
+   "activities": [
+    {
+     "name": "Lesson 11.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Social Class: Marx and Weber Compared"
+      },
+      {
+       "type": "moment",
+       "text": "Where Do You Fit?"
+      },
+      {
+       "type": "picture",
+       "img": "w11-bradley-martin-ball.jpg",
+       "label": "Status is honor displayed and claimed",
+       "caption": "Status is honor displayed and claimed: leaders of the opening dance at a costume ball for New York’s wealthy, 1897.",
+       "credit": "Carl Kleinschmidt, 1897. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w11-riis-bandits-roost.jpg",
+       "label": "Class as market situation",
+       "caption": "Class as market situation: the conditions of life that follow from a person’s chances in the market, here a tenement court in New York, 1888.",
+       "credit": "Jacob A. Riis, 1888. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

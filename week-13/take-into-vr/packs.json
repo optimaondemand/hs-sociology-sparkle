@@ -1,0 +1,86 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w13-lesson1-urbanization-and-modern-society.html",
+   "week": 13,
+   "lesson": 1,
+   "title": "Urbanization and Modern Society",
+   "folder": "Week 13/Lesson 1",
+   "heading": "Week 13 · Lesson 13.01",
+   "activities": [
+    {
+     "name": "Lesson 13.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Urbanization and Modern Society"
+      },
+      {
+       "type": "moment",
+       "text": "Does living among strangers change the kind of mind you have?"
+      },
+      {
+       "type": "picture",
+       "img": "w13-booth-poverty-map-ne-sheet-1889.jpg",
+       "label": "The city sorted into districts of different social character, street by street:",
+       "credit": "Charles Booth, 1889. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w13-potsdamer-platz-1903.jpg",
+       "label": "Objective culture made visible",
+       "caption": "Objective culture made visible: tram lines, timetables, advertising, hotels, and street lighting, all built by no single person and larger than any one passer-by can absorb.",
+       "credit": "Unknown photographer, c. 1900. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w13-lesson2-technology-and-social-relationships.html",
+   "week": 13,
+   "lesson": 2,
+   "title": "Technology and Social Relationships",
+   "folder": "Week 13/Lesson 2",
+   "heading": "Week 13 · Lesson 13.02",
+   "activities": [
+    {
+     "name": "Lesson 13.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Technology and Social Relationships"
+      },
+      {
+       "type": "moment",
+       "text": "Can a person be surrounded by connection and still be alone?"
+      },
+      {
+       "type": "picture",
+       "img": "w13-telephone-operators-switchboard.jpg",
+       "label": "Telephone operators at a switchboard, about 1914 to 1917",
+       "caption": "Telephone operators at a switchboard, about 1914 to 1917: voices joined across distance by equipment and intermediaries, with no faces in view.",
+       "credit": "Harris & Ewing, 1914–1917. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w13-daumier-third-class-carriage.jpg",
+       "label": "A railway carriage",
+       "caption": "A railway carriage: strangers in view of one another for a long stretch, each looking away.",
+       "credit": "Honoré Daumier, 1856–1858. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

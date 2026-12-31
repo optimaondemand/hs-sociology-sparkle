@@ -1,0 +1,206 @@
+<!--
+  Sociology Honors, immersive simulation, Week 8.
+  Built from: 03_Development/week-08/lesson-08-01.html
+
+  Grounding (term or claim : lesson PART)
+    intermediate institutions: family, church, guild, local community, voluntary association : PART 1
+    subsidiarity: functions performed by the smallest competent unit : PART 1
+    alienation; anxious and lonely people seeking community in the wrong places : PART 1
+    state's proper functions: defense, law enforcement, regulation of commerce, public goods : PART 2
+    meaning, identity, belonging require a small social scale : PART 2
+    when intermediate institutions weaken the state expands, often compassionately, in
+      bureaucratic form; a state that provides everything tends to require everything : PART 2
+    at best an impersonal welfare state, at worst mass movements : PART 2
+    state's proper function; association at work; state filling a vacuum;
+      library children's programs, grief counseling and friendship meetups, playground,
+      food aid : PART 3
+    freedom requires community (Nisbet); Hobbes and Locke: freedom from constraint : PART 4
+  The town, its years and its scores are a model invented for the simulation.
+  No quotation from any thinker is used.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Run the Town</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; font-size: 16px; }
+  .optima-widget { background: #EEF1F8; border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
+  .widget-kicker { font-size:12px; color: #1B6A94; letter-spacing: .4px; margin-bottom: 8px; }
+  .setup { font-size: 17px; color: #0E1C42; line-height: 1.5; margin: 0 0 12px; }
+  .cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  .when { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 14px; color: #1B6A94; margin-bottom: 6px; }
+  .years { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-bottom: 10px; }
+  .years span { height: 7px; background: #E3E8F2; border-radius: 3px; }
+  .years span.on { background: #2196D0; }
+  .scene { font-size: 16px; line-height: 1.55; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button.opt { font-size: 16px; text-align: left; background: #fff; color: #0E1C42; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 8px 12px; line-height: 1.35; }
+  button.opt:hover:not(:disabled) { border-color: #2196D0; background: #F4F9FC; }
+  button.opt:disabled { cursor: default; color: #6b7a99; background: #EEF1F8; border-style: dashed; }
+  .log { margin: 10px 0 0; padding: 0; list-style: none; }
+  .log li { font-size: 14px; line-height: 1.4; border-top: 1px solid #EEF1F8; padding: 4px 0; }
+  .public { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pub { background: #0E1C42; color: #fff; border-radius: 7px; padding: 8px 10px; font-size: 15px; line-height: 1.35; }
+  .pub small { display: block; font-size: 13px; color: #55C8E8; }
+  .blocks { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; min-height: 12px; }
+  .blocks i { width: 12px; height: 12px; border-radius: 2px; background: #55C8E8; }
+  .blocks i.took { background: #C7922C; }
+  .label { font-size: 13px; color: #4a5a78; margin: 10px 0 5px; }
+  .mids { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+  .mid { border: 2px solid #C7922C; background: #FDF3E3; border-radius: 7px; padding: 7px 5px; text-align: center; font-size: 14px; line-height: 1.3; }
+  .mid.thin { border-style: dashed; }
+  .mid.quiet { border: 2px dashed #8A1F16; background: #fff; }
+  .mid.quiet em { color: #8A1F16; }
+  .mid em { display: block; font-style: normal; font-size: 13px; color: #4a5a78; }
+  .pips { display: flex; justify-content: center; gap: 3px; margin: 5px 0 2px; }
+  .pips i { width: 9px; height: 16px; border-radius: 2px; background: #E3E8F2; }
+  .pips i.on { background: #0E1C42; }
+  .people { display: grid; grid-template-columns: repeat(15, minmax(0,1fr)); gap: 3px; }
+  .people i { aspect-ratio: 1; max-height: 22px; border-radius: 50%; border: 2px solid #8894ad; background: #fff; }
+  .people i.on { background: #2196D0; border-color: #2196D0; }
+  .read { background: #fff; border: 1px solid #D0D9E8; border-top: 4px solid #C7922C; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  .read-l { font-size: 12px; color: #8a6418; margin-bottom: 4px; }
+  .read-t { font-size: 18px; color: #0E1C42; margin-bottom: 4px; }
+  .read-b { font-size: 16px; line-height: 1.55; }
+  .widget-reset { font-size: 14px; background: #fff; border: 1px solid #C7922C; color: #7d5a14; border-radius: 6px; padding: 7px 14px; margin-top: 10px; }
+  @media (max-width: 700px) { body { padding: 8px; } .optima-widget { padding: 12px 10px; } .cols { grid-template-columns: minmax(0,1fr); } .panel { padding: 10px; } .mid { font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; TRY IT &middot; WHO DOES WHAT</div>
+  <p class="setup">You chair the planning committee of a model town. Each year brings a need, and you decide which body answers it. What you hand to one body, the others do not do.</p>
+  <div class="cols">
+    <div class="panel">
+      <div class="when"><span id="where"></span><span id="unmet"></span></div>
+      <div class="years" id="years" aria-hidden="true"></div>
+      <p class="scene" id="scene"></p>
+      <div class="opts" id="opts"></div>
+      <ul class="log" id="log"></ul>
+    </div>
+    <div class="panel">
+      <div class="public">
+        <div class="pub">Central state<small id="cs"></small><div class="blocks" id="cb"></div></div>
+        <div class="pub">Town council<small id="ts"></small><div class="blocks" id="tb"></div></div>
+      </div>
+      <div class="label">Blue: its own proper work. Gold: work a smaller body could have done.</div>
+      <div class="label">Intermediate institutions, between the person and the state</div>
+      <div class="mids" id="mids"></div>
+      <div class="label" id="plabel"></div>
+      <div class="people" id="people" role="img"></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite">
+    <div class="read-l">WHAT CHANGED, AND WHY</div>
+    <div class="read-t" id="rt"></div>
+    <div class="read-b" id="rb"></div>
+    <button type="button" class="widget-reset" id="reset">Reset</button>
+  </div>
+</div>
+<script>
+(function () {
+  var BODIES = [['fam', 'Family'], ['nb', 'Neighborhood association'], ['cg', 'Church or guild'], ['town', 'Town council'], ['state', 'Central state']];
+  var MID = ['fam', 'nb', 'cg'];
+  /* small: the intermediate bodies able to do it. proper: larger bodies for which it is their own work. */
+  var NEEDS = [
+    { short: 'Grief', text: 'A hard winter has left many households grieving. They need people who will sit with them.', small: ['fam', 'nb', 'cg'], proper: [], why: 'Comfort depends on being known by specific other people.' },
+    { short: 'Playground', text: 'The children have nowhere to play. Someone must raise the money and build a playground.', small: ['nb', 'cg'], proper: [], why: 'A project of this size is within reach of people who organize themselves.' },
+    { short: 'Defense', text: 'A foreign power is pressing on the frontier. A treaty must be negotiated and a force kept ready.', small: [], proper: ['state'], why: 'Defense and treaties cannot be managed at the scale of a household, a street or a town.' },
+    { short: 'Raising the young', text: 'The young need moral formation and a sense of who they are.', small: ['fam', 'cg'], proper: [], why: 'Identity and moral authority are formed at a scale a person can experience.' },
+    { short: 'Food aid', text: 'A works closes and several households cannot feed themselves.', small: ['nb', 'cg'], proper: [], why: 'Local groups can deliver food to people they know.' },
+    { short: 'Trade rules', text: 'Merchants from distant provinces dispute weights, debts and contracts. Commerce needs one set of rules, enforced.', small: [], proper: ['state'], why: 'Regulating commerce and enforcing law across provinces belongs to the state.' },
+    { short: 'Friendship', text: 'Many adults say they know nobody well enough to call on.', small: ['nb', 'cg'], proper: [], why: 'Belonging is a good the state supplies very poorly.' }
+  ];
+  var picks = [], told = false;
+  function $(id) { return document.getElementById(id); }
+  function nameOf(k) { return BODIES.filter(function (b) { return b[0] === k; })[0][1]; }
+  function first() { if (!told) { told = true; try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {} } }
+
+  function run() {
+    var s = { v: { fam: 3, nb: 3, cg: 3 }, state: [], town: [], unmet: 0, taken: 0, byState: 0, log: [], last: null };
+    picks.forEach(function (k, i) {
+      var n = NEEDS[i], r = { n: n, k: k, lost: [] };
+      if (n.small.indexOf(k) > -1) { r.type = 'own'; s.v[k] = Math.min(5, s.v[k] + 1); }
+      else if (n.proper.indexOf(k) > -1) { r.type = 'proper'; s[k].push(false); }
+      else if ((k === 'town' || k === 'state') && n.small.length) {
+        r.type = 'fill'; s[k].push(true); s.taken++; if (k === 'state') s.byState++;
+        n.small.forEach(function (m) { if (s.v[m] > 0) { s.v[m]--; r.lost.push(m); } });
+      } else { r.type = 'unmet'; s.unmet++; }
+      s.log.push(r); s.last = r;
+    });
+    return s;
+  }
+
+  function ending(s) {
+    var quiet = MID.filter(function (m) { return s.v[m] <= 1; }).length;
+    if (s.unmet >= 3) return ['Needs left standing', 'Several tasks went to bodies that could not carry them. Subsidiarity gives a function to the smallest competent unit, and the word competent matters: Nisbet does not argue that the state should do nothing, only that it should not do everything.'];
+    if (quiet >= 2 && s.unmet >= 1) return ['An empty middle and an unanswered need', 'The bodies between the person and the state have gone quiet and something is still wanting. Nisbet\'s account expects anxious, lonely people looking for belonging from anyone who offers it: at worst, a mass movement that promises what family, congregation and neighborhood once gave.'];
+    if (s.taken >= 3) return ['The state has filled the vacuum', (s.unmet ? 'Most needs are met' : 'The needs are met') + ', often with real compassion, by offices. ' + (s.byState >= 2 ? 'Much of it now runs from the center, and a state that provides everything tends to require everything in return. ' : 'Much of it runs through the town hall, in bureaucratic form. ') + 'On Nisbet\'s account this belonging is a poor substitute, and a person left with freedom from constraint but no membership is less free, not more. A follower of Hobbes or Locke would dispute that last step.'];
+    if (s.taken === 0 && s.unmet === 0) return ['The middle holds', 'Each need went to a body of fitting size, and the state did only what nothing smaller could. Family, association and congregation were used and grew. This is the setting in which Nisbet locates freedom: people with memberships and mutual obligations inside which choices can be made.'];
+    return ['A town partly thinned', 'Some needs stayed with bodies close to the people and some passed to an office or went unmet. Each function moved upward leaves the groups that used to perform it with less to do, and the loss shows in how many townspeople belong somewhere.'];
+  }
+
+  function step(r) {
+    if (r.type === 'own') return ['The ' + nameOf(r.k).toLowerCase() + ' takes it on', r.n.why + ' The work gives members something to do for one another, and the body grows stronger.'];
+    if (r.type === 'proper') return ['The ' + nameOf(r.k).toLowerCase() + ' does its own work', r.n.why + ' No smaller body loses anything.'];
+    if (r.type === 'fill') return ['The ' + nameOf(r.k).toLowerCase() + ' steps in', 'The need is met, in bureaucratic form. ' + (r.lost.length ? 'Those who could have done it have less reason to gather: ' + r.lost.map(function (m) { return nameOf(m).toLowerCase(); }).join(', ') + ' weaken.' : 'The bodies that once did this are already silent.')];
+    return ['The need goes unmet', 'The ' + nameOf(r.k).toLowerCase() + ' is the wrong scale for this task. ' + r.n.why];
+  }
+
+  function render() {
+    var i = picks.length, done = i >= NEEDS.length, s = run();
+    $('where').textContent = done ? 'Seven years have passed' : 'Year ' + (i + 1) + ' of 7: ' + NEEDS[i].short;
+    $('unmet').textContent = 'Needs unmet: ' + s.unmet;
+    var y = $('years'); y.innerHTML = '';
+    for (var j = 0; j < 7; j++) { var sp = document.createElement('span'); if (j < i) sp.className = 'on'; y.appendChild(sp); }
+    $('scene').textContent = done ? 'The record of your seven decisions:' : NEEDS[i].text;
+    var opts = $('opts'); opts.innerHTML = '';
+    if (!done) BODIES.forEach(function (bd) {
+      var k = bd[0], b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+      var quiet = MID.indexOf(k) > -1 && s.v[k] <= 1;
+      b.textContent = bd[1] + (quiet ? ' (gone quiet, cannot take this on)' : ''); b.disabled = quiet;
+      b.addEventListener('click', function () {
+        first(); picks.push(k); render();
+        var nx = $('opts').querySelector('button:not(:disabled)'); (nx || $('reset')).focus({ preventScroll: true });
+      });
+      opts.appendChild(b);
+    });
+    var log = $('log'); log.innerHTML = '';
+    if (done) s.log.forEach(function (r) { var li = document.createElement('li'); li.textContent = r.n.short + ': ' + nameOf(r.k) + (r.type === 'unmet' ? ' (unmet)' : r.type === 'fill' ? ' (filled from above)' : ''); log.appendChild(li); });
+
+    [['state', 'cs', 'cb'], ['town', 'ts', 'tb']].forEach(function (p) {
+      var list = s[p[0]];
+      $(p[1]).textContent = list.length + (list.length === 1 ? ' function' : ' functions') + ' taken on';
+      var box = $(p[2]); box.innerHTML = '';
+      list.forEach(function (took) { var q = document.createElement('i'); if (took) q.className = 'took'; box.appendChild(q); });
+    });
+    var mids = $('mids'); mids.innerHTML = '';
+    MID.forEach(function (m) {
+      var v = s.v[m], d = document.createElement('div');
+      var word = v <= 1 ? 'gone quiet' : v === 2 ? 'thinning' : v === 3 ? 'active' : 'thriving';
+      d.className = 'mid' + (v <= 1 ? ' quiet' : v === 2 ? ' thin' : '');
+      var pips = ''; for (var q = 0; q < 5; q++) pips += '<i' + (q < v ? ' class="on"' : '') + '></i>';
+      d.innerHTML = nameOf(m) + '<div class="pips">' + pips + '</div><em>' + word + '</em>';
+      mids.appendChild(d);
+    });
+    var sum = s.v.fam + s.v.nb + s.v.cg;
+    $('plabel').textContent = 'Townspeople who belong to some group (model): ' + sum + ' of 15';
+    var pp = $('people'); pp.innerHTML = '';
+    for (var p = 0; p < 15; p++) { var c = document.createElement('i'); if (p < sum) c.className = 'on'; pp.appendChild(c); }
+    pp.setAttribute('aria-label', sum + ' of 15 townspeople belong to a group');
+
+    var r = done ? ending(s) : s.last ? step(s.last) : ['A town with a working middle', 'Family, neighborhood association and church or guild stand between each person and the state. Subsidiarity asks of every function: what is the smallest unit competent to perform it?'];
+    $('rt').textContent = r[0]; $('rb').textContent = r[1];
+  }
+  $('reset').addEventListener('click', function () { first(); picks = []; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!--
+  Sociology (Florida 2108300) · Simulation · Week 17
+  Built from: 03_Development/week-17/lesson-17-01.html
+
+  Where each concept comes from:
+    PART 1     The sociological imagination (Mills, 1959): individual biography and social
+               history; three levels (biography, structure, history); "I cannot find steady
+               work"; a sector shedding jobs faster than one person's effort can offset; a shift
+               from manufacturing to services; Mills's test (one person: may be a personal
+               trouble; a large share at once, cause traced through structure to history: a
+               public issue, whatever it feels like from inside); a human necessity for
+               understanding one's situation and acting intelligently within it.
+    KEY TERMS  A trouble becomes a public issue when a significant portion of the population
+               experiences it and it is structurally produced; unemployment and loneliness as
+               the lesson's examples.
+    PART 3     To see the processes clearly, name them, and think about what can be done.
+    PART 5     Holding a private fact and a public structure in view at once (also the summary).
+
+  Invented for the scenario: Nadia, the town of 1,000, the causes found, the line for a
+  "large share" (the lesson gives no number; the student sets it) and the outcomes of acting.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Trouble or Issue</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#F4F9FC;color:#1a2340;font-size:16px}
+.optima-widget{max-width:1060px;margin:0 auto;background:#fff;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:16px 18px}
+.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:4px}
+.setup{margin:0 0 10px;line-height:1.45;color:#0E1C42;font-size:17px}
+button,input{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+fieldset{border:1px solid #D0D9E8;border-radius:7px;padding:2px 10px 8px;margin:0 0 6px;min-width:0}
+legend,.lab{color:#0E1C42;font-weight:600;font-size:16px;padding:0 4px}
+.row{display:grid;gap:6px}
+.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row button{font-size:16px;line-height:1.3;border:1.5px solid #D0D9E8;background:#fff;color:#0E1C42;border-radius:7px;padding:6px 9px;text-align:left}
+.row button:hover{border-color:#55C8E8}
+.row button[aria-pressed="true"]{background:#0E1C42;border-color:#0E1C42;color:#fff}
+input[type=range]{width:100%;accent-color:#2196D0;margin:4px 0 0;min-height:28px}
+.val{font-size:16px;color:#1a2340}
+.town{background:#EEF1F8;border-radius:8px;padding:10px 12px}
+.grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:6px 0}
+.grid i{display:block;height:17px;border-radius:6px 6px 2px 2px;background:#fff;border:1px solid #9aa8c4}
+.grid i.on{background:#0E1C42;border-color:#0E1C42}
+.grid i.me{background:#C7922C;border-color:#7d5a14}
+.key{font-size:13px;color:#4a5a78;line-height:1.35}
+.levels{display:grid;gap:5px;margin-top:8px}
+.lv{background:#fff;border-radius:6px;border-left:5px solid #2196D0;padding:5px 10px;line-height:1.35}
+.lv b{color:#0E1C42;font-weight:600}
+.lv.off{border-left-color:#D0D9E8;border-left-style:dashed;color:#4a5a78}
+.read{margin-top:10px;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:10px 14px}
+.read h2{font-size:19px;color:#0E1C42;margin:0 0 4px;font-weight:600}
+.read p{margin:0 0 4px;line-height:1.45}
+.widget-reset{margin-top:8px;background:#fff;border:1px solid #C7922C;color:#7d5a14;border-radius:6px;padding:6px 16px;font-size:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){body{padding:6px}.optima-widget{padding:12px 10px}.r2{grid-template-columns:minmax(0,1fr)}.grid{gap:2px}}
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#128269; SIMULATION &middot; TROUBLE OR ISSUE</div>
+  <p class="setup">You are Nadia’s neighbour in a town of 1,000 in this model. Nadia has a trouble. Change how many share it and what lies behind it, then decide how to read it.</p>
+  <div class="cols">
+    <div>
+      <fieldset><legend>Nadia’s trouble</legend><div class="row r2">
+        <button type="button" data-k="t" data-v="work">“I cannot find steady work.”</button>
+        <button type="button" data-k="t" data-v="alone">“I am lonely here.”</button></div></fieldset>
+      <fieldset><legend>How many share it</legend>
+        <label class="val" for="n" id="nOut"></label><input type="range" id="n" min="1" max="600" step="1">
+      </fieldset>
+      <fieldset><legend>Where you draw the line for a large share</legend>
+        <label class="val" for="line" id="lOut"></label><input type="range" id="line" min="20" max="400" step="10">
+      </fieldset>
+      <fieldset><legend>What you find behind it</legend><div class="row">
+        <button type="button" data-k="c" data-v="0">Reasons particular to each person</button>
+        <button type="button" data-k="c" data-v="1">A social arrangement they all sit inside</button>
+        <button type="button" data-k="c" data-v="2">That arrangement, and the history that produced it</button></div></fieldset>
+      <fieldset><legend>You advise Nadia to treat it as</legend><div class="row r2">
+        <button type="button" data-k="a" data-v="trouble">A personal trouble</button>
+        <button type="button" data-k="a" data-v="issue">A public issue</button></div></fieldset>
+    </div>
+    <div class="town">
+      <div class="lab">The town</div>
+      <div class="grid" id="grid" role="img"></div>
+      <div class="key">Each figure is 5 people. Gold: the five that include Nadia. Dark: others with the same trouble.</div>
+      <div class="levels" id="levels"></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite"><h2 id="rTitle"></h2><div id="rBody"></div></div>
+  <button type="button" class="widget-reset">Reset</button>
+</div>
+<script>
+(function(){
+var T={
+ work:{bio:'Nadia cannot find steady work.',
+  st:'The sector that employs much of the town is shedding jobs faster than any one person’s effort can offset.',
+  hi:'A shift from manufacturing to services, decades in the making, that no single worker chose.',
+  own:'Nadia rewrites applications, retrains and knocks on more doors.',
+  help:'Neighbours help with a lead, a lift or a reference.',
+  pub:'Residents take the question to those who shape the town’s economy: what work is coming, and who is trained for it.'},
+ alone:{bio:'Nadia is lonely here.',
+  st:'Working hours are set so that neighbours are rarely free at the same time, and the places they met have closed.',
+  hi:'A change over decades from work that kept neighbours on the same hours to work that scatters them, which nobody here chose.',
+  own:'Nadia joins things, invites people round and tries harder.',
+  help:'Neighbours call in and make room at the table.',
+  pub:'Residents take up the hours and the meeting places: what would let people be free together again.'}
+};
+var s;var touched=false;
+var grid=document.getElementById('grid'),nEl=document.getElementById('n'),lEl=document.getElementById('line');
+for(var i=0;i<200;i++)grid.appendChild(document.createElement('i'));
+
+function start(){s={t:'work',n:1,line:100,c:0,a:''};nEl.value=1;lEl.value=100;}
+
+function render(){
+  var t=T[s.t];
+  document.querySelectorAll('.row button').forEach(function(b){b.setAttribute('aria-pressed',String(String(s[b.dataset.k])===b.dataset.v));});
+  document.getElementById('nOut').textContent=(s.n===1?'Nadia alone: 1':s.n+' people, Nadia among them,')+' of 1,000';
+  document.getElementById('lOut').textContent=s.line+' of 1,000 or more. The test itself gives no number.';
+  var lit=Math.ceil(s.n/5);
+  Array.prototype.forEach.call(grid.children,function(c,i){c.className=i===0?'me':(i<lit?'on':'');});
+  grid.setAttribute('aria-label',s.n+' of 1,000 people share the trouble');
+  document.getElementById('levels').innerHTML=
+    '<div class="lv"><b>Biography.</b> '+t.bio+'</div>'+
+    '<div class="lv'+(s.c>=1?'':' off')+'"><b>Structure.</b> '+(s.c>=1?t.st:'No shared arrangement found.')+'</div>'+
+    '<div class="lv'+(s.c>=2?'':' off')+'"><b>History.</b> '+(s.c>=2?t.hi:'Not traced.')+'</div>';
+  read(t);
+}
+
+function read(t){
+  var big=s.n>=s.line,str=s.c>=1,title,p=[];
+  if(big&&str){
+    title='A public issue';
+    p.push(s.c===2?'A large share has it at once, and the cause runs back through structure to history. It has become a public issue, however private it still feels to Nadia.':'A large share has it and it is structurally produced, which makes it a public issue. You have not yet asked what moment in history produced the arrangement.');
+  }else if(big){
+    title='Widely shared, not yet shown to be a public issue';
+    p.push('Many people have the trouble at once, but you have found only separate reasons. Numbers alone do not meet the test: the cause has to be traced into the structure.');
+  }else if(str){
+    title='A structural cause, a small share';
+    p.push('An arrangement lies behind it, but it has reached '+s.n+' of 1,000, under the line you drew. On that line it still reads as a personal trouble. Raise the count, or move the line, and see the reading change.');
+  }else{
+    title='A personal trouble';
+    p.push(s.n===1?'It has happened to one person, for reasons of that person’s own situation. It may well be a personal trouble.':'A few people have it, each for separate reasons. It may well be a personal trouble.');
+  }
+  if(!s.a){
+    p.push('Choose how Nadia should read it to see what people then do.');
+  }else if(s.a==='trouble'){
+    p.push('<b>What people do:</b> '+t.own+' '+t.help);
+    if(big&&str)p.push('<b>What follows:</b> Nadia may get through, but the arrangement is untouched and others in the same position remain. Those who do not get through are apt to take it as their own failing.');
+    else if(str)p.push('<b>What follows:</b> Help close at hand reaches the few who need it. The arrangement behind them goes unexamined and can reach more.');
+    else if(big)p.push('<b>What follows:</b> Each person gets attention suited to their own case. If there is a common cause you have not yet found, it goes on working.');
+    else p.push('<b>What follows:</b> Effort and help are aimed where the cause is: in Nadia’s own circumstances.');
+  }else{
+    p.push('<b>What people do:</b> '+t.pub);
+    if(big&&str)p.push('<b>What follows:</b> The effort is aimed at the arrangement itself. It is slow and no outcome is assured, and Nadia still needs a neighbour meanwhile: the private fact and the public structure are both real.');
+    else if(str)p.push('<b>What follows:</b> You are pointing at a real arrangement early. With so few affected by your line, others may not yet see it as theirs.');
+    else p.push('<b>What follows:</b> There is no arrangement in view to change, so the campaign has nothing to take hold of, and the help Nadia’s own case calls for can be left undone.');
+  }
+  document.getElementById('rTitle').textContent=title;
+  document.getElementById('rBody').innerHTML=p.map(function(x){return '<p>'+x+'</p>';}).join('');
+}
+
+function first(){if(touched)return;touched=true;try{parent.postMessage({oblImmersive:true},'*');}catch(e){}}
+var root=document.querySelector('.optima-widget');
+root.addEventListener('input',function(e){
+  first();
+  if(e.target===nEl)s.n=+nEl.value;
+  if(e.target===lEl)s.line=+lEl.value;
+  render();
+});
+root.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  first();
+  if(b.classList.contains('widget-reset'))start();
+  else s[b.dataset.k]=b.dataset.k==='c'?+b.dataset.v:b.dataset.v;
+  render();
+});
+start();render();
+})();
+</script>
+</body>
+</html>

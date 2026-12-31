@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "module": "Sociology Honors",
+ "made": "2026-12-31",
+ "lessons": [
+  {
+   "page": "w4-lesson1-solidarity-what-holds-societies-together.html",
+   "heading": "Week 4 · Lesson 4.01",
+   "title": "Solidarity: What Holds Societies Together?",
+   "folder": "Week 4/Lesson 1",
+   "combined": {
+    "path": "Week 4/Lesson 1/Week 4 Lesson 4.01 - all cards.pdf",
+    "bytes": 1697074
+   },
+   "files": [
+    {
+     "path": "Week 4/Lesson 1/Cards/01 - Sign - Solidarity What Holds Societies Together.pdf",
+     "thumb": "thumbs/Week 4/Lesson 1/Cards/01 - Sign - Solidarity What Holds Societies Together.jpg",
+     "activity": "Lesson 4.01",
+     "label": "Solidarity: What Holds Societies Together?",
+     "bytes": 17729
+    },
+    {
+     "path": "Week 4/Lesson 1/Cards/02 - Moment 1 - Why does a city of three million strangers not f.pdf",
+     "thumb": "thumbs/Week 4/Lesson 1/Cards/02 - Moment 1 - Why does a city of three million strangers not f.jpg",
+     "activity": "Lesson 4.01",
+     "label": "Why does a city of three million strangers not fall apart?",
+     "bytes": 19415
+    },
+    {
+     "path": "Week 4/Lesson 1/Cards/03 - Punishment as a public event.pdf",
+     "thumb": "thumbs/Week 4/Lesson 1/Cards/03 - Punishment as a public event.jpg",
+     "activity": "Lesson 4.01",
+     "label": "Punishment as a public event",
+     "bytes": 813039
+    },
+    {
+     "path": "Week 4/Lesson 1/Cards/04 - A civil court.pdf",
+     "thumb": "thumbs/Week 4/Lesson 1/Cards/04 - A civil court.jpg",
+     "activity": "Lesson 4.01",
+     "label": "A civil court",
+     "bytes": 905066
+    }
+   ]
+  },
+  {
+   "page": "w4-lesson2-interaction-money-and-the-metropolitan-mind.html",
+   "heading": "Week 4 · Lesson 4.02",
+   "title": "Simmel: Interaction, Money, and the Metropolitan Mind",
+   "folder": "Week 4/Lesson 2",
+   "combined": {
+    "path": "Week 4/Lesson 2/Week 4 Lesson 4.02 - all cards.pdf",
+    "bytes": 1001409
+   },
+   "files": [
+    {
+     "path": "Week 4/Lesson 2/Cards/01 - Sign - Simmel Interaction, Money, and the Metropolitan Mind.pdf",
+     "thumb": "thumbs/Week 4/Lesson 2/Cards/01 - Sign - Simmel Interaction, Money, and the Metropolitan Mind.jpg",
+     "activity": "Lesson 4.02",
+     "label": "Simmel: Interaction, Money, and the Metropolitan Mind",
+     "bytes": 18847
+    },
+    {
+     "path": "Week 4/Lesson 2/Cards/02 - Moment 1 - What does a city do to the mind of the person li.pdf",
+     "thumb": "thumbs/Week 4/Lesson 2/Cards/02 - Moment 1 - What does a city do to the mind of the person li.jpg",
+     "activity": "Lesson 4.02",
+     "label": "What does a city do to the mind of the person living in it?",
+     "bytes": 19955
+    },
+    {
+     "path": "Week 4/Lesson 2/Cards/03 - Friedrichstrae, Berlin, about 1900.pdf",
+     "thumb": "thumbs/Week 4/Lesson 2/Cards/03 - Friedrichstrae, Berlin, about 1900.jpg",
+     "activity": "Lesson 4.02",
+     "label": "Friedrichstraße, Berlin, about 1900",
+     "bytes": 998738
+    }
+   ]
+  }
+ ]
+}

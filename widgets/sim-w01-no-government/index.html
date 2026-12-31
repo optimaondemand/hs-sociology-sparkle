@@ -1,0 +1,265 @@
+<!--
+    Built from: 03_Development/week-01/lesson-01-02.html
+    Grounding (concept or term : PART of the lesson)
+      State of Nature (thought experiment outside organised society and law) : PART 2
+      Social Contract (agreement to form a society and submit to common rules) : PART 2
+      Political animal; Aristotle needs no state of nature and no contract : PART 2
+      Aristotle: constituted for community; beast or god; nature of a thing is what it is when
+        fully developed; the city is where human capacities reach completion : PART 3
+      Hobbes: no law or government; solitary, poor, nasty, brutish, short (Leviathan XIII);
+        competitive; roughly equal in strength and cunning; no one is safe; universal war or
+        suspicion; sovereign frightens people into cooperation; remove that power and
+        civilization dissolves; war is compatible with long stretches without combat : PART 3
+      Locke: freedom under a law of reason (Second Treatise §6); rational, not naturally peaceful;
+        consent without surrendering all rights to a sovereign; government is a trust; threat to
+        life, liberty, property gives the right to dissolve it : PART 3
+      Rousseau: solitary, self-sufficient, content; few desires and the means to satisfy them; no
+        language, property or comparisons; agriculture, private property and settled society
+        introduce inequality, comparison and competition for status : PART 3
+      Head counts (1, 6, 40) are toy numbers of this simulation, labelled as a model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sociology &middot; A Place With No Government</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 10px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; }
+  .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 10px 16px; margin: 0 auto; max-width: 1080px; }
+  .widget-kicker { font-size:12px; color: #1B6A94; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .setup { font-size: 17px; color: #0E1C42; margin: 0 0 9px; line-height: 1.4; }
+  .top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .scene { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .status { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: #EEF1F8; border-radius: 4px; padding: 3px 8px; font-size: 16px; color: #0E1C42; }
+  .hall { border-radius: 6px; padding: 8px 10px; text-align: center; font-size: 16px; line-height: 1.4; }
+  .hall.none { border: 2px dashed #C5DCE5; color: #4a5a78; }
+  .hall.consent { border: 2px solid #2196D0; background: #E8F6FB; color: #0E1C42; }
+  .hall.sovereign { border: 2px solid #0E1C42; background: #0E1C42; color: #FFFFFF; }
+  .people { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: flex-start; min-height: 46px; }
+  .person { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: #4a5a78; width: 34px; }
+  .person i { width: 14px; height: 14px; border-radius: 50%; background: #2196D0; }
+  .person b { width: 24px; height: 18px; border-radius: 10px 10px 3px 3px; background: #2196D0; margin-top: 2px; }
+  .person.you i, .person.you b { background: #C7922C; }
+  .person.you { color: #0E1C42; font-weight: 600; }
+  .fields { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .field { border-radius: 4px; padding: 6px 10px; font-size: 16px; text-align: center; }
+  .field.open { background: #F4F9FC; border: 1px dashed #C5DCE5; color: #4a5a78; }
+  .field.fenced { background: #FDF3E3; border: 3px double #C7922C; color: #0E1C42; }
+  .controls { background: #0E1C42; border-radius: 8px; padding: 9px 12px; }
+  .grp { margin-bottom: 6px; }
+  .grp:last-child { margin-bottom: 0; }
+  .grp-l { color: #55C8E8; font-size: 13px; letter-spacing: 0.4px; margin-bottom: 3px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btns button { flex: 1 1 130px; background: #FFFFFF; color: #0E1C42; border: 2px solid #FFFFFF; border-radius: 6px; padding: 4px 6px; font-size: 16px; font-family: inherit; cursor: pointer; line-height: 1.2; min-height: 34px; }
+  .btns button[aria-pressed="true"] { background: #55C8E8; border-color: #55C8E8; }
+  .btns button:disabled { opacity: 0.4; cursor: default; }
+  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  .happened { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 7px 14px; font-size: 16px; line-height: 1.4; margin-bottom: 9px; }
+  .happened b { color: #0E1C42; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 8px 12px; }
+  .card.changed { border-color: #2196D0; box-shadow: inset 4px 0 0 #2196D0; }
+  .card h3 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.5px; color: #1B6A94; font-weight: 600; }
+  .card .head { font-size: 17px; color: #0E1C42; margin-bottom: 4px; font-weight: 600; line-height: 1.35; }
+  .card p { margin: 0; font-size: 16px; line-height: 1.4; }
+  .card .rests { margin-top: 5px; padding-top: 4px; border-top: 1px solid #EEF1F8; color: #4a5a78; }
+  .widget-reset { background: transparent; border: 1px solid #C7922C; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .widget-reset:hover { background: #FDF3E3; }
+  @media (max-width: 720px) {
+    body { padding: 8px; }
+    .optima-widget { padding: 12px; }
+    .top, .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; SIMULATION &middot; THE STATE OF NATURE</div>
+  <p class="setup">You wake in a place with no government and no law. Everyone you meet is roughly your equal in strength and cunning. Choose how you live and read what four accounts say follows.</p>
+
+  <div class="top">
+    <div class="scene" aria-label="Your surroundings">
+      <div class="status" id="status"></div>
+      <div class="hall none" id="hall"></div>
+      <div class="people" id="people"></div>
+      <div class="fields" id="fields"></div>
+    </div>
+    <div class="controls">
+      <div class="grp">
+        <div class="grp-l">WHO IS AROUND YOU</div>
+        <div class="btns">
+          <button data-k="company" data-v="0">Live apart</button>
+          <button data-k="company" data-v="1">A few neighbours</button>
+          <button data-k="company" data-v="2">A settled village</button>
+        </div>
+      </div>
+      <div class="grp">
+        <div class="grp-l">THE LAND</div>
+        <div class="btns">
+          <button data-k="land" data-v="0">Gather what you need</button>
+          <button data-k="land" data-v="1">Plant and fence a field</button>
+        </div>
+      </div>
+      <div class="grp">
+        <div class="grp-l">WHO RULES</div>
+        <div class="btns">
+          <button data-k="rule" data-v="none">No one</button>
+          <button data-k="rule" data-v="consent">Agree on rules, keep your rights</button>
+          <button data-k="rule" data-v="sovereign">Give one ruler all power</button>
+        </div>
+      </div>
+      <div class="grp">
+        <div class="grp-l">WHAT HAPPENS</div>
+        <div class="btns">
+          <button data-e="quiet">A season passes without a fight</button>
+          <button data-e="seize">The government takes what is yours</button>
+          <button data-e="dissolve">Dissolve the government</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="happened" id="happened" aria-live="polite"></div>
+
+  <div class="cards">
+    <div class="card" id="c-ari"><h3>ARISTOTLE &middot; POLITICS I.2</h3><div class="head"></div><p class="say"></p><p class="rests">Rests on: the nature of a thing is what that thing is when fully developed.</p></div>
+    <div class="card" id="c-hob"><h3>HOBBES &middot; LEVIATHAN XIII</h3><div class="head"></div><p class="say"></p><p class="rests">Rests on: people compete for the means to survive, and are equal enough that no one is safe.</p></div>
+    <div class="card" id="c-loc"><h3>LOCKE &middot; SECOND TREATISE &sect;6</h3><div class="head"></div><p class="say"></p><p class="rests">Rests on: people are not naturally peaceful, but they are naturally rational.</p></div>
+    <div class="card" id="c-rou"><h3>ROUSSEAU &middot; DISCOURSE ON INEQUALITY</h3><div class="head"></div><p class="say"></p><p class="rests">Rests on: natural man has few desires and the means to satisfy them. The trouble is made later.</p></div>
+  </div>
+
+  <button class="widget-reset" id="reset">Reset</button>
+</div>
+
+<script>
+(function () {
+  var start = { company: 0, land: 0, rule: 'none', seized: false, quiet: false, dissolved: false, moves: 0 };
+  var s, prev, sent = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function accounts(s) {
+    var alone = s.company === 0, village = s.company === 2, fenced = s.land === 1, r = s.rule;
+    var a, h, l, o;
+
+    if (alone) a = ['A life cut off from what you are', 'Humans are constituted for community. A person who can live alone must be either a beast or a god, so a solitary life is either less than human or more than human.'];
+    else if (r === 'none') a = [village ? 'Neighbours, not yet a city' : 'Company, not yet a city', 'You have others, which your nature calls for. The city, the condition in which human capacities reach their completion, is not here yet. He reaches this without any state of nature or contract.'];
+    else a = ['Your nature has somewhere to be completed', 'You now live in a political community. For him it is not a constraint added to your nature but the condition in which your capacities reach completion. He needs no contract to explain why you belong in it.'];
+
+    if (r === 'sovereign') h = ['Fear keeps the peace', 'One power is strong enough to frighten everyone into cooperation. Civilization is possible inside this cage. Remove the power and it dissolves.'];
+    else if (alone) h = [s.dissolved ? 'Back where you began' : 'No one is safe for long', 'Without law or government, life is solitary, poor, nasty, brutish, and short. You meet no neighbours today, but nothing protects you from the next person who comes, who is strong and clever enough to harm you.'];
+    else if (r === 'consent') h = ['Is this strong enough to frighten?', 'You agreed on rules and kept rights back. What matters on his account is whether some power can frighten people into cooperation. Agreement and good reasons do not by themselves end the suspicion.'];
+    else if (s.quiet) h = ['A quiet season is still war', 'Nobody fought. That changes nothing: war here means a standing condition in which violence is always possible and nobody can safely assume otherwise.'];
+    else h = [s.dissolved ? 'Civilization has dissolved' : 'War of suspicion', 'Each neighbour seeks power as a means of surviving, and each is roughly a match for you. No one can safely trust anyone.' + (fenced ? ' Your field is something another person may move to secure.' : '')];
+
+    if (r === 'none') {
+      if (s.dissolved) l = ['The people took back the trust', 'You are again in natural freedom, still under a law of reason. Rational people can consent to a new government.'];
+      else if (alone) l = ['Free, under a law of reason', 'No one governs you, yet you are not without law. Reason obliges, and every person can in principle recognize it.'];
+      else l = ['Freedom, with reasons to cooperate', 'This is not a war of all against all. You and your neighbours can see that your long-term interests are better served by cooperation than by conflict, so you can consent to form a government.'];
+    } else if (s.seized) l = ['The trust is broken', 'Government holds its power as a trust. By taking your property it has violated the terms, and the people have the right to dissolve it.'];
+    else if (r === 'consent') l = ['A government held in trust', 'You consented, and you did not surrender all your rights. The government stands as long as it keeps the terms of its trust: your life, liberty, and property.'];
+    else l = ['You gave up more than you needed to', 'He holds that rational people can form a government without surrendering all their rights to a sovereign. What power you hand over is still a trust, not a blank grant.'];
+
+    if (s.company < 2 && !fenced) {
+      if (alone) o = ['Solitary and content', 'You want little and can get it yourself. You do not need what others have, so you have no cause to attack. No property and no comparison: nothing here needs fixing.'];
+      else o = ['Company begins to matter', 'With no property and no settled society, little yet sets you against one another. His natural man, though, is solitary: the more you live by comparing, the further you are from him.'];
+    } else if (alone) o = ['A fence with no one to envy', 'You have begun agriculture and property, two of the inventions he names. Inequality and comparison need other people, and there are none beside you yet.'];
+    else if (fenced && village) o = ['Comparison has arrived', 'Agriculture, private property, and settled society are all here. With them come inequality, comparison, and an endless competition for status that makes people miserable.' + (r !== 'none' ? ' A government does not remove what brought them.' : '')];
+    else if (fenced) o = ['Property draws the first line', 'Mine and yours now differ. Inequality and comparison have something to work on, and vanity and envy can follow.'];
+    else o = ['Settled society takes hold', 'You live among many, all the time. Settled society is one of the changes that brings comparison and competition for status, even before any fence goes up.'];
+
+    return { ari: a, hob: h, loc: l, rou: o };
+  }
+
+  function render(msg) {
+    var acc = accounts(s);
+    ['ari', 'hob', 'loc', 'rou'].forEach(function (k) {
+      var c = $('c-' + k);
+      c.querySelector('.head').textContent = acc[k][0];
+      c.querySelector('.say').textContent = acc[k][1];
+      c.classList.toggle('changed', !!prev && prev[k][0] !== acc[k][0]);
+    });
+    prev = acc;
+
+    var n = [1, 6, 40][s.company];
+    $('status').innerHTML = '<span class="tag">In this model: ' + n + (n === 1 ? ' person' : ' people') + '</span><span class="tag">Moves made: ' + s.moves + '</span>';
+
+    var hall = $('hall');
+    hall.className = 'hall ' + s.rule;
+    hall.textContent = s.rule === 'none' ? 'No government, no law but what each carries' :
+      s.rule === 'consent' ? (s.seized ? 'Government by consent, now seizing property' : 'Government by consent: a social contract') :
+      (s.seized ? 'Sovereign with all power, now taking property' : 'Sovereign: all power in one hand');
+
+    var shown = [1, 6, 10][s.company], p = '<div class="person you"><i></i><b></b>You</div>';
+    for (var i = 1; i < shown; i++) p += '<div class="person" aria-label="Neighbour"><i></i><b></b></div>';
+    if (s.company > 0) p += '<div style="width:100%;text-align:center;font-size:16px;color:#4a5a78">' + (s.company === 1 ? 'In blue: your few neighbours' : 'In blue: your village neighbours') + '</div>';
+    $('people').innerHTML = p;
+
+    var f = s.land ? (s.seized ? '<div class="field open">Your field: taken</div>' : '<div class="field fenced">Your fenced field</div>') : '<div class="field open">Open land: you gather as you need</div>';
+    if (s.land && s.company > 0) f += '<div class="field fenced">' + (s.company === 1 ? 'A neighbour&rsquo;s field' : 'Many fenced fields') + '</div>';
+    $('fields').innerHTML = f;
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-k]'), function (b) {
+      var k = b.getAttribute('data-k'), v = b.getAttribute('data-v');
+      b.setAttribute('aria-pressed', String(String(s[k]) === v));
+      b.disabled = k === 'rule' && v !== 'none' && s.company === 0;
+    });
+    document.querySelector('[data-e="quiet"]').disabled = !(s.company > 0 && s.rule === 'none');
+    document.querySelector('[data-e="seize"]').disabled = s.rule === 'none' || s.seized;
+    document.querySelector('[data-e="dissolve"]').disabled = s.rule === 'none';
+
+    $('happened').innerHTML = msg;
+  }
+
+  function reset() {
+    s = JSON.parse(JSON.stringify(start));
+    prev = null;
+    render('<b>You are alone on open land.</b> Change who is around you, how you use the land, and who rules. Cards marked in blue are those whose verdict your last move changed. Ruling others needs others: find neighbours first.');
+  }
+
+  function first() {
+    if (sent) return;
+    sent = true;
+    try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {}
+  }
+
+  document.querySelector('.controls').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    var k = b.getAttribute('data-k'), ev = b.getAttribute('data-e'), msg;
+    if (k) {
+      var v = b.getAttribute('data-v');
+      if (k !== 'rule') v = +v;
+      if (s[k] === v) return;
+      first();
+      s[k] = v; s.quiet = false; s.moves++;
+      if (k === 'company') {
+        if (v === 0) { s.rule = 'none'; s.seized = false; msg = '<b>You go off to live by yourself.</b> Any government you shared stays behind with the others.'; }
+        else msg = v === 1 ? '<b>You fall in with a few neighbours.</b> Each could help you, and each could harm you.' : '<b>You settle in a village.</b> The same people are beside you day after day.';
+        s.dissolved = false;
+      } else if (k === 'land') {
+        s.seized = false;
+        msg = v ? '<b>You plant a field and fence it.</b> Something is now yours and not another&rsquo;s.' : '<b>You take down the fence.</b> You gather what you need and claim nothing further.';
+      } else {
+        s.seized = false;
+        if (v === 'none') { s.dissolved = false; msg = '<b>You return to having no ruler.</b> Law and government are gone.'; }
+        else if (v === 'consent') { s.dissolved = false; msg = '<b>You and the others agree on common rules.</b> This is a social contract in which each keeps some rights.'; }
+        else { s.dissolved = false; msg = '<b>You all hand your power to one ruler.</b> The ruler is strong enough to frighten anyone who breaks the peace.'; }
+      }
+    } else {
+      first(); s.moves++;
+      if (ev === 'quiet') { s.quiet = true; msg = '<b>A whole season passes and no one strikes anyone.</b> Each account reads that quiet differently.'; }
+      if (ev === 'seize') { s.seized = true; msg = '<b>Officers arrive and take what is yours' + (s.land ? ', your field included' : '') + '.</b> The government has turned on the property of those under it.'; }
+      if (ev === 'dissolve') { s.rule = 'none'; s.seized = false; s.quiet = false; s.dissolved = true; msg = '<b>The government is dissolved.</b> The same people remain, with no common power over them.'; }
+    }
+    render(msg);
+  });
+
+  $('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

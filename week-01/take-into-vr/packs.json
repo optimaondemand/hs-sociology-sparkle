@@ -1,0 +1,91 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w1-lesson1-what-is-sociology-the-birth-of-a-science.html",
+   "week": 1,
+   "lesson": 1,
+   "title": "What Is Sociology? The Birth of a Science",
+   "folder": "Week 1/Lesson 1",
+   "heading": "Week 1 · Lesson 1.01",
+   "activities": [
+    {
+     "name": "Lesson 1.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "What Is Sociology? The Birth of a Science"
+      },
+      {
+       "type": "moment",
+       "text": "Why did anyone need to invent a science of society?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle claims that the city is natural and that man is by nature a political animal. What does he mean by natural here? Is he making a claim about biology, about purpose, or about something else?"
+      },
+      {
+       "type": "moment",
+       "text": "What does Aristotle say happens to a person who lives outside a political community? What does that imply about what a political community provides?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle argues that the city is prior to the individual in a certain sense. In what sense? Do you find the argument persuasive?"
+      },
+      {
+       "type": "moment",
+       "text": "Two thousand years later, Hobbes will directly reject the claim that humans are naturally political. Based on this reading, what exactly would Hobbes need to argue against? What is the strongest version of Aristotle's position?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w1-lesson2-human-nature-before-sociology.html",
+   "week": 1,
+   "lesson": 2,
+   "title": "Human Nature Before Sociology: Aristotle, Hobbes, Locke, and Rousseau",
+   "folder": "Week 1/Lesson 2",
+   "heading": "Week 1 · Lesson 1.02",
+   "activities": [
+    {
+     "name": "Lesson 1.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Aristotle, Hobbes, Locke, and Rousseau"
+      },
+      {
+       "type": "moment",
+       "text": "Is community what completes us, or what contains us?"
+      },
+      {
+       "type": "moment",
+       "text": "Hobbes argues that humans are roughly equal in the state of nature. What does he mean by equality here, and why does he think it produces conflict rather than cooperation?"
+      },
+      {
+       "type": "moment",
+       "text": "He writes that the condition of man is a condition of war of every one against every one. Is he saying that people are constantly fighting, or something more precise than that? What is the difference, and where in the chapter does he make it?"
+      },
+      {
+       "type": "moment",
+       "text": "How does the description of the state of nature lead to the conclusion that a sovereign is necessary? Lay out the logical structure of the argument in your own words."
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle and Hobbes offer competing accounts of human nature. In your judgment, which account has more explanatory power? Defend your position using evidence or reasoning from the texts, not from what you would prefer to be true."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

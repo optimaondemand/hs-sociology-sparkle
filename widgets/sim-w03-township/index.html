@@ -1,0 +1,255 @@
+<!--
+    Built from: 03_Development/week-03/lesson-03-01.html
+    Grounding (concept or term : PART of the lesson)
+      Associations formed to build a road, found a school, reform a social evil : PART 1
+      Chain: equality of conditions (irresistible), vertical bonds dissolve, individualism,
+        soft despotism; associations rebuild horizontal bonds and cut step 2 to step 3 : PART 2
+      Individualism is withdrawal into family and friends, not selfishness; the voter who belongs
+        to nothing keeps the form and loses the practice : PART 3
+      Soft despotism is mild, orderly, comfortable, relieves citizens of governing : PART 2, PART 3
+      Associations as schools (deliberation, compromise, collective action, stake in public life);
+        school board, volunteer fire company, mutual aid society; without practice there is no
+        reason or practice to refuse : PART 4
+      (The objection in the PART 4 hidden answer is deliberately NOT shown: students work it out first.)
+      Township of two to three thousand; selectmen; the whole body of electors convoked to
+        establish a school (Democracy in America I.5) : PART 4
+      Habit points, the six-year span and "the township spends its hours as you do" are toy
+        assumptions of this simulation, labelled as a model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sociology &middot; Six Years in a Township</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 10px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; }
+  .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 12px 18px; margin: 0 auto; max-width: 960px; }
+  .widget-kicker { font-size:12px; color: #1B6A94; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .setup { font-size: 17px; color: #0E1C42; margin: 0 0 9px; line-height: 1.45; }
+  button { font-family: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button:disabled { cursor: default; }
+  .assume { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 9px; font-size: 16px; }
+  .assume button { background: #FFFFFF; border: 2px solid #D0D9E8; border-radius: 6px; padding: 5px 12px; font-size: 16px; color: #0E1C42; }
+  .assume button[aria-pressed="true"] { background: #0E1C42; border-color: #0E1C42; color: #FFFFFF; }
+  .assume button:disabled:not([aria-pressed="true"]) { opacity: 0.45; }
+  .chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 9px; }
+  .link { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 5px solid #2196D0; border-radius: 6px; padding: 6px 9px; font-size: 16px; line-height: 1.3; }
+  .link small { display: block; font-size: 12px; color: #4a5a78; letter-spacing: 0.4px; }
+  .link strong { display: block; color: #0E1C42; font-weight: 600; margin-bottom: 3px; }
+  .link em { font-style: normal; display: block; }
+  .link.bad { border-top-color: #8A1F16; background: #FDECEC; }
+  .link.good { border-top-color: #1A6B3D; background: #EEF8F1; }
+  .main { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 9px; }
+  .town { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 10px 12px; }
+  .lbl { font-size: 13px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .lots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+  .lot { text-align: center; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+  .roof { width: 0; height: 0; margin: 0 auto; border-left: 24px solid transparent; border-right: 24px solid transparent; border-bottom: 16px solid #C5DCE5; }
+  .wall { height: 26px; width: 40px; margin: 0 auto 3px; background: #EEF1F8; border: 1px dashed #C5DCE5; }
+  .lot.us .roof { border-bottom-color: #2196D0; }
+  .lot.us .wall { background: #55C8E8; border: 1px solid #2196D0; }
+  .lot.central .roof { border-bottom-color: #0E1C42; }
+  .lot.central .wall { background: #0E1C42; border: 1px solid #0E1C42; }
+  .lot.own .roof { border-bottom-color: #C7922C; }
+  .lot.own .wall { background: #FDF3E3; border: 1px solid #C7922C; }
+  .lot b { display: block; color: #0E1C42; font-weight: 600; }
+  .meter { display: flex; justify-content: space-between; font-size: 16px; color: #0E1C42; }
+  .bar { height: 12px; background: #EEF1F8; border-radius: 6px; overflow: hidden; margin: 3px 0 5px; }
+  .bar span { display: block; height: 100%; background: #2196D0; transition: width 0.3s; }
+  .note { font-size: 13px; color: #4a5a78; line-height: 1.4; }
+  .turn { background: #0E1C42; border-radius: 8px; padding: 12px 14px; color: #FFFFFF; }
+  .yr { font-size: 13px; color: #55C8E8; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .story { font-size: 17px; line-height: 1.45; margin-bottom: 9px; }
+  .choices { display: grid; gap: 7px; }
+  .choices button { background: #FFFFFF; color: #0E1C42; border: 2px solid #FFFFFF; border-radius: 6px; padding: 7px 10px; font-size: 16px; text-align: left; line-height: 1.3; }
+  .choices button:hover:not(:disabled) { border-color: #55C8E8; }
+  .choices button:disabled { opacity: 0.5; }
+  .read { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 9px 16px; font-size: 16px; line-height: 1.45; min-height: 98px; }
+  .read h3 { margin: 0 0 3px; font-size: 17px; color: #0E1C42; }
+  .read p { margin: 0 0 5px; }
+  .widget-reset { background: transparent; border: 1px solid #C7922C; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; margin-top: 8px; }
+  .widget-reset:hover { background: #FDF3E3; }
+  @media (max-width: 720px) {
+    body { padding: 8px; }
+    .optima-widget { padding: 12px; }
+    .main { grid-template-columns: 1fr; }
+    .chain { grid-template-columns: 1fr 1fr; }
+    .lots { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; SIMULATION &middot; DEMOCRACY IN AMERICA</div>
+  <p class="setup">You are a citizen of a New England township of two to three thousand people. Each year a common affair comes up, and you decide where your free hours go. In this model the township spends its hours as you do.</p>
+
+  <div class="chain" id="chain"></div>
+
+  <div class="main">
+    <div class="turn">
+      <div class="yr" id="yr"></div>
+      <div class="story" id="story"></div>
+      <div class="choices" id="choices"></div>
+    </div>
+    <div class="town">
+      <div class="lbl">WHO RUNS THE TOWNSHIP&rsquo;S AFFAIRS</div>
+      <div class="lots" id="lots"></div>
+      <div class="meter"><span>Habit of acting together</span><span id="habit"></span></div>
+      <div class="bar"><span id="habitbar"></span></div>
+      <div class="meter"><span>Evenings given to private life</span><span id="home"></span></div>
+      <div class="bar"><span id="homebar"></span></div>
+      <div class="note">Model figures. Blue: neighbours acting together. Gold: neighbours who joined up unprompted. Navy: a central power.</div>
+    </div>
+  </div>
+
+  <div class="read" id="read" aria-live="polite"></div>
+
+  <button class="widget-reset" id="reset">Reset</button>
+</div>
+
+<script>
+(function () {
+  var AFFAIRS = [
+    { n: 'Road', story: 'A road is needed to the far farms.', join: 'Help form an association to build it' },
+    { n: 'School', story: 'A school is to be established. The selectmen call the whole body of electors to an appointed place.', join: 'Attend, argue, and serve on the school board' },
+    { n: 'Fire', story: 'A barn has burned. The township has no one ready for the next fire.', join: 'Help run a volunteer fire company' },
+    { n: 'Hardship', story: 'A hard winter leaves several households short.', join: 'Organise a mutual aid society' },
+    { n: 'Reform', story: 'A social evil troubles the township and people disagree about what to do.', join: 'Form an association to reform it' }
+  ];
+  var assume = 'built', year, habit, homeYears, owners, sent = false, ended;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function first() {
+    if (sent) return;
+    sent = true;
+    try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {}
+  }
+
+  function lots() {
+    return AFFAIRS.map(function (a, k) {
+      var o = owners[k] || 'none';
+      var who = { us: 'You and neighbours', central: 'Central power', own: 'Neighbours, unprompted', none: 'Not yet arisen' }[o];
+      return '<div class="lot ' + o + '"><div class="roof"></div><div class="wall"></div><b>' + a.n + '</b>' + who + '</div>';
+    }).join('');
+  }
+
+  function link(n, name, state, cls) {
+    return '<div class="link ' + cls + '"><small>STEP ' + n + '</small><strong>' + name + '</strong><em>' + state + '</em></div>';
+  }
+
+  function chain() {
+    var made = year > 0;
+    var s3, c3, s4, c4;
+    if (!made) { s3 = 'Not yet settled'; c3 = ''; }
+    else if (habit >= 55) { s3 = 'Interrupted: people meet'; c3 = 'good'; }
+    else if (habit >= 40) { s3 = 'In the balance'; c3 = ''; }
+    else { s3 = 'Advancing: people withdraw'; c3 = 'bad'; }
+    if (ended === 'accept') { s4 = 'Arrived'; c4 = 'bad'; }
+    else if (ended === 'refuse') { s4 = 'Refused'; c4 = 'good'; }
+    else if (made && habit < 40) { s4 = 'Drawing near'; c4 = 'bad'; }
+    else { s4 = 'At a distance'; c4 = ''; }
+    $('chain').innerHTML = link(1, 'Equality of conditions', 'Here to stay', '') +
+      link(2, 'Old vertical bonds dissolve', 'Lord, vassal, guild ties gone', '') +
+      link(3, 'Individualism', s3, c3) + link(4, 'Soft despotism', s4, c4);
+  }
+
+  function ending() {
+    var central = owners.filter(function (o) { return o === 'central'; }).length;
+    var us = owners.filter(function (o) { return o === 'us'; }).length;
+    var t, body;
+    if (ended === 'accept' && habit >= 40) { t = 'A practised people hands the work over'; body = 'The township had the habits to decline, and took the offer anyway. Practice gives the capacity to resist. It does not force anyone to use it. The longer the township stops meeting, the less of that practice remains.'; }
+    else if (ended === 'accept') { t = 'Soft despotism'; body = 'An immense, mild, orderly power now takes charge. The roads are kept and the households are comfortable. No one has behaved badly, and no one has any practice at refusing.'; }
+    else if (assume === 'own' && us === 0) { t = 'Self-government without your effort'; body = 'On this assumption new bonds grew by themselves, so the chain stopped though you joined nothing. If that is how equals behave, the alarm looks overdone and the remedy unnecessary. Whether equals do behave that way is the open question.'; }
+    else if (central >= 2) { t = 'The offer is refused, with ground already lost'; body = 'You kept enough of the habit to say no to the rest. ' + central + ' of the five affairs are already out of the township\u2019s hands, and nobody there is learning to manage them.'; }
+    else { t = 'A township that governs itself'; body = 'The associations did their work as schools. People who have deliberated, compromised and acted together have a stake in public life, and a reason and a practice for refusing.'; }
+    return { t: t, body: body };
+  }
+
+  function render(msg) {
+    var locked = year > 0;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-a') === assume));
+      b.disabled = locked;
+    });
+    chain();
+    $('lots').innerHTML = lots();
+    $('habit').textContent = habit + ' / 100';
+    $('habitbar').style.width = habit + '%';
+    $('home').textContent = year ? homeYears + ' of ' + Math.min(year, 5) + ' years' : 'none yet';
+    $('homebar').style.width = (homeYears * 20) + '%';
+
+    if (year < 5) {
+      var a = AFFAIRS[year];
+      $('yr').textContent = 'YEAR ' + (year + 1) + ' OF 6';
+      $('story').textContent = a.story + ' Where do your free hours go?';
+      $('choices').innerHTML = '<button data-c="join">' + a.join + '</button>' +
+        '<button data-c="vote">Vote on election day and follow the news, but join nothing</button>' +
+        '<button data-c="home">Give the evenings to family and close friends</button>';
+    } else if (!ended) {
+      $('yr').textContent = 'YEAR 6 OF 6';
+      $('story').textContent = 'A central administration offers to take charge of every affair, mildly and efficiently, and to spare you the trouble of governing.';
+      var can = habit >= 40;
+      $('choices').innerHTML = '<button data-c="accept">Accept, and be comfortable</button>' +
+        '<button data-c="refuse"' + (can ? '' : ' disabled') + '>' + (can ? 'Refuse, and keep the work in the township' : 'Refuse: no practice to draw on (habit below 40)') + '</button>';
+    } else {
+      var e = ending();
+      $('yr').textContent = 'SIX YEARS ON';
+      $('story').textContent = e.t + '.';
+      $('choices').innerHTML = '';
+    }
+    $('read').innerHTML = msg;
+  }
+
+  function choose(c) {
+    if (c === 'accept' || c === 'refuse') {
+      ended = c;
+      if (c === 'accept') { owners = owners.map(function () { return 'central'; }); }
+      var e = ending();
+      render('<h3>' + e.t + '</h3><p>' + e.body + '</p>');
+      return;
+    }
+    var a = AFFAIRS[year], head, text, before = habit;
+    if (c === 'join') {
+      habit = Math.min(100, habit + 15); owners[year] = 'us';
+      head = a.n + ': you joined'; text = 'You learn by doing it that your interests are bound up with other people\u2019s. A new bond between equals takes the place an old vertical one left empty.';
+    } else {
+      homeYears++;
+      var vote = c === 'vote';
+      head = a.n + (vote ? ': you voted and joined nothing' : ': you stayed with your own circle');
+      text = vote ? 'You keep the form of citizenship and lose the practice, which lives in acting with others between elections.' : 'This is not selfishness. You give generously to those close to you. You have withdrawn from public life and left the larger affair to someone else.';
+      if (assume === 'own') {
+        habit = Math.min(100, habit + 5); owners[year] = 'own';
+        text += ' On your assumption, other equals join up unprompted and carry it anyway.';
+      } else {
+        habit = Math.max(0, habit - (vote ? 10 : 15)); owners[year] = 'central';
+        text += ' Someone else turns out to be a central administration, and it does the job well.';
+      }
+    }
+    year++;
+    render('<h3>' + head + ' (habit ' + (habit >= before ? '+' : '') + (habit - before) + ')</h3><p>' + text + '</p>');
+  }
+
+  function reset() {
+    year = 0; habit = 40; homeYears = 0; owners = []; ended = null; assume = 'built';
+    render('<h3>Equality has arrived. What replaces the old bonds is open.</h3><p>Hereditary rank is gone and with it the ties that held people to something wider than a household.</p>');
+  }
+
+  $('choices').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    first();
+    choose(b.getAttribute('data-c'));
+    var n = $('choices').querySelector('button');
+    if (n) n.focus({ preventScroll: true });
+  });
+
+
+  $('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

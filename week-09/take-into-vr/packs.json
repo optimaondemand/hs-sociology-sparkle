@@ -1,0 +1,134 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w9-lesson1-quarter-1-recap-from-social-bonds-to-social-inst.html",
+   "week": 9,
+   "lesson": 1,
+   "title": "Quarter 1 Recap: From Social Bonds to Social Institutions",
+   "folder": "Week 9/Lesson 1",
+   "heading": "Week 9 · Lesson 9.01",
+   "activities": [
+    {
+     "name": "Lesson 9.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Quarter 1 Recap: From Social Bonds to Social Institutions"
+      },
+      {
+       "type": "moment",
+       "text": "Eleven thinkers, one question. What has been established so far, and what does it leave open?"
+      },
+      {
+       "type": "picture",
+       "img": "w09-bastille-houel.jpg",
+       "label": "The storming of the Bastille, 14 July 1789",
+       "caption": "The storming of the Bastille, 14 July 1789: a claim to rightful rule collapses in a day.",
+       "credit": "Jean-Pierre Houël, 1789. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w9-lesson2-origins-of-government-and-law.html",
+   "week": 9,
+   "lesson": 2,
+   "title": "Origins of Government and Law",
+   "folder": "Week 9/Lesson 2",
+   "heading": "Week 9 · Lesson 9.02",
+   "activities": [
+    {
+     "name": "Lesson 9.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Origins of Government and Law"
+      },
+      {
+       "type": "moment",
+       "text": "If a government rules by force alone, how long can it last, and why?"
+      },
+      {
+       "type": "moment",
+       "text": "What criterion does Aristotle use to distinguish correct from perverted constitutions? What does this criterion reveal about his view of the purpose of political life?"
+      },
+      {
+       "type": "moment",
+       "text": "Aristotle classifies democracy as a perversion. By his definition, why? Does this mean he thinks majority rule is never legitimate?"
+      },
+      {
+       "type": "moment",
+       "text": "What does Aristotle mean by polity, the third correct form? How does it differ from democracy?"
+      },
+      {
+       "type": "moment",
+       "text": "Locke would object that Aristotle's criterion for legitimate government, ruling for the common good, does not require the consent of the governed. Who has the stronger argument? Can government be legitimate without consent?"
+      },
+      {
+       "type": "picture",
+       "img": "w09-louis-xiv-rigaud.jpg",
+       "label": "Louis XIV in coronation robes, 1701",
+       "credit": "Hyacinthe Rigaud, 1701. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w9-lesson3-weber-three-types-of-legitimate-authority.html",
+   "week": 9,
+   "lesson": 3,
+   "title": "Weber: Three Types of Legitimate Authority",
+   "folder": "Week 9/Lesson 3",
+   "heading": "Week 9 · Lesson 9.03",
+   "activities": [
+    {
+     "name": "Lesson 9.03",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Weber: Three Types of Legitimate Authority"
+      },
+      {
+       "type": "moment",
+       "text": "Why does anyone follow the president, when no soldier is standing behind them personally?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Weber define domination, Herrschaft ? Is it different from what we have been calling authority? If so, how?"
+      },
+      {
+       "type": "moment",
+       "text": "Weber says charismatic authority is specifically foreign to economic considerations. What does he mean? Why would charismatic authority be in tension with economic rationality?"
+      },
+      {
+       "type": "moment",
+       "text": "Give one contemporary example of each of Weber's three types of authority. Do any of these examples suggest that the types are not mutually exclusive? Can an authority claim legitimacy on multiple grounds simultaneously?"
+      },
+      {
+       "type": "moment",
+       "text": "Weber argues that charismatic authority tends to be unstable. What historical examples can you identify of the routinization of charisma? Does the routinized institution ever preserve any of the original charismatic spirit?"
+      },
+      {
+       "type": "picture",
+       "img": "w09-napoleon-coronation.jpg",
+       "label": "The coronation of Napoleon, Notre-Dame, 1804",
+       "credit": "Jacques-Louis David, 1805–1807. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

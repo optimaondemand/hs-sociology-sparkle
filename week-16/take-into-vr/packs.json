@@ -1,0 +1,88 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w16-lesson1-bellah-berger-nisbet-community-and-the-search-fo.html",
+   "week": 16,
+   "lesson": 1,
+   "title": "Bellah, Berger, Nisbet: Community and the Search for Meaning",
+   "folder": "Week 16/Lesson 1",
+   "heading": "Week 16 · Lesson 16.01",
+   "activities": [
+    {
+     "name": "Lesson 16.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Community and the Search for Meaning"
+      },
+      {
+       "type": "moment",
+       "text": "If Tocqueville named the danger in 1840, why did four more books need to be written about it?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville argues equality of conditions, not \"civilization and education,\" is what produces the softening of manners, and he tests that claim against the treatment of American slaves. What is the test, and what does the result show about the limits of equality as a moral force?"
+      },
+      {
+       "type": "picture",
+       "img": "w16-barn-raising.jpg",
+       "label": "Neighbors gathered at a barn raising, the new floor laid on its stone",
+       "credit": "Unknown photographer, Ontario, early 1900s (Archives of Ontario). Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w16-lesson2-capstone-preparation-the-sociology-of-community.html",
+   "week": 16,
+   "lesson": 2,
+   "title": "Capstone Preparation: The Sociology of Community Flourishing",
+   "folder": "Week 16/Lesson 2",
+   "heading": "Week 16 · Lesson 16.02",
+   "activities": [
+    {
+     "name": "Lesson 16.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "The Sociology of Community Flourishing"
+      },
+      {
+       "type": "moment",
+       "text": "Training in how to see, pointed at one real place."
+      },
+      {
+       "type": "moment",
+       "text": "He closes with the contrast between the American, who relies on \"personal interest\" and the \"unguided exertions... of the citizens,\" and the Russian, whose society \"centres all the authority... in a single arm.\" What would Nisbet say is missing from the Russian model that the American model still has, in 1835?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville calls the coming scale of the American population \"a fact new to the world,\" one whose consequences even \"baffle the efforts of the imagination.\" Is he right that unprecedented scale changes the sociological question, or would Tönnies say the Gemeinschaft-to-Gesellschaft problem is the same problem at any scale?"
+      },
+      {
+       "type": "moment",
+       "text": "This Conclusion predates Tocqueville's account of individualism and soft despotism by several years within the same book. Judging only from what you read here, does he yet see any danger in the American model he describes so approvingly, or does that concern belong entirely to the volume that follows?"
+      },
+      {
+       "type": "picture",
+       "img": "w16-main-street-1905.jpg",
+       "label": "A city’s main street, Springfield, Massachusetts, 1905",
+       "caption": "A city’s main street, Springfield, Massachusetts, 1905: shops, a printer, an insurer, a streetcar.",
+       "credit": "Detroit Publishing Company, 1905. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

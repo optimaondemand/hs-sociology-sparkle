@@ -1,0 +1,91 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w2-lesson1-culture-tradition-and-social-norms.html",
+   "week": 2,
+   "lesson": 1,
+   "title": "Culture, Tradition, and Social Norms",
+   "folder": "Week 2/Lesson 1",
+   "heading": "Week 2 · Lesson 2.01",
+   "activities": [
+    {
+     "name": "Lesson 2.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Culture, Tradition, and Social Norms"
+      },
+      {
+       "type": "moment",
+       "text": "What would your own life look like to a stranger who had never seen it?"
+      },
+      {
+       "type": "moment",
+       "text": "What is the law of nature that Locke describes? Is it a physical law, a moral law, or something else? Who or what enforces it?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Locke's state of nature differ from Hobbes's? What explains their different conclusions about what kind of government is necessary?"
+      },
+      {
+       "type": "moment",
+       "text": "Locke says every person has a right to enforce the law of nature in the state of nature. What problems does he identify with that arrangement? What does it tell us about why people form political societies?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Locke's account of natural law relate to his account of rights? Does the existence of natural law imply the existence of natural rights? Does his argument here follow logically?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w2-lesson2-socialization-family-childhood-and-language.html",
+   "week": 2,
+   "lesson": 2,
+   "title": "Socialization: Family, Childhood, and Language",
+   "folder": "Week 2/Lesson 2",
+   "heading": "Week 2 · Lesson 2.02",
+   "activities": [
+    {
+     "name": "Lesson 2.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Socialization: Family, Childhood, and Language"
+      },
+      {
+       "type": "moment",
+       "text": "How much of what feels most like you was handed to you?"
+      },
+      {
+       "type": "moment",
+       "text": "How does Rousseau describe natural man's relationship to his own needs and desires? Is natural man happy or unhappy, content or restless?"
+      },
+      {
+       "type": "moment",
+       "text": "Rousseau argues that natural man lacks the faculty of perfectibility until civilization develops it. What does he mean by perfectibility, and why does he treat it as the source of both human greatness and human misery?"
+      },
+      {
+       "type": "moment",
+       "text": "At what point, according to Rousseau, does inequality enter human life? What causes it? Is he making a historical argument or a philosophical one, and does he say which?"
+      },
+      {
+       "type": "moment",
+       "text": "Compare Rousseau's natural man with Aristotle's claim at Politics I.2 that humans are political animals. Can both be right? What would each say about the other's position?"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

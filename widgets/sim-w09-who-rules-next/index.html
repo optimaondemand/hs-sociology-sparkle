@@ -1,0 +1,234 @@
+<!--
+  Built from: 03_Development/week-09/lesson-09-03.html (Weber: Three Types of Legitimate Authority)
+  Grounding (concept, term or number -> lesson PART):
+    traditional, charismatic, rational-legal authority; each type's claim on obedience -> PART 1
+    almost no real authority is a pure case -> PART 1 and closing summary
+    sanctity of age-old rules; personal rule; appeal to the past; inherited office -> PART 2
+    extraordinary qualities; instability; dissolves if leader dies, is discredited or fails to
+      deliver; routinization into a church, a political party, a dynasty; wilderness-guide kind of
+      following -> PART 3 (the guide example also PART 5)
+    legally enacted norms; election; removal for violating rules of office; corrupted process;
+      authority attaches to the office, not the person; written charter -> PART 4 (charter also PART 5)
+  The village, the people, the 1,000 neighbours and every count are toy values of this model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Who Rules Next</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#1a2340;font-size:16px;line-height:1.5}
+.optima-widget{background:#F4F9FC;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:18px 20px;max-width:960px;margin:0 auto}
+.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:6px}
+.setup{font-size:17px;color:#0E1C42;margin:0 0 12px}
+.grounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.g{background:#fff;border:2px solid #D0D9E8;border-radius:7px;padding:8px 10px}
+.g b{display:block;color:#0E1C42;font-size:16px}
+.g span{display:block;font-size:14px;color:#4a5a78}
+.g em{display:block;font-style:normal;font-size:13px;color:#7a5a12;min-height:20px}
+.g.on{border-color:#0E1C42;background:#EEF1F8;border-top:6px solid #C7922C}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:start}
+.panel{background:#fff;border:1px solid #D0D9E8;border-radius:8px;padding:12px 14px}
+.lbl{font-size:13px;color:#1B6A94;margin-bottom:6px}
+.town{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:8px}
+.p{height:24px;border-radius:9px 9px 3px 3px;background:#EEF1F8;border:1.5px solid #9AA8C4}
+.p.on{background:#0E1C42;border-color:#0E1C42}
+.key{font-size:14px;color:#4a5a78;display:flex;flex-wrap:wrap;gap:4px 14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid #9AA8C4;background:#EEF1F8;margin-right:5px;vertical-align:-1px}
+.key i.on{background:#0E1C42;border-color:#0E1C42}
+.meter{margin-top:10px}
+.mh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar{height:12px;background:#EEF1F8;border-radius:6px;overflow:hidden;margin-top:3px}
+.bar div{height:100%;background:#2196D0;width:0;transition:width .35s}
+.step{font-size:13px;color:#1B6A94}
+.scene{margin:4px 0 10px;color:#0E1C42;font-size:17px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:#1a2340;border:1.5px solid #9AA8C4;border-radius:7px;padding:9px 12px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:#2196D0;background:#F4F9FC}
+.opt small{display:block;font-size:14px;color:#4a5a78}
+button:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
+.read{background:#fff;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:12px 16px;margin-top:12px;min-height:150px}
+.read h3{margin:0 0 6px;font-size:18px;color:#0E1C42}
+.read p{margin:0 0 6px}
+.trail{font-size:14px;color:#4a5a78;border-top:1px solid #EEF1F8;padding-top:6px;margin-top:6px}
+.widget-reset{background:#fff;border:1px solid #C7922C;color:#7a5a12;border-radius:6px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px}
+@media(max-width:700px){.optima-widget{padding:14px 12px}.cols{grid-template-columns:1fr}.grounds{gap:5px}.g{padding:6px}.g b{font-size:13.5px}.g span,.g em{display:none}.g.on{background:#dfe6f5}.cols>.panel:last-child{order:-1}}
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9878; SIMULATION &middot; WHO RULES NEXT</div>
+  <p class="setup">You are a member of a village of 1,000. Whoever led it is about to be gone, and you must decide whom to obey. In this model, neighbours move with what you do.</p>
+  <div class="grounds">
+    <div class="g" id="g-T"><b>Traditional</b><span>It has always been so.</span><em></em></div>
+    <div class="g" id="g-C"><b>Charismatic</b><span>This person is extraordinary.</span><em></em></div>
+    <div class="g" id="g-R"><b>Rational-legal</b><span>The office was filled the right way.</span><em></em></div>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <div class="lbl" id="who">The village</div>
+      <div class="town" id="town" aria-hidden="true"></div>
+      <div class="key"><span><i class="on"></i>Obeys the current claim</span><span><i></i>Does not</span><span>Each figure: 20 neighbours</span></div>
+      <div class="meter"><div class="mh"><span>Neighbours who obey</span><b id="nv">0</b></div><div class="bar"><div id="nb"></div></div></div>
+      <div class="meter"><div class="mh"><span>Stability of the order</span><b id="sv">0</b></div><div class="bar"><div id="sb"></div></div></div>
+    </div>
+    <div class="panel">
+      <div class="step" id="step"></div>
+      <p class="scene" id="scene"></p>
+      <div id="opts"></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite"><h3 id="rh"></h3><p id="rb"></p><div class="trail" id="trail"></div></div>
+  <button type="button" class="widget-reset">Reset</button>
+</div>
+<script>
+(function(){
+var NAME={T:'Traditional',C:'Charismatic',R:'Rational-legal',N:'No ground'};
+var S, sent=false;
+function $(id){return document.getElementById(id);}
+var town=$('town');
+for(var i=0;i<50;i++){var d=document.createElement('div');d.className='p';town.appendChild(d);}
+
+var WORLDS={
+ T:{who:'Old Aldo, head of the village because his house has always headed it',n:900,s:80,
+    gone:'Aldo has died. His house has headed the village as long as anyone remembers. Three claims are made at the graveside.',
+    heir:'Wen, Aldo\u2019s eldest child',gift:'Sabe, a healer whose recoveries astonish people',law:'The millers, who propose a written charter and a vote'},
+ C:{who:'Ilse, a guide who found water where none should be',n:850,s:55,
+    gone:'Ilse, who led the village through drought by an uncanny knack for finding water, has died. She held no title. Three claims are made.',
+    heir:'Ilse\u2019s daughter, who says the lead should pass down her family',gift:'Oren, her companion, who says the same gift has come to him',law:'A circle that would write rules and fill an office of water warden by vote'},
+ R:{who:'Chair Ruta, elected under the village charter',n:880,s:78,
+    gone:'Chair Ruta has resigned. The charter says how the office is to be filled. Three claims are made.',
+    heir:'Ruta\u2019s son, who says the chair should stay in the family',gift:'Kasimir, a speaker whose presence fills every hall',law:'Deputy Noor, who will serve only until the election the charter requires'}
+};
+/* how many accept each claim (model values): the familiar ground draws the most */
+var ACCEPT={T:{T:[840,80],C:[470,35],R:[430,40]},C:{T:[520,45],C:[700,40],R:[480,50]},R:{T:[260,20],C:[540,35],R:[850,82]}};
+
+function opt(label,sub,ground,n,s,title,why,extra){return {label:label,sub:sub,g:ground,n:n,s:s,title:title,why:why,x:extra||null};}
+
+function first(w){
+ var W=WORLDS[w],A=ACCEPT[w];
+ return {scene:W.gone,opts:[
+  opt('Follow '+W.heir,'Ground offered: inherited status and long custom','T',A.T[0],A.T[1],'A claim from inheritance',
+     'You obey because of the place this person was born into. Traditional authority legitimates the present by appeal to the past, and it is personal: the heir rules as a person, not as a function of a position.'+(w==='T'?' Your neighbours already know how to recognise this claim.':' Here the past offers that claim only a thin footing.')),
+  opt('Follow '+W.gift,'Ground offered: extraordinary personal qualities','C',A.C[0],A.C[1],'A claim from extraordinary gifts',
+     'You obey out of devotion to what this person can do. Nothing but the person holds the claim up, so charismatic authority is unstable: it dissolves if the leader dies, is discredited or fails to deliver.'),
+  opt('Follow '+W.law,'Ground offered: rules formally enacted and followed','R',A.R[0],A.R[1],'A claim from procedure',
+     'You obey because of how the office is filled. Rational-legal authority attaches to the office and its procedure, not to whoever sits in it.'+(w==='R'?' Your neighbours already accept that the charter settles the matter.':' The procedure is new here, so not everyone yet believes in it.')),
+  opt('Follow no one yet','Ground offered: none you accept','N',150,10,'No claim has your obedience',
+     'Weber asks what kind of belief validates a claim to be obeyed. Where you hold none of those beliefs, a claimant may still command, but has no legitimate authority over you.')
+ ]};
+}
+
+var SECOND={
+ T:{scene:'The new head announces that an age-old rule for sharing the harvest will be dropped. The elders object.',opts:[
+   opt('Obey: the head has spoken','Stand with the person','T',-90,-18,'The person outruns the custom','Traditional authority rests on the sanctity of age-old rules and on the status of those who rule under them. You have kept the status and let the rule go, so the claim loses part of what made it sacred.'),
+   opt('Ask that the old rule be kept','Obey the head within custom','T',60,8,'Custom holds','The head yields and the old rule stands. The order is conservative by design: what has been done justifies what is done now.'),
+   opt('Turn to a gifted neighbour who promises better','Leave custom for a person','C',-260,-32,'The ground shifts to charisma','You now follow a person for what is extraordinary about them. Custom no longer settles who is obeyed.')]},
+ C:{scene:'The leader promised that water would return by the thaw. The thaw has passed and the wells are dry.',opts:[
+   opt('Keep following: the gift will return','Devotion holds','C',-230,-12,'Devotion without proof','Some stay, many drift. A charismatic claim is only as strong as the belief that this person is extraordinary, and failure wears that belief down.'),
+   opt('Withdraw your obedience','The promise failed','N',-520,-30,'The authority dissolves','When a charismatic leader fails to deliver, the authority dissolves. There is no office or custom underneath to hold people in place.'),
+   opt('Ask for a written rule on who decides','Begin to routinize','R',-60,22,'Routinization begins','The movement starts to rest on a rule and an office as well as a person. Weber calls this the routinization of charisma: what lets a following survive its founder.')]},
+ R:{scene:'The office holder is found to have spent village funds against the rules of the office.',opts:[
+   opt('Use the charter\u2019s removal procedure','Rules bind the holder','R',30,8,'The holder goes, the office stays','The person is removed and the office passes on by rule. Because authority attaches to the office, removing its holder does not bring the order down.'),
+   opt('Overlook it: this leader is too gifted to lose','Keep the person','C',-190,-28,'The ground shifts to the person','You now excuse a broken rule for the sake of who the leader is. The claim you are honouring is charismatic, not rational-legal.'),
+   opt('Declare the whole charter worthless','Withdraw from the procedure','N',-420,-38,'The office loses its standing','You no longer believe the enacted rules are valid, and rational-legal authority rests on exactly that belief.')]},
+ N:{scene:'Disputes pile up with no one to settle them. Your neighbours look to you.',opts:[
+   opt('Go back to the old family','Custom as ground','T',520,45,'The past is called back','You obey because it was so before. A broken chain of custom is weaker than an unbroken one, but it is still an appeal to the past.'),
+   opt('Rally to a neighbour with a remarkable gift','A person as ground','C',480,25,'A following forms','A charismatic claim can arise where nothing else holds. It is quick to gather and tied to one life.'),
+   opt('Draft a charter and hold an election','Procedure as ground','R',500,45,'A procedure is enacted','Obedience is now owed to an office filled by rule. Its strength depends on people believing the process was sound.')]}
+};
+var THIRD={
+ T:{scene:'Years pass and the head dies. The next in line is unremarkable: no special skill, no special promise.',opts:[
+   opt('Obey the heir anyway','It has always been so','T',40,8,'Custom carries an ordinary heir','No gift is required. The office is inherited and the sanctity of practice does the work.','holdT'),
+   opt('Demand an elected office in its place','Change the ground','R',-200,-10,'From inheritance to procedure','Part of the village follows you toward a filled office and written rules; part stays loyal to the house. The type of authority is in question, and both claims now stand side by side.','mixed'),
+   opt('Refuse: this heir has done nothing to earn it','Measure the person','N',-430,-40,'The custom breaks','You ask the heir to be extraordinary, which tradition never required. Enough neighbours agree that the old claim no longer binds.','end')]},
+ C:{scene:'The person you follow is dying. What is to become of the following?',opts:[
+   opt('Found an office with a succession procedure','As a church does with a prophet\u2019s circle','R',60,30,'Routinized: a church-like institution','The teaching survives in an office with rules for choosing who holds it. The founder\u2019s unrepeatable presence does not.','church'),
+   opt('Make the lead pass to the leader\u2019s children','A dynasty','T',20,24,'Routinized: a dynasty','The claim to command becomes hereditary, held by descendants who need never do anything remarkable. Charisma has moved toward tradition.','dynasty'),
+   opt('Organise members around a platform and choose successors','A political party','R',-20,28,'Routinized: a party','A personal vision becomes a platform and a membership that can outlast any one leader and choose the next.','party'),
+   opt('Change nothing: there will never be another like this','Keep it personal','N',-560,-45,'The following does not outlive the leader','Charisma that is not routinized dies with its bearer. The loyalty was real, and it had nowhere to go.','end')]},
+ R:{scene:'An election is held by the rules. The winner is someone you voted against and do not admire.',opts:[
+   opt('Obey the winner','The office was filled properly','R',60,12,'The office outlasts your preference','You obey an office, not a person you admire. That is what the lesson means by authority attaching to the office and its procedure.','holdR'),
+   opt('Follow the loser, whom you believe in','Loyalty to a person','C',-260,-30,'A rival following','Part of the village now obeys a person while the rest obeys the office. Two grounds of authority compete.','mixed'),
+   opt('Show that the count was tampered with','The process itself was corrupted','N',-380,-22,'The winner is delegitimized','Grant that your proof is sound. A corrupted process delegitimizes the authority it produced. The office may stand, but this holder has no rightful claim until the process is repaired.','corrupt')]},
+ N:{scene:'No one is owed obedience and a hard winter is coming.',opts:[
+   opt('Stay outside every claim','Withhold still','N',-30,-4,'The order does not return','Commands may still be given and some may comply out of force or habit, but no claim is believed.','end'),
+   opt('Accept an elected warden under written rules','Procedure as ground','R',440,48,'A new start by procedure','An office is created and filled by rule. It is young, and its legitimacy rests on the process being trusted.','holdR'),
+   opt('Follow whoever gets the village through the winter','A person as ground','C',430,22,'A new start around a person','A following gathers around demonstrated gifts. Everything now depends on this one person continuing to deliver.','newC')]}
+};
+
+function reset(){
+ S={stage:0,g:null,n:0,s:0,trail:[],w:null};
+ render();
+}
+function choose(o){
+ if(!sent){sent=true;try{parent.postMessage({oblImmersive:true},'*');}catch(e){}}
+ var st=S.stage;
+ if(st===0){S.w=o.w;S.g=o.w;S.n=WORLDS[o.w].n;S.s=WORLDS[o.w].s;
+   S.title='The order as you find it';
+   S.why=(o.w==='T'?'Obedience here rests on the sanctity of long practice and on the status of the house that rules under it.':o.w==='C'?'Obedience here rests on one person\u2019s extraordinary quality. No custom and no office stands behind it.':'Obedience here rests on enacted rules. It attaches to the office, whoever holds it.');
+   S.trail.push('Began: '+NAME[o.w].toLowerCase()+' order');}
+ else{
+   if(st===1){S.n=o.n;S.s=o.s;}else{S.n=clamp(S.n+o.n,0,1000);S.s=clamp(S.s+o.s,0,100);}
+   S.g=o.g;S.title=o.title;S.why=o.why;S.end=o.x;S.trail.push(o.label);
+ }
+ S.stage++;
+ render();
+ var f=document.querySelector('#opts button')||document.querySelector('.widget-reset');
+ f.focus({preventScroll:true});
+}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function verdict(){
+ var h,t;
+ if(S.g==='N'&&S.end!=='corrupt'){h='Where it ends: the authority has dissolved';t='No claim commands belief in the village.';}
+ else if(S.end==='corrupt'){h='Where it ends: the holder is delegitimized';t='The procedure is still believed in, but this use of it was not sound.';}
+ else if(S.end==='church'||S.end==='party'||S.end==='dynasty'){h='Where it ends: charisma routinized into a '+(S.end==='church'?'church-like office':S.end);t='The order can now survive the person it began around.';}
+ else if(S.end==='mixed'){h='Where it ends: two grounds compete';t='Neighbours are answering different claims.';}
+ else if(S.s>=65){h='Where it ends: a stable '+NAME[S.g].toLowerCase()+' order';t=S.g==='R'?'Gained: holders can change without the order breaking. Lost: you owe obedience to a holder you may not admire.':S.g==='T'?'Gained: succession needs no contest. Lost: the past limits what can be changed, and the ruler is a person, not only a position.':'Gained: a devoted following. Lost: security, since it still hangs on one life.';}
+ else {h='Where it ends: a fragile '+NAME[S.g].toLowerCase()+' order';t=S.g==='C'?'It hangs on one person continuing to prove extraordinary.':'The claim is made, but belief in it is thin.';}
+ return {h:h,t:t};
+}
+function render(){
+ var step,list;
+ if(S.stage===0){
+   step={scene:'First choose the village you were born into. What has your obedience rested on until now?',opts:[
+     {w:'T',label:'A house that has always ruled',sub:'Old Aldo heads the village'},
+     {w:'C',label:'A remarkable guide',sub:'Ilse finds water where none should be'},
+     {w:'R',label:'An elected chair',sub:'Ruta holds office under a charter'}]};
+ } else if(S.stage===1){step=first(S.w);}
+ else if(S.stage===2){step=SECOND[S.g];}
+ else if(S.stage===3){step=THIRD[S.g];}
+ else step=null;
+ $('step').textContent=step?'Decision '+(S.stage+1)+' of 4':'Outcome';
+ var box=$('opts');box.innerHTML='';
+ if(step){
+   $('scene').textContent=step.scene;
+   step.opts.forEach(function(o){
+     var b=document.createElement('button');b.type='button';b.className='opt';
+     b.innerHTML='<b></b><small></small>';b.firstChild.textContent=o.label;b.lastChild.textContent=o.sub;
+     b.onclick=function(){choose(o);};box.appendChild(b);
+   });
+ } else {
+   $('scene').textContent='The sequence is over. Reset to begin from a different village, or make different choices in this one.';
+ }
+ ['T','C','R'].forEach(function(k){
+   var e=$('g-'+k);e.classList.toggle('on',S.g===k);
+   e.querySelector('em').textContent=S.g===k?'Current claim rests here':'';
+ });
+ $('who').textContent=S.stage===0?'The village':S.stage===1?'Who leads: '+WORLDS[S.w].who:'Current ground of obedience: '+NAME[S.g];
+ var on=Math.round(S.n/20);
+ [].forEach.call(town.children,function(c,i){c.classList.toggle('on',i<on);});
+ $('nv').textContent=S.n+' of 1,000';$('nb').style.width=(S.n/10)+'%';
+ $('sv').textContent=S.stage===0?'not yet set':S.s+' of 100 ('+(S.s>=65?'steady':S.s>=35?'shaky':'breaking')+')';$('sb').style.width=S.s+'%';
+ if(S.stage===0){$('rh').textContent='What holds an authority together?';$('rb').textContent='Weber identified three pure types of legitimate authority. Each names a different reason for obeying, and each comes apart in a different way.';}
+ else if(S.stage<4){$('rh').textContent=S.title;$('rb').textContent=S.why;}
+ else{var v=verdict();$('rh').textContent=v.h;$('rb').textContent=S.why+' '+v.t+' Almost no real authority is a pure case of one type.';}
+ $('trail').textContent=S.trail.length?'Your path: '+S.trail.join(' \u2192 '):'Your path will be listed here.';
+}
+document.querySelector('.widget-reset').onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>

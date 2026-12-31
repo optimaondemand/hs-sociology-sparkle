@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "module": "Sociology Honors",
+ "made": "2026-12-31",
+ "lessons": [
+  {
+   "page": "w7-lesson1-education-from-apprenticeship-to-public-schools.html",
+   "heading": "Week 7 · Lesson 7.01",
+   "title": "Education: From Apprenticeship to Public Schools",
+   "folder": "Week 7/Lesson 1",
+   "combined": {
+    "path": "Week 7/Lesson 1/Week 7 Lesson 7.01 - all cards.pdf",
+    "bytes": 28573
+   },
+   "files": [
+    {
+     "path": "Week 7/Lesson 1/Cards/01 - Sign - Education From Apprenticeship to Public Schools.pdf",
+     "thumb": "thumbs/Week 7/Lesson 1/Cards/01 - Sign - Education From Apprenticeship to Public Schools.jpg",
+     "activity": "Lesson 7.01",
+     "label": "Education: From Apprenticeship to Public Schools",
+     "bytes": 19613
+    },
+    {
+     "path": "Week 7/Lesson 1/Cards/02 - Moment 1 - If nobody ever assigned it, how did you learn to.pdf",
+     "thumb": "thumbs/Week 7/Lesson 1/Cards/02 - Moment 1 - If nobody ever assigned it, how did you learn to.jpg",
+     "activity": "Lesson 7.01",
+     "label": "If nobody ever assigned it, how did you learn to raise your hand before speaking?",
+     "bytes": 21275
+    },
+    {
+     "path": "Week 7/Lesson 1/Cards/03 - Moment 2 - How does Durkheim define education What does his.pdf",
+     "thumb": "thumbs/Week 7/Lesson 1/Cards/03 - Moment 2 - How does Durkheim define education What does his.jpg",
+     "activity": "Lesson 7.01",
+     "label": "How does Durkheim define education? What does his definition reveal about his view of the relationship between society and the individual?",
+     "bytes": 21981
+    },
+    {
+     "path": "Week 7/Lesson 1/Cards/04 - Moment 3 - Durkheim says that the ideal of education varies.pdf",
+     "thumb": "thumbs/Week 7/Lesson 1/Cards/04 - Moment 3 - Durkheim says that the ideal of education varies.jpg",
+     "activity": "Lesson 7.01",
+     "label": "Durkheim says that the \"ideal of education\" varies from society to society and from period to period. What does this imply about the claim that there is a universal standard of good education?",
+     "bytes": 21894
+    },
+    {
+     "path": "Week 7/Lesson 1/Cards/05 - Moment 4 - Does Durkheim's account of education as social t.pdf",
+     "thumb": "thumbs/Week 7/Lesson 1/Cards/05 - Moment 4 - Does Durkheim's account of education as social t.jpg",
+     "activity": "Lesson 7.01",
+     "label": "Does Durkheim's account of education as social transmission leave any room for individual critical thinking and moral development, or does it reduce education entirely to social control?",
+     "bytes": 21493
+    },
+    {
+     "path": "Week 7/Lesson 1/Cards/06 - Moment 5 - Aristotle argued in the Politics that education.pdf",
+     "thumb": "thumbs/Week 7/Lesson 1/Cards/06 - Moment 5 - Aristotle argued in the Politics that education.jpg",
+     "activity": "Lesson 7.01",
+     "label": "Aristotle argued in the Politics that education is the responsibility of the state because citizens are the raw material of the polis. How does this compare to Durkheim's account? Where do they agree and disagree?",
+     "bytes": 22548
+    }
+   ]
+  },
+  {
+   "page": "w7-lesson2-tonnies-gemeinschaft-gesellschaft-and-community.html",
+   "heading": "Week 7 · Lesson 7.02",
+   "title": "Tönnies: Gemeinschaft, Gesellschaft, and Community",
+   "folder": "Week 7/Lesson 2",
+   "combined": {
+    "path": "Week 7/Lesson 2/Week 7 Lesson 7.02 - all cards.pdf",
+    "bytes": 2454080
+   },
+   "files": [
+    {
+     "path": "Week 7/Lesson 2/Cards/01 - Sign - Tnnies Gemeinschaft, Gesellschaft, and Community.pdf",
+     "thumb": "thumbs/Week 7/Lesson 2/Cards/01 - Sign - Tnnies Gemeinschaft, Gesellschaft, and Community.jpg",
+     "activity": "Lesson 7.02",
+     "label": "Tönnies: Gemeinschaft, Gesellschaft, and Community",
+     "bytes": 19754
+    },
+    {
+     "path": "Week 7/Lesson 2/Cards/02 - Moment 1 - A neighbor who owes you a debt neither of you co.pdf",
+     "thumb": "thumbs/Week 7/Lesson 2/Cards/02 - Moment 1 - A neighbor who owes you a debt neither of you co.jpg",
+     "activity": "Lesson 7.02",
+     "label": "A neighbor who owes you a debt neither of you could ever repay, or a stranger who owes you nothing once the invoice clears: which one is your community actually made of?",
+     "bytes": 21880
+    },
+    {
+     "path": "Week 7/Lesson 2/Cards/03 - Gemeinschaft of place.pdf",
+     "thumb": "thumbs/Week 7/Lesson 2/Cards/03 - Gemeinschaft of place.jpg",
+     "activity": "Lesson 7.02",
+     "label": "Gemeinschaft of place",
+     "bytes": 1004686
+    },
+    {
+     "path": "Week 7/Lesson 2/Cards/04 - Gesellschaft.pdf",
+     "thumb": "thumbs/Week 7/Lesson 2/Cards/04 - Gesellschaft.jpg",
+     "activity": "Lesson 7.02",
+     "label": "Gesellschaft",
+     "bytes": 1466785
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+<!--
+    Built from: 03_Development/week-02/lesson-02-01.html
+    Grounding (concept or term : PART of the lesson)
+      Arriving as a stranger; familiar practice looks strange to a detached observer : PART 1
+      Culture, norms (shared expectations), values (goods that norms protect); look at what a
+        culture forbids most fiercely and read backward to what it holds dear : PART 2
+      Folkways: mild disapproval, rude or odd, not wicked (mouth open, interrupting) : PART 3
+      Mores: moral censure, bad person in others' eyes (lying to a friend, abandoning someone who
+        depends on you); no court involved : PART 3
+      Laws: written by a political authority, stated penalty, enforced whatever bystanders think
+        (speed limit, twenty miles per hour over, theft) : PART 3
+      Taboos: near unthinkable, horror, tied to the sacred; desecrating the dead : PART 3
+      Where ranks blur a breach of good breeding reads as accident; where the structure differs the
+        norm's force differs (Tocqueville, Democracy in America II.3.3) : PART 3
+      "You are merely judged / punished / unthinkable" axis : PART 3
+      Same behaviour can sit on a different rung elsewhere or later : PART 3
+      Standing points are toy numbers of this simulation, labelled as a model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sociology &middot; The Newcomer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 10px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; }
+  .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 12px 18px; margin: 0 auto; max-width: 960px; }
+  .widget-kicker { font-size:12px; color: #1B6A94; margin-bottom: 8px; letter-spacing: 0.4px; }
+  .setup { font-size: 17px; color: #0E1C42; margin: 0 0 10px; line-height: 1.45; }
+  .ranks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 16px; }
+  button { font-family: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  button:disabled { cursor: default; }
+  .ranks button { background: #FFFFFF; border: 2px solid #D0D9E8; border-radius: 6px; padding: 5px 12px; font-size: 16px; color: #0E1C42; }
+  .ranks button[aria-pressed="true"] { background: #0E1C42; border-color: #0E1C42; color: #FFFFFF; }
+  .ranks button:disabled:not([aria-pressed="true"]) { opacity: 0.45; }
+  .path { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 10px; }
+  .stop { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 5px; padding: 4px 2px; text-align: center; font-size: 13px; line-height: 1.3; color: #4a5a78; overflow-wrap: anywhere; }
+  .stop.now { border: 2px solid #2196D0; color: #0E1C42; font-weight: 600; }
+  .stop.kept { background: #EEF1F8; color: #0E1C42; }
+  .stop.broke { background: #FDECEC; border-color: #8A1F16; color: #8A1F16; }
+  .main { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; margin-bottom: 10px; }
+  .scene { background: #0E1C42; border-radius: 8px; padding: 14px 16px; color: #FFFFFF; }
+  .place { font-size: 13px; color: #55C8E8; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .story { font-size: 17px; line-height: 1.45; min-height: 74px; margin-bottom: 8px; }
+  .crowd { display: flex; justify-content: center; align-items: flex-end; gap: 14px; min-height: 80px; background: rgba(255,255,255,0.06); border-radius: 6px; padding: 8px; }
+  .fig { display: flex; flex-direction: column; align-items: center; font-size: 13px; color: #FFFFFF; transition: transform 0.25s; }
+  .fig i { width: 18px; height: 18px; border-radius: 50%; background: #55C8E8; }
+  .fig b { width: 30px; height: 26px; border-radius: 12px 12px 3px 3px; background: #55C8E8; margin: 2px 0; }
+  .fig.you i, .fig.you b { background: #C7922C; }
+  .fig.officer i, .fig.officer b { background: #FFFFFF; }
+  .crowd.r1 .them { transform: rotate(8deg); }
+  .crowd.r2 .them { transform: translateX(16px); opacity: 0.6; }
+  .crowd.r4 .them { transform: translateX(44px) rotate(14deg); opacity: 0.45; }
+  .mood { text-align: center; font-size: 16px; margin: 6px 0 8px; color: #FFFFFF; min-height: 22px; }
+  .choices { display: grid; gap: 7px; }
+  .choices button { background: #FFFFFF; color: #0E1C42; border: 2px solid #FFFFFF; border-radius: 6px; padding: 8px 10px; font-size: 16px; text-align: left; line-height: 1.3; }
+  .choices button:hover { border-color: #55C8E8; }
+  .side { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; }
+  .lbl { font-size: 13px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .standing { font-size: 24px; color: #0E1C42; margin-bottom: 4px; }
+  .bar { height: 14px; background: #EEF1F8; border-radius: 7px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: #2196D0; transition: width 0.3s; }
+  .hint { font-size: 13px; color: #4a5a78; margin: 3px 0 10px; }
+  .rung { display: flex; justify-content: space-between; gap: 6px; padding: 6px 9px; border-radius: 5px; margin-bottom: 4px; font-size: 16px; background: #EEF1F8; color: #0E1C42; border-left: 6px solid #C5DCE5; }
+  .rung.hit { background: #FDF3E3; border-left-color: #C7922C; }
+  .read { background: #FFFFFF; border: 1px solid #D0D9E8; border-top: 3px solid #C7922C; border-radius: 8px; padding: 10px 16px; font-size: 16px; line-height: 1.5; min-height: 112px; }
+  .read h3 { margin: 0 0 4px; font-size: 17px; color: #0E1C42; }
+  .read p { margin: 0 0 6px; }
+  .widget-reset { background: transparent; border: 1px solid #C7922C; color: #8a6210; border-radius: 6px; padding: 7px 16px; font-size: 14px; margin-top: 8px; }
+  .widget-reset:hover { background: #FDF3E3; }
+  @media (max-width: 720px) {
+    body { padding: 8px; }
+    .optima-widget { padding: 12px; }
+    .main { grid-template-columns: 1fr; }
+    .path { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; SIMULATION &middot; CULTURE AND NORMS</div>
+  <p class="setup">You have just arrived in a small community where nobody has told you the rules. You learn them from what people do when you act.</p>
+
+  <div class="ranks" role="group" aria-label="Kind of community">
+    <span>Arrive where differences of rank are:</span>
+    <button data-rank="slight">slight</button>
+    <button data-rank="marked">sharply marked</button>
+  </div>
+
+  <div class="path" id="path"></div>
+
+  <div class="main">
+    <div class="scene">
+      <div class="place" id="place"></div>
+      <div class="story" id="story"></div>
+      <div class="crowd" id="crowd"></div>
+      <div class="mood" id="mood"></div>
+      <div class="choices" id="choices"></div>
+    </div>
+    <div class="side">
+      <div class="lbl">YOUR STANDING (MODEL POINTS)</div>
+      <div class="standing" id="standing"></div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="hint">In this model you arrive at 60 out of 100.</div>
+      <div class="lbl">BREACHES SO FAR, BY WHAT ANSWERED THEM</div>
+      <div id="rungs"></div>
+    </div>
+  </div>
+
+  <div class="read" id="read" aria-live="polite"></div>
+
+  <button class="widget-reset" id="reset">Reset</button>
+</div>
+
+<script>
+(function () {
+  var GRADES = {
+    folk: ['Folkways', 'mild disapproval'],
+    more: ['Mores', 'moral censure'],
+    law: ['Laws', 'formal penalty'],
+    taboo: ['Taboos', 'horror']
+  };
+  var STOPS = [
+    { n: 'Supper', g: 'folk', place: 'A FAMILY SUPPER', story: 'A family has asked you to their table. You are hungry and the food is good.',
+      keep: 'Eat with your mouth closed', br: 'Talk and chew with your mouth open', gain: 3, cost: 6,
+      kept: 'Nothing happens. A rule that is kept is hardly noticed.',
+      broke: 'A child stares, and your host looks at the wall. Someone passes you a napkin. They think you odd or rude, not wicked, and that is the whole of the penalty.' },
+    { n: 'Greeting', g: 'folk', place: 'THE BAKER\u2019S DOOR', story: 'An old baker stands at the door. People here pause and give a small greeting before passing.',
+      keep: 'Stop and offer the greeting', br: 'Walk past without it', gain: 3, cost: 6, ranked: true,
+      kept: 'The baker nods and returns to work.' },
+    { n: 'Talk', g: 'folk', place: 'ON A BENCH', story: 'A woman is telling a long story about the harvest. You think of something to say halfway through.',
+      keep: 'Wait until she finishes', br: 'Cut in and say it now', gain: 3, cost: 6,
+      kept: 'She finishes, and then asks what you think.',
+      broke: 'She stops, lifts an eyebrow, and starts again more coldly. It is irritating and a bit rude, with no penalty beyond how people then treat you.' },
+    { n: 'Road', g: 'law', place: 'THE ROAD INTO TOWN', story: 'You borrow a car. A sign states the speed limit. The road is empty and you are late.',
+      keep: 'Drive at the posted limit', br: 'Drive twenty miles per hour over it', gain: 1, cost: 12,
+      kept: 'You arrive a little late. No one has any reason to stop you.',
+      broke: 'An officer stops you and writes a fine. There is a written rule, a stated penalty, and an authority that enforces it, whatever bystanders happen to think.' },
+    { n: 'Friend', g: 'more', place: 'A NEW FRIEND ASKS', story: 'The friend you have made asks you to help mend a fence. You would rather not, and the refusal will be awkward.',
+      keep: 'Say plainly that you will not come', br: 'Invent a sickness to get out of it', gain: 8, cost: 22,
+      kept: 'There is an awkward moment. Then your friend thanks you for being straight.',
+      broke: 'By evening you are seen in the square, plainly well. No court is involved. The judgment is moral, and it attaches to your character: people say you are someone who lies.' },
+    { n: 'Shop', g: 'law', place: 'THE STORE', story: 'You want a lamp. The keeper has stepped into the back room.',
+      keep: 'Wait and pay for it', br: 'Put it under your coat and leave', gain: 2, cost: 20,
+      kept: 'The keeper takes your money and wraps the lamp.',
+      broke: 'The lamp is missed and traced to you. Theft is written into law with a stated punishment, and the authority imposes it.' },
+    { n: 'Neighbour', g: 'more', place: 'THE HOUSE NEXT DOOR', story: 'An ailing neighbour has come to depend on you for water and meals. You are offered a week of travel with no one to take your place.',
+      keep: 'Stay until someone can take over', br: 'Leave and tell no one', gain: 10, cost: 28,
+      kept: 'Nobody praises you much. People begin to speak of you as one of their own.',
+      broke: 'Others find the neighbour in want and step in. Doors close to you. You have abandoned someone who depended on you, and in their eyes that makes you a bad person.' },
+    { n: 'Graves', g: 'taboo', place: 'THE BURIAL GROUND', story: 'Your doorway needs a flat stone. An old grave marker lies close to hand.',
+      keep: 'Leave the marker where it is', br: 'Carry it off for your doorstep', gain: 2, cost: 100,
+      kept: 'No one remarks on it. Here the thought of doing otherwise does not arise.',
+      broke: 'The reaction is not disapproval or even outrage but something closer to horror. No one can discuss it calmly, and no one thought the rule needed telling.' }
+  ];
+
+  var rank = 'slight', i, score, log, sent = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function first() {
+    if (sent) return;
+    sent = true;
+    try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {}
+  }
+
+  function fig(cls, label) { return '<div class="fig ' + cls + '"><i></i><b></b>' + label + '</div>'; }
+
+  function crowd(reaction, grade) {
+    var c = fig('you', 'You');
+    if (grade === 'law') c += fig('officer them', 'Officer') + fig('them', 'Onlooker');
+    else c += fig('them', 'Neighbour') + fig('them', 'Neighbour') + fig('them', 'Neighbour');
+    $('crowd').className = 'crowd ' + reaction;
+    $('crowd').innerHTML = c;
+  }
+
+  function ending() {
+    var broke = log.filter(function (x) { return x.broke && !x.excused; });
+    var count = function (g) { return broke.filter(function (x) { return x.g === g; }).length; };
+    var t, body;
+    if (count('taboo')) { t = 'You are unthinkable here'; body = 'The visit is over. Whatever else you did well, this community cannot place you beside itself.'; }
+    else if (count('more')) { t = 'You are thought a bad person'; body = 'You may stay, but people do not trust you with anything that matters. Breaking mores costs character, which no fine repays.' + (count('law') ? ' You have also paid what the law required.' : ''); }
+    else if (count('law')) { t = 'You are a person who has been penalised'; body = 'The authority has had its stated penalty from you. No one here doubts your heart on the strength of that alone, though some are wary.'; }
+    else if (count('folk')) { t = 'You are the odd newcomer'; body = 'People find you a little rude or strange, and they let you stay. Nothing you broke made you wicked.'; }
+    else { t = 'You pass almost unnoticed'; body = log.some(function (x) { return x.excused; }) ? 'The one convention you missed was taken for an accident. You have begun to look like someone who belongs.' : 'You broke nothing, so you saw no sanction at all. The rules that held you never had to show themselves.'; }
+    var order = ['taboo', 'more', 'law', 'folk'], top = order.filter(count)[0];
+    var moral = top ? 'The strongest answer you met came from ' + { taboo: 'a taboo, the rule about the dead', more: 'the mores', law: 'the law', folk: 'the folkways' }[top] + '. What a community answers most fiercely points back to what it holds most dear.' : 'Run the visit again and break something: what a community answers most fiercely points back to what it holds most dear.';
+    return { t: t, body: body, moral: moral };
+  }
+
+  function render(last) {
+    var done = i >= STOPS.length;
+    $('path').innerHTML = STOPS.map(function (s, k) {
+      var cls = 'stop', tail = '';
+      if (log[k]) { cls += log[k].broke ? ' broke' : ' kept'; tail = log[k].broke ? '<br>broke' : '<br>kept'; }
+      else if (k === i && !done) { cls += ' now'; tail = '<br>now'; }
+      return '<div class="' + cls + '">' + s.n + tail + '</div>';
+    }).join('');
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rank]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-rank') === rank));
+      b.disabled = log.length > 0;
+    });
+
+    $('standing').textContent = score + ' / 100';
+    $('bar').style.width = score + '%';
+    $('rungs').innerHTML = ['folk', 'more', 'law', 'taboo'].map(function (g) {
+      var n = log.filter(function (x) { return x.broke && !x.excused && x.g === g; }).length;
+      var seen = log.some(function (x) { return x.broke && x.g === g; });
+      return '<div class="rung' + (n ? ' hit' : '') + '"><span>' + (seen ? GRADES[g][0] + ': ' + GRADES[g][1] : 'Not yet met') + '</span><span>' + n + '</span></div>';
+    }).join('');
+
+    if (!done) {
+      var s = STOPS[i];
+      $('place').textContent = 'STOP ' + (i + 1) + ' OF ' + STOPS.length + ' \u00b7 ' + s.place;
+      $('story').textContent = s.story;
+      $('choices').innerHTML = '<button data-c="keep">' + s.keep + '</button><button data-c="br">' + s.br + '</button>';
+    } else {
+      var e = ending();
+      $('place').textContent = 'THE VISIT ENDS';
+      $('story').textContent = e.t + '.';
+      $('choices').innerHTML = '';
+    }
+
+    if (!last) {
+      crowd('', '');
+      $('mood').textContent = 'People are watching the stranger.';
+      $('read').innerHTML = '<h3>Nothing has happened yet</h3><p>A norm is a shared expectation about behavior. You cannot see one written on anyone. Watch what answers you when you keep it and when you break it.</p><p>Choosing how marked the ranks are changes what a missed courtesy means. It is fixed once you act.</p>';
+      return;
+    }
+    crowd(last.reaction, last.g);
+    $('mood').textContent = last.mood;
+    var html = '<h3>' + last.head + '</h3><p>' + last.text + '</p>';
+    if (done) { var end = ending(); html += '<h3>' + end.t + '</h3><p>' + end.body + '</p><p>' + end.moral + ' In another community, or at another time, the same act could sit on a different rung.</p>'; }
+    $('read').innerHTML = html;
+  }
+
+  function choose(broke) {
+    var s = STOPS[i], g = s.g, excused = false, head, text, mood, reaction = '', delta;
+    if (!broke) {
+      delta = s.gain; text = s.kept; mood = 'No one reacts. Life goes on.';
+      head = 'You kept a rule without seeing it enforced';
+    } else {
+      delta = -s.cost; text = s.broke;
+      head = GRADES[g][0] + ': ' + GRADES[g][1];
+      reaction = { folk: 'r1', more: 'r2', law: '', taboo: 'r4' }[g];
+      mood = { folk: 'A few looks. You are merely judged.', more: 'People draw away. You are judged in your character.', law: 'You are punished.', taboo: 'People recoil. The act was unthinkable.' }[g];
+      if (s.ranked) {
+        if (rank === 'slight') {
+          excused = true; delta = 0; reaction = ''; head = 'Folkway missed, and taken for an accident'; mood = 'The baker does not seem to notice.';
+          text = 'Where distinctions of rank are slight, nobody thinks a particular attention is owed. The baker either does not perceive the rudeness or forgives it.';
+        } else {
+          delta = -14; reaction = 'r2'; head = 'Folkway missed, and taken for an insult'; mood = 'The baker turns a shoulder. Others saw.';
+          text = 'Where ranks are sharply marked, everyone knows which attentions are due to whom, so leaving one out reads as meant. The rule is a minor convention, but the structure around it gives it more force.';
+        }
+      }
+    }
+    var before = score;
+    score = Math.max(0, Math.min(100, score + delta));
+    if (broke && g === 'taboo') score = 0;
+    delta = score - before;
+    log.push({ g: g, broke: broke, excused: excused });
+    i++;
+    render({ head: head + (delta ? ' (' + (delta > 0 ? '+' : '') + delta + ' points)' : ''), text: text, mood: mood, reaction: reaction, g: broke ? g : '' });
+  }
+
+  function reset() { i = 0; score = 60; log = []; rank = 'slight'; render(null); }
+
+  $('choices').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    first();
+    choose(b.getAttribute('data-c') === 'br');
+    var n = $('choices').querySelector('button');
+    if (n) n.focus({ preventScroll: true });
+  });
+
+  document.querySelector('.ranks').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    first();
+    rank = b.getAttribute('data-rank');
+    render(null);
+  });
+
+  $('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w17-lesson1-the-sociological-imagination-a-return-to-the-beg.html",
+   "week": 17,
+   "lesson": 1,
+   "title": "The Sociological Imagination: A Return to the Beginning",
+   "folder": "Week 17/Lesson 1",
+   "heading": "Week 17 · Lesson 17.01",
+   "activities": [
+    {
+     "name": "Lesson 17.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "The Sociological Imagination: A Return to the Beginning"
+      },
+      {
+       "type": "moment",
+       "text": "At the start of the course you were told what sociology was for. Has it delivered?"
+      },
+      {
+       "type": "moment",
+       "text": "Comte calls his new science \"social physics\" before renaming it sociology, built from Latin socius and Greek logos . What is gained, and what is lost, in trading a name built on \"physics\" for one built on \"the study of.\" Having finished the course, which name better describes what you actually did in it?"
+      },
+      {
+       "type": "picture",
+       "img": "w17-chicago-breadline-1931.jpg",
+       "label": "Unemployed men outside a Chicago soup kitchen, February 1931",
+       "credit": "Unknown photographer, 1931. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w17-lesson2-final-examination-preparation-and-capstone-works.html",
+   "week": 17,
+   "lesson": 2,
+   "title": "Final Examination Preparation and Capstone Workshop",
+   "folder": "Week 17/Lesson 2",
+   "heading": "Week 17 · Lesson 17.02",
+   "activities": [
+    {
+     "name": "Lesson 17.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Final Examination Preparation and Capstone Workshop"
+      },
+      {
+       "type": "moment",
+       "text": "Two tasks remain: the Final Examination, and the paper that shows the course can be used."
+      },
+      {
+       "type": "moment",
+       "text": "One source that supplies a concept applicable to an institution: Durkheim’s social fact, Weber’s authority types, Marx and Engels on class, or Smith on the division of labor."
+      },
+      {
+       "type": "moment",
+       "text": "One source that supplies a method for looking, not only a label: Durkheim’s criteria for a social fact, or Aristotle’s move from household to village to city. Both transfer to an unfamiliar community."
+      },
+      {
+       "type": "moment",
+       "text": "One source that allows pushback . The strongest Capstones use one thinker to criticize another’s account of the same institution."
+      },
+      {
+       "type": "picture",
+       "img": "w17-bingham-verdict-of-the-people.jpg",
+       "label": "The Verdict of the People ",
+       "caption": "The Verdict of the People : a Missouri town gathers at its courthouse to hear election returns, the street, shops, and balconies full of neighbors.",
+       "credit": "George Caleb Bingham, 1854–1855. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

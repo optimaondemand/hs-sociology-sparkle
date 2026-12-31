@@ -1,0 +1,174 @@
+<!--
+  Built from: 03_Development/week-13/lesson-13-01.html (Urbanization and Modern Society)
+  Grounding (concept, term or number -> lesson PART):
+    village of six hundred (the check-in's small town), strangers, constant stimulation, blasé
+      attitude as protective reserve and not indifference -> PART 1
+    urbanism as a way of life, anonymity, secondary relationships, blasé attitude -> KEY TERMS
+    natural areas (business district, bohemian quarter); size, density, heterogeneity; primary
+      group ties; Wirth -> PART 2
+    Jacobs: mixed uses, active sidewalks, sidewalk ballet, public trust among people who are not
+      personal friends; neighbourhoods keep primary ties -> PART 3
+    shopkeepers, stoop-sitters, dog walkers; argument on the platform; neighbours of ten years
+      -> PART 3
+  The street, the crowd counts and every meter value are toy values of this model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; A Walk Through the City</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#1a2340;font-size:16px;line-height:1.5}
+.optima-widget{background:#F4F9FC;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:18px 20px;max-width:960px;margin:0 auto}
+.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:6px}
+.setup{font-size:17px;color:#0E1C42;margin:0 0 12px}
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
+.r{border:1.5px solid #D0D9E8;background:#fff;border-radius:6px;padding:4px;text-align:center;font-size:13px;line-height:1.3}
+.r.now{border-color:#C7922C;background:#FDF6E6;font-weight:600}
+.r.done{background:#EEF1F8;border-color:#0E1C42}
+.street{background:#fff;border:1px solid #D0D9E8;border-radius:8px;padding:10px 12px}
+.houses{display:flex;gap:6px;margin-bottom:8px}
+.h{flex:1;background:#0E1C42;color:#fff;border-radius:8px 8px 0 0;font-size:13px;text-align:center;padding:12px 3px 6px;line-height:1.25;min-width:0}
+.crowd{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:#EEF1F8;border-radius:0 0 6px 6px;padding:8px;min-height:104px}
+.p{width:18px;height:28px;border-radius:9px 9px 3px 3px;border:1.5px solid #9AA8C4;background:#fff}
+.p.in{background:#2196D0;border-color:#0E1C42}
+.key{font-size:14px;color:#4a5a78;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.key i{display:inline-block;width:11px;height:14px;border-radius:5px 5px 2px 2px;border:1.5px solid #9AA8C4;margin-right:5px;vertical-align:-2px}
+.key i.in{background:#2196D0;border-color:#0E1C42}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.panel{background:#fff;border:1px solid #D0D9E8;border-radius:8px;padding:12px 14px}
+.scene{margin:0 0 10px;color:#0E1C42;font-size:17px}
+label{display:block;font-weight:600;color:#0E1C42;font-size:15px}
+input[type=range]{width:100%;accent-color:#2196D0;height:30px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#4a5a78}
+.go{display:block;width:100%;margin-top:8px;font:inherit;font-size:15px;font-weight:600;background:#FDF6E6;border:1.5px solid #C7922C;border-radius:7px;padding:8px;cursor:pointer;color:#1a2340}
+button:focus-visible,input:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
+.meter{margin-bottom:9px}
+.mh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar{height:11px;background:#EEF1F8;border-radius:6px;overflow:hidden;margin-top:3px}
+.bar div{height:100%;background:#2196D0;transition:width .35s}
+.read{background:#fff;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:12px 16px;margin-top:12px;min-height:130px}
+.read h3{margin:0 0 6px;font-size:18px;color:#0E1C42}
+.read p{margin:0}
+.widget-reset{background:#fff;border:1px solid #C7922C;color:#7a5a12;border-radius:6px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px}
+@media(max-width:700px){.optima-widget{padding:14px 12px}.cols{grid-template-columns:1fr}.r{font-size:12px;padding:3px 1px}.h{font-size:12px}.p{width:14px;height:23px}.crowd{gap:4px}}
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#127961; SIMULATION &middot; A WALK THROUGH THE CITY</div>
+  <p class="setup">You have just moved from a village of six hundred, where you knew nearly everyone, to a great city. Walk home. At each block, set how much of the people and noise you take in.</p>
+  <div class="route" id="route"></div>
+  <div class="street">
+    <div class="houses" id="houses"></div>
+    <div class="crowd" id="crowd" role="img"></div>
+    <div class="key"><span><i class="in"></i>You take this in</span><span><i></i>You pass over this</span><span id="count"></span></div>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <p class="scene" id="scene"></p>
+      <div id="controls">
+        <label for="att">Attention on this block: <span id="av"></span></label>
+        <input type="range" id="att" min="0" max="100" step="5">
+        <div class="ends"><span>Pass with reserve</span><span>Take in everyone</span></div>
+        <button type="button" class="go" id="go">Walk the block</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="meter"><div class="mh"><span>Strain on your mind</span><b id="v0"></b></div><div class="bar"><div id="b0"></div></div></div>
+      <div class="meter"><div class="mh"><span>Protective reserve (blas&eacute; attitude)</span><b id="v1"></b></div><div class="bar"><div id="b1"></div></div></div>
+      <div class="meter"><div class="mh"><span>Trust others show you</span><b id="v2"></b></div><div class="bar"><div id="b2"></div></div></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite"><h3 id="rh"></h3><p id="rb"></p></div>
+  <button type="button" class="widget-reset">Reset</button>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var sent=false,S;
+var B=[
+ {n:'Platform',crowd:45,give:.02,houses:['Station','Trains','Newsstand'],
+  t:'The station platform. Crowds, announcements, and a loud argument a few steps away.',
+  hi:'You follow the argument and read face after face. Nobody expects it, and few look back.',
+  lo:'You step around the argument without breaking stride. Those around you do the same, and no one takes offence.'},
+ {n:'Business district',crowd:35,give:.08,houses:['Bank','Offices','Counter'],
+  t:'The business district, one of the city\u2019s specialised areas. A clerk serves a long line.',
+  hi:'You ask the clerk about their life. The answer is polite and brief: this relationship is for one transaction, and it ends when the transaction does.',
+  lo:'You pay and move on. The clerk and you deal as functions to one another, a secondary relationship in Wirth\u2019s sense.'},
+ {n:'Bohemian quarter',crowd:40,give:.12,houses:['Studio','Theatre','Grocery'],
+  t:'The bohemian quarter. Many ways of dressing, speaking and living share one dense street.',
+  hi:'You take in the variety. It is vivid and tiring, and a few people return your interest.',
+  lo:'You let the variety slide past. Anonymity lets everyone here live as they like, you included.'},
+ {n:'Mixed street',crowd:25,give:.38,houses:['Shop and homes','Stoops','Caf\u00e9'],
+  t:'A mixed-use street: shopkeepers in doorways, people on stoops, dog walkers on an active sidewalk.',
+  hi:'A shopkeeper greets you and a stoop-sitter watches your bag while you tie a shoe. These people are not your friends, yet they keep an informal watch together.',
+  lo:'You pass through the sidewalk ballet without joining it. The watch goes on around you, and you remain a stranger to it.'},
+ {n:'Your block',crowd:15,give:.32,houses:['Your door','Next door','Corner'],
+  t:'Your own block. The family next door is outside.',
+  hi:'You stop and talk. A tie that is more than a name can begin here: later research found that city neighbourhoods do form real solidarity.',
+  lo:'You nod and go in. It is possible to live beside a family for ten years and know only their names.'}
+];
+var rt=$('route'),cr=$('crowd');
+B.forEach(function(b){var d=document.createElement('div');d.className='r';rt.appendChild(d);});
+function reset(){S={i:0,att:50,strain:0,res:0,w:0,sum:0,trust:0,over:false,h:null,b:null};render();}
+function mark(){if(!sent){sent=true;try{parent.postMessage({oblImmersive:true},'*');}catch(e){}}}
+function cap(){return S.over?40:100;}
+function walk(){
+ mark();
+ var b=B[S.i],a=Math.min(S.att,cap()),stim=b.crowd*2;
+ S.strain=Math.max(0,S.strain+Math.round(stim*a/100*0.7)-15);
+ S.w+=stim;S.sum+=stim*(100-a);
+ S.trust=Math.min(100,S.trust+Math.round(a*b.give*(1-S.res/250)));
+ var hit=false;
+ if(S.strain>=100){S.strain=100;if(!S.over){S.over=true;hit=true;}}
+ S.res=Math.round(S.sum/S.w);
+ if(S.over)S.res=Math.max(S.res,70);
+ S.h=b.n+(a>=50?': you attend':': you hold back');
+ S.b=a>=50?b.hi:b.lo;
+ if(hit)S.b+=' It is more than you can carry. Your mind raises its guard, and for the rest of the walk you cannot attend beyond 40. Simmel describes adaptation here, not breakdown.';
+ S.i++;
+ if(S.i===5)finish();
+ else S.att=Math.min(S.att,cap());
+ render();
+ (S.i<5?$('att'):document.querySelector('.widget-reset')).focus({preventScroll:true});
+}
+function finish(){
+ var h,t;
+ if(S.over){h='Where it ends: overwhelmed, then guarded';t='You tried to meet the city as you met your village, and the reserve arrived anyway. On Simmel\u2019s account the blas\u00e9 attitude is produced by the conditions of city life, whatever your own temperament.';}
+ else if(S.trust>=40){h='Where it ends: known among strangers';t='Your attention met a street that could return it. Jacobs argues that dense, mixed, active streets produce trust and a real form of community among people who are not personal friends.';}
+ else if(S.res>=65){h='Where it ends: the metropolitan reserve';t='Your mind is protected and your ties are thin. Simmel calls the reserve a protection, not indifference to people. Wirth argues that a life of such shallow, secondary relationships weakens the bonds that held smaller communities together. Later research found that picture somewhat overdrawn.';}
+ else {h='Where it ends: stretched and still a stranger';t='You gave much attention in places that could not return it. The city does not simply remove community, but where you spend attention decides which mechanism does the most work on you.';}
+ S.h=h;S.b=S.b+' '+t;
+}
+function set(i,txt,p){$('v'+i).textContent=txt;$('b'+i).style.width=p+'%';}
+function crowd(){
+ var b=B[Math.min(S.i,4)],a=Math.min(S.att,cap()),n=b.crowd,k=Math.round(n*a/100);
+ cr.innerHTML='';
+ for(var i=0;i<n;i++){var d=document.createElement('div');d.className='p'+(((i*7)%n)<k?' in':'');cr.appendChild(d);}
+ cr.setAttribute('aria-label',n+' figures on the street, '+k+' taken in');
+ $('count').textContent=k+' of '+n+' figures taken in';
+ $('av').textContent=a+' of 100'+(S.over?' (guard raised: limit 40)':'');
+}
+function render(){
+ var done=S.i>=5,b=B[Math.min(S.i,4)];
+ [].forEach.call(rt.children,function(d,i){d.className='r'+(i===S.i?' now':i<S.i?' done':'');d.textContent=B[i].n;});
+ $('houses').innerHTML=b.houses.map(function(x){return '<div class="h">'+x+'</div>';}).join('');
+ $('att').value=S.att;
+ $('scene').textContent=done?'You are indoors. Reset and walk the same streets with your attention spent differently.':'Block '+(S.i+1)+' of 5. '+b.t;
+ $('controls').style.display=done?'none':'';
+ crowd();
+ set(0,S.strain+' of 100',S.strain);set(1,S.res+' of 100',S.res);set(2,S.trust+' of 100',S.trust);
+ $('rh').textContent=S.h||'What does a city ask of a mind?';
+ $('rb').textContent=S.b||'In the village your attention went to a small, stable set of people. Here it is asked for by strangers from every direction. Move the control, then walk the block.';
+}
+$('att').oninput=function(){mark();S.att=Math.min(+this.value,cap());this.value=S.att;crowd();};
+$('go').onclick=walk;
+document.querySelector('.widget-reset').onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>

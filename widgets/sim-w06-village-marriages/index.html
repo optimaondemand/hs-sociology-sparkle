@@ -1,0 +1,211 @@
+<!--
+  Sociology Honors, immersive simulation, Week 6.
+  Built from: 03_Development/week-06/lesson-06-01.html
+
+  Grounding (term, claim or number : lesson PART)
+    monogamy, polygyny, polyandry : PART 2
+    what a society's rules permit versus what its members practice;
+      a rule allowing several wives does not supply them : PART 4
+    worked example: 20 men and 20 women; one man with 4 wives, one with 3, three with 2,
+      seven with 1, eight with none; 7 of 12 husbands (58 percent) monogamous;
+      8 of 20 men (40 percent) cannot marry; the highest-status men use polygyny : PART 4
+    polygynous marriages 3 to 20 percent among tropical African foraging peoples whose
+      rules permit polygyny (Henrich, Boyd and Richerson 2012) : PART 4
+    large pools of unmarried low-status men associated with crime and violence; cross-sectional
+      data alone cannot prove cause; longitudinal studies carry the causal claim : PART 4
+    monogamy enforced by norm or law keeps the pool small; the question about a society that
+      permits polygyny but almost never practices it : PART 4
+  The village is a model. Its numbers beyond the worked example are the student's own settings.
+  No quotation from any thinker is used.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Twenty Households</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F9FC; color: #1a2340; font-size: 16px; }
+  .optima-widget { background: #EEF1F8; border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 16px 18px; max-width: 980px; margin: 0 auto; }
+  .widget-kicker { font-size:12px; color: #1B6A94; letter-spacing: .4px; margin-bottom: 8px; }
+  .setup { font-size: 17px; color: #0E1C42; line-height: 1.5; margin: 0 0 12px; }
+  .cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap: 12px; align-items: start; }
+  .panel { background: #fff; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  h3 { font-size: 16px; font-weight: 600; color: #0E1C42; margin: 0 0 8px; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #C7922C; outline-offset: 2px; }
+  .rule { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .rule button { font-size: 15px; line-height: 1.3; background: #fff; color: #0E1C42; border: 1.5px solid #9FB0CC; border-radius: 8px; padding: 9px 8px; }
+  .rule button[aria-pressed="true"] { background: #0E1C42; border-color: #0E1C42; color: #fff; }
+  .sl { margin-bottom: 8px; }
+  .sl label { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
+  .sl input { width: 100%; accent-color: #2196D0; }
+  .sl input:disabled { opacity: .4; }
+  .note { font-size: 14px; color: #4a5a78; line-height: 1.4; min-height: 40px; margin: 0 0 8px; }
+  .pre { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pre button { font-size: 14px; background: #F4F9FC; border: 1px solid #2196D0; color: #0E1C42; border-radius: 6px; padding: 7px 10px; }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; }
+  .man { border-radius: 6px; border: 1px solid #D0D9E8; border-top-width: 5px; padding: 3px 2px 4px; text-align: center; background: #fff; min-height: 68px; }
+  .man.many { border-color: #2196D0; background: #E2F4FB; }
+  .man.one { border-color: #C7922C; background: #FDF3E3; }
+  .man.none { border-style: dashed; border-color: #8894ad; background: #EEF1F8; }
+  .man small { display: block; font-size: 12px; color: #4a5a78; }
+  .man b { display: block; font-size: 15px; font-weight: 600; color: #0E1C42; }
+  .dots { display: flex; justify-content: center; gap: 3px; margin-top: 3px; min-height: 9px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #0E1C42; }
+  .legend { font-size: 13px; color: #4a5a78; margin: 6px 0 10px; line-height: 1.4; }
+  .count { margin-bottom: 8px; }
+  .count .t { font-size: 15px; margin-bottom: 3px; }
+  .bar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: #EEF1F8; }
+  .bar span { display: block; height: 100%; }
+  .c-many { background: #2196D0; } .c-one { background: #C7922C; }
+  .c-none { background: repeating-linear-gradient(45deg, #8894ad 0 4px, #c3cbdc 4px 8px); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+  .stat { background: #0E1C42; color: #fff; border-radius: 7px; padding: 8px 6px; text-align: center; }
+  .stat b { display: block; font-size: 22px; font-weight: 600; }
+  .stat span { font-size: 13px; line-height: 1.3; display: block; }
+  .read { background: #fff; border: 1px solid #D0D9E8; border-top: 4px solid #C7922C; border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  .read-l { font-size: 12px; color: #8a6418; margin-bottom: 4px; }
+  .read-t { font-size: 18px; color: #0E1C42; margin-bottom: 4px; }
+  .read-b { font-size: 16px; line-height: 1.55; }
+  .widget-reset { font-size: 14px; background: #fff; border: 1px solid #C7922C; color: #7d5a14; border-radius: 6px; padding: 7px 14px; margin-top: 10px; }
+  @media (max-width: 700px) { body { padding: 8px; } .optima-widget { padding: 12px 10px; } .cols { grid-template-columns: minmax(0,1fr); } .panel { padding: 10px; } }
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#9889; TRY IT &middot; PERMITTED AND PRACTICED</div>
+  <p class="setup">You keep the household register of a model village: 20 men and 20 women, and every woman marries. You set the rule and how many men take more than one wife. The highest-status men take them first.</p>
+  <div class="cols">
+    <div class="panel">
+      <h3>The village rule</h3>
+      <div class="rule" role="group" aria-label="The village rule">
+        <button type="button" id="r-mono" aria-pressed="true">Monogamy required by law or norm</button>
+        <button type="button" id="r-poly" aria-pressed="false">Polygyny permitted</button>
+      </div>
+      <div class="sl"><label for="s4"><span>Men with 4 wives</span><b id="v4">0</b></label><input type="range" id="s4" min="0" max="5" step="1" value="0"></div>
+      <div class="sl"><label for="s3"><span>Men with 3 wives</span><b id="v3">0</b></label><input type="range" id="s3" min="0" max="6" step="1" value="0"></div>
+      <div class="sl"><label for="s2"><span>Men with 2 wives</span><b id="v2">0</b></label><input type="range" id="s2" min="0" max="10" step="1" value="0"></div>
+      <div class="note" id="note" aria-live="polite"></div>
+      <h3>Registers to try</h3>
+      <div class="pre">
+        <button type="button" data-p="0,0,0">Permitted, nobody does it</button>
+        <button type="button" data-p="0,0,1">One man takes a second wife</button>
+        <button type="button" data-p="1,1,3">The twenty-men worked example</button>
+        <button type="button" data-p="5,0,0">Five men take four wives each</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Households, in order of the man's standing</h3>
+      <div class="grid" id="grid"></div>
+      <div class="legend">Blue: two or more wives. Gold: one wife. Dashed grey: no wife. Each dot is one woman.</div>
+      <div class="count"><div class="t" id="t1"></div><div class="bar" id="b1" role="img"></div></div>
+      <div class="count"><div class="t" id="t2"></div><div class="bar" id="b2" role="img"></div></div>
+      <div class="stats">
+        <div class="stat"><b id="k1"></b><span>women married</span></div>
+        <div class="stat"><b id="k2"></b><span>marriages with one wife</span></div>
+        <div class="stat"><b id="k3"></b><span>men who cannot marry</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite">
+    <div class="read-l">WHAT THE REGISTER SHOWS</div>
+    <div class="read-t" id="rt"></div>
+    <div class="read-b" id="rb"></div>
+    <button type="button" class="widget-reset" id="reset">Reset</button>
+  </div>
+</div>
+<script>
+(function () {
+  var poly = false, told = false, msg = '';
+  function $(id) { return document.getElementById(id); }
+  function first() { if (!told) { told = true; try { parent.postMessage({ oblImmersive: true }, '*'); } catch (e) {} } }
+  function vals() { return [+$('s4').value, +$('s3').value, +$('s2').value]; }
+
+  function clamp(id, size) {
+    var el = $(id), v = vals(), used = 4 * v[0] + 3 * v[1] + 2 * v[2];
+    var others = used - size * (+el.value);
+    var max = Math.floor((20 - others) / size);
+    msg = '';
+    if (+el.value > max) { el.value = max; msg = 'There are only 20 women. The other large households already take too many for another with ' + size + ' wives.'; }
+  }
+
+  function segs(el, parts, total) {
+    el.innerHTML = '';
+    parts.forEach(function (p) { var s = document.createElement('span'); s.className = p[1]; s.style.width = (100 * p[0] / total) + '%'; el.appendChild(s); });
+  }
+
+  function render() {
+    var v = poly ? vals() : [0, 0, 0];
+    var men = [], i;
+    for (i = 0; i < v[0]; i++) men.push(4);
+    for (i = 0; i < v[1]; i++) men.push(3);
+    for (i = 0; i < v[2]; i++) men.push(2);
+    var taken = 4 * v[0] + 3 * v[1] + 2 * v[2];
+    for (i = 0; i < 20 - taken; i++) men.push(1);
+    while (men.length < 20) men.push(0);
+    var many = v[0] + v[1] + v[2], one = 20 - taken, none = 20 - many - one, husbands = many + one;
+    var monoPct = Math.round(100 * one / husbands), manyPct = 100 - monoPct, nonePct = Math.round(100 * none / 20);
+
+    var g = $('grid'); g.innerHTML = '';
+    men.forEach(function (n, k) {
+      var d = document.createElement('div');
+      d.className = 'man ' + (n > 1 ? 'many' : n === 1 ? 'one' : 'none');
+      var dots = ''; for (var j = 0; j < n; j++) dots += '<i></i>';
+      d.innerHTML = '<small>Man ' + (k + 1) + '</small><b>' + (n === 0 ? 'none' : n + (n === 1 ? ' wife' : ' wives')) + '</b><div class="dots">' + dots + '</div>';
+      g.appendChild(d);
+    });
+    $('v4').textContent = v[0]; $('v3').textContent = v[1]; $('v2').textContent = v[2];
+    ['s4', 's3', 's2'].forEach(function (id) { $(id).disabled = !poly; });
+    $('r-mono').setAttribute('aria-pressed', !poly); $('r-poly').setAttribute('aria-pressed', poly);
+    $('note').textContent = !poly ? 'Under this rule no man takes a second wife, so the sliders are locked.' : (msg || 'The rule now allows several wives. It does not supply them: each one comes out of the same 20.');
+
+    $('t1').textContent = 'Counted by marriages (' + husbands + '): ' + monoPct + ' percent have one wife';
+    segs($('b1'), [[many, 'c-many'], [one, 'c-one']], husbands);
+    $('b1').setAttribute('aria-label', many + ' polygynous marriages and ' + one + ' monogamous marriages');
+    $('t2').textContent = 'Counted by men (20): ' + nonePct + ' percent have no wife';
+    segs($('b2'), [[many, 'c-many'], [one, 'c-one'], [none, 'c-none']], 20);
+    $('b2').setAttribute('aria-label', many + ' men with several wives, ' + one + ' with one, ' + none + ' with none');
+    $('k1').textContent = '20 of 20';
+    $('k2').textContent = one + ' of ' + husbands;
+    $('k3').textContent = none + ' of 20';
+
+    var t, b;
+    if (!poly) {
+      t = 'Monogamy held in place: nobody is left over';
+      b = 'With equal numbers and one wife to a husband, this model leaves no man unable to marry. Henrich, Boyd, and Richerson argue that societies enforcing monogamy by norm or law keep the pool of unmarried men small, and that this advantage to the whole group helps explain why the form spread with large and complex societies.';
+    } else if (many === 0) {
+      t = 'Permitted, and not practiced';
+      b = 'The village would be tallied among societies that permit polygyny, yet its households are identical to those under required monogamy. The rule and the practice are two different facts. Ask of any evidence about unmarried men: could it tell this village apart from a strictly monogamous one?';
+    } else if (one > many) {
+      var isEx = v[0] === 1 && v[1] === 1 && v[2] === 3;
+      t = 'Most marriages are monogamous, and ' + none + (none === 1 ? ' man is' : ' men are') + ' shut out';
+      b = (isEx ? 'This is the worked example: 7 of 12 husbands have one wife, and 8 of 20 men cannot marry. ' : '') + 'Counted by marriages, monogamy is still the most common form here (' + monoPct + ' percent). Counted by men, ' + none + ' of 20 are excluded. The men without wives are the lowest in standing. ';
+      if (manyPct <= 20) b += 'Your share of polygynous marriages, ' + manyPct + ' percent, falls within the 3 to 20 percent reported among tropical African foraging peoples whose rules permit polygyny. ';
+      else b += 'Your share of polygynous marriages, ' + manyPct + ' percent, is above the 3 to 20 percent reported among tropical African foraging peoples whose rules permit polygyny. ';
+    } else {
+      t = one === many ? 'Half the marriages here are polygynous' : 'Most marriages here are polygynous';
+      b = 'You have built a village where ' + manyPct + ' percent of marriages are polygynous, and ' + none + ' of 20 men cannot marry. That is possible to set in a model. It is a separate claim from saying that most societies permit polygyny, which does not show that most marriages anywhere take this form. ';
+    }
+    if (poly && many > 0 && none >= 5) b += 'Large pools of unmarried low-status men are associated with more crime and violence. Comparing societies at one moment cannot by itself prove that being unmarried causes crime; the causal claim rests on studies that follow the same men through married and unmarried periods.';
+    $('rt').textContent = t; $('rb').textContent = b;
+  }
+
+  $('r-mono').addEventListener('click', function () { first(); poly = false; msg = ''; render(); });
+  $('r-poly').addEventListener('click', function () { first(); poly = true; msg = ''; render(); });
+  [['s4', 4], ['s3', 3], ['s2', 2]].forEach(function (p) {
+    $(p[0]).addEventListener('input', function () { first(); clamp(p[0], p[1]); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pre button'), function (btn) {
+    btn.addEventListener('click', function () {
+      first(); var v = btn.getAttribute('data-p').split(',');
+      poly = true; msg = ''; $('s4').value = v[0]; $('s3').value = v[1]; $('s2').value = v[2]; render();
+    });
+  });
+  $('reset').addEventListener('click', function () { first(); poly = false; msg = ''; $('s4').value = 0; $('s3').value = 0; $('s2').value = 0; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

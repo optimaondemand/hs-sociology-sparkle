@@ -1,0 +1,93 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w14-lesson1-media-culture-and-identity.html",
+   "week": 14,
+   "lesson": 1,
+   "title": "Media, Culture, and Identity",
+   "folder": "Week 14/Lesson 1",
+   "heading": "Week 14 · Lesson 14.01",
+   "activities": [
+    {
+     "name": "Lesson 14.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Media, Culture, and Identity"
+      },
+      {
+       "type": "moment",
+       "text": "If the person telling most of your stories has never met you and is paid by how long you keep watching, what happens to the stories?"
+      },
+      {
+       "type": "moment",
+       "text": "Plato argues that poetry, his term for what we might broadly call media, shapes character because it presents models of thought, feeling, and action that audiences internalize through imitation. Does this argument apply to contemporary media? What would Plato say about a social media influencer?"
+      },
+      {
+       "type": "moment",
+       "text": "Plato proposes excluding certain kinds of imitation from his ideal city. Is this an obviously wrong position, or does it contain a point that contemporary critics of media might share? What is the strongest Platonic argument for some form of cultural regulation?"
+      },
+      {
+       "type": "moment",
+       "text": "Stuart Hall's active audience model might look like the modern answer to Plato: audiences are not passive imitators but active decoders. Does this fully answer Plato's concern, or does Plato's argument survive Hall's response? Be specific about what each thinker would say to the other."
+      },
+      {
+       "type": "moment",
+       "text": "Plato's concern is specifically the formation of character, what he elsewhere calls the soul. Is the formation of character a legitimate object of cultural criticism, or is that question too private to be subject to social analysis?"
+      },
+      {
+       "type": "picture",
+       "img": "w14-kinetoscope-parlor.jpg",
+       "label": "A Kinetoscope parlor, 1895",
+       "credit": "San Francisco, c. 1894–95. Unknown photographer. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w14-lesson2-globalization-and-cultural-change.html",
+   "week": 14,
+   "lesson": 2,
+   "title": "Globalization and Cultural Change",
+   "folder": "Week 14/Lesson 2",
+   "heading": "Week 14 · Lesson 14.02",
+   "activities": [
+    {
+     "name": "Lesson 14.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Globalization and Cultural Change"
+      },
+      {
+       "type": "moment",
+       "text": "Is the world becoming one culture, or a great many new ones?"
+      },
+      {
+       "type": "picture",
+       "img": "w14-nanban-screen.jpg",
+       "label": "A Japanese artist's painting of Portuguese traders arriving in Japan, c",
+       "credit": "Kano Domi, late 16th to early 17th century. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "w14-ford-assembly-line.jpg",
+       "label": "Workers on a Ford assembly line, 1913",
+       "credit": "Unknown photographer, 1913. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

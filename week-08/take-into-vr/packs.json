@@ -1,0 +1,91 @@
+{
+ "module": "Sociology Honors",
+ "look": {
+  "accent": "#C7922C",
+  "paper": "#FFFFFF",
+  "ink": "#0E1C42",
+  "muted": "#4a5a78"
+ },
+ "lessons": [
+  {
+   "page": "w8-lesson1-the-quest-for-community-and-the-intermediate-ins.html",
+   "week": 8,
+   "lesson": 1,
+   "title": "Nisbet: The Quest for Community and the Intermediate Institution",
+   "folder": "Week 8/Lesson 1",
+   "heading": "Week 8 · Lesson 8.01",
+   "activities": [
+    {
+     "name": "Lesson 8.01",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "The Quest for Community and the Intermediate Institution"
+      },
+      {
+       "type": "moment",
+       "text": "Why would the most educated societies in history produce the century's worst tyrannies?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville observes that Americans form associations for political purposes and for civil purposes. What is the difference between the two, in his own terms? Why does he think civil associations matter as much as political ones?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville describes voluntary associations as schools of political skill. What specific skills does participation in an association teach, according to the text? How do these skills transfer to political life?"
+      },
+      {
+       "type": "moment",
+       "text": "What is Tocqueville's argument about the relationship between freedom of association and freedom of the press? Why does he think the two cannot be separated?"
+      },
+      {
+       "type": "moment",
+       "text": "Nisbet, writing a century after Tocqueville, argues that intermediate institutions had been systematically weakened in the intervening century. Based on Tocqueville's own analysis here, what would he predict the consequences of that weakening would be?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "w8-lesson2-social-capital-and-the-decline-of-community.html",
+   "week": 8,
+   "lesson": 2,
+   "title": "Putnam: Social Capital and the Decline of Community",
+   "folder": "Week 8/Lesson 2",
+   "heading": "Week 8 · Lesson 8.02",
+   "activities": [
+    {
+     "name": "Lesson 8.02",
+     "folder": "Cards",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Putnam: Social Capital and the Decline of Community"
+      },
+      {
+       "type": "moment",
+       "text": "Could you prove that a nation is joining fewer things together, and that it matters?"
+      },
+      {
+       "type": "moment",
+       "text": "Tocqueville argues there is a \"necessary connection\" between equality of conditions and the habit of civil association. State his argument in your own words: why does equality make association more necessary, and why does it simultaneously make association harder to form?"
+      },
+      {
+       "type": "moment",
+       "text": "He warns that if citizens do not acquire the habit of civil association, the government will step in and perform tasks associations once performed. What specific consequences does he predict follow from that substitution? Compare this to Nisbet's account of intermediate institutions."
+      },
+      {
+       "type": "moment",
+       "text": "He claims associations do something for \"feelings and opinions\" that a government cannot do, comparable to what an aristocracy once did by example. What is that function, and why does he think a democratic government cannot perform it?"
+      },
+      {
+       "type": "moment",
+       "text": "Putnam's central claim is that this habit has been declining in America. Based on what Tocqueville says associations actually do, what would be lost, specifically, if his claim is correct? Name something more precise than \"community.\""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

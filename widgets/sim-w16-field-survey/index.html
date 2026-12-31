@@ -1,0 +1,205 @@
+<!--
+  Sociology (Florida 2108300) · Simulation · Week 16
+  Built from: 03_Development/week-16/lesson-16-02.html
+
+  Where each concept comes from:
+    PART 1  A community's institutions: family, economic life, civic and religious life,
+            handling of social change; assess strengths and weaknesses; watch for patterns,
+            tensions and strengths rather than a first impression.
+    PART 2  Social flourishing; indicators (civic participation, trust, associational density,
+            family stability, economic participation, intergenerational continuity); the choice
+            of indicators reflects a theoretical commitment.
+    PART 3  Frameworks and their questions: Durkheim's solidarity (mechanical or organic bonds,
+            under strain); Weber's rationalization or Marx's alienation (connect people or
+            process them); Tocqueville's voluntary associations (what membership binds people
+            to); Tonnies's Gemeinschaft and Gesellschaft, Putnam's social capital (change
+            absorbed by bonds or eroding them); other matches are possible.
+    PART 4  What stands between the individual and the state or market: strong, thin or gone;
+            Putnam: declining trust and declining membership.
+
+  Invented for the scenario: the town of Tallow Reach, everyone and everything in it, its
+  numbers (labelled as a model) and the strength or weakness each question picks out.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Survey of Tallow Reach</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#F4F9FC;color:#1a2340;font-size:16px}
+.optima-widget{max-width:1060px;margin:0 auto;background:#fff;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:16px 18px}
+.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:4px}
+.setup{margin:0 0 10px;line-height:1.45;color:#0E1C42;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
+.street{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;border-bottom:8px solid #6b7a99;background:#EEF1F8;border-radius:8px 8px 0 0;padding:8px 8px 0}
+.bld{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:stretch;color:#0E1C42;font-size:16px}
+.roof{height:22px;background:#0E1C42;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.wall{background:#fff;border:2px solid #0E1C42;border-bottom:0;padding:5px 4px;min-height:58px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.wall small{font-size:13px;color:#1B6A94}
+.bld[aria-pressed="true"] .wall{background:#0E1C42;color:#fff}
+.bld[aria-pressed="true"] .wall small{color:#55C8E8}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:10px;align-items:start}
+.visit{border:1px solid #D0D9E8;border-radius:8px;padding:10px 12px}
+.visit p{margin:0 0 8px;line-height:1.45}
+.q{font-weight:600;color:#0E1C42}
+.lenses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.lenses button{font-size:16px;line-height:1.25;text-align:left;border:1.5px solid #D0D9E8;background:#fff;color:#0E1C42;border-radius:7px;padding:5px 9px}
+.lenses button:hover{border-color:#55C8E8}
+.lenses button[aria-pressed="true"]{background:#0E1C42;border-color:#0E1C42;color:#fff}
+.note{background:#F4F9FC;border-left:4px solid #2196D0;border-radius:4px;padding:8px 10px;line-height:1.45;min-height:118px}
+.book{background:#EEF1F8;border-radius:8px;padding:10px 12px}
+.book h3{margin:0 0 6px;font-size:16px;color:#0E1C42}
+.entry{background:#fff;border-radius:6px;padding:6px 10px;margin-bottom:6px;border-left:5px solid #D0D9E8;line-height:1.3}
+.entry b{color:#0E1C42;font-weight:600}
+.entry span{display:block;font-size:13px}
+.entry.s{border-left-color:#1A6B3D}.entry.s em{color:#1A6B3D}
+.entry.w{border-left-color:#8A1F16}.entry.w em{color:#8A1F16}
+.entry.m{border-left-color:#C7922C}.entry.m em{color:#7d5a14}
+.entry em{font-style:normal;font-weight:600}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #D0D9E8;margin:4px 0}
+.bar i{display:block;height:100%;transition:width .3s}
+.tally{font-size:13px}
+.read{margin-top:10px;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:10px 14px}
+.read h2{font-size:19px;color:#0E1C42;margin:0 0 4px;font-weight:600}
+.read p{margin:0 0 4px;line-height:1.45}
+.widget-reset{margin-top:8px;background:#fff;border:1px solid #C7922C;color:#7d5a14;border-radius:6px;padding:6px 16px;font-size:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.note{min-height:0}}
+@media(max-width:520px){body{padding:6px}.optima-widget{padding:12px 10px}.street{grid-template-columns:repeat(2,minmax(0,1fr))}.lenses{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#128203; SIMULATION &middot; SURVEY OF TALLOW REACH</div>
+  <p class="setup">You are surveying Tallow Reach, an invented town of 1,000 people in this model. Visit all four places, and at each one choose the question you will look with. You can return and change it.</p>
+  <div class="street" id="street" role="group" aria-label="Places in Tallow Reach"></div>
+  <div class="cols">
+    <div class="visit">
+      <p id="see"></p>
+      <div class="lenses" id="lenses" role="group" aria-label="Framework to apply here"></div>
+      <div class="note" aria-live="polite"><div class="q" id="q"></div><div id="note"></div></div>
+    </div>
+    <div class="book">
+      <h3>Your field notes</h3>
+      <div id="entries"></div>
+      <div class="bar"><i id="bS" style="background:#1A6B3D"></i><i id="bM" style="background:#C7922C"></i><i id="bW" style="background:#8A1F16"></i></div>
+      <div class="tally" id="tally"></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite"><h2 id="rTitle"></h2><div id="rBody"></div></div>
+  <button type="button" class="widget-reset">Reset</button>
+</div>
+<script>
+(function(){
+var F=[
+ {n:'Durkheim: solidarity',q:'Are the bonds mechanical or organic, and what happens under strain?'},
+ {n:'Weber: rationalization',q:'Does this connect people to each other, or process them?'},
+ {n:'Marx: alienation',q:'Does work here connect people to each other, or process them?'},
+ {n:'Tocqueville: associations',q:'What does membership actually bind people to?'},
+ {n:'Tönnies: community and society',q:'Is change absorbed by existing bonds, or does it erode them?'},
+ {n:'Putnam: social capital',q:'What has happened to trust and membership?'}
+];
+var P=[
+ {n:'The Adeyemi house',k:'Family',see:'You sit down to supper with three generations. The grandmother minds the children. The eldest daughter works late shifts at the warehouse. When the father was out of work last winter, neighbours from the chapel brought food.',
+  v:[['s','Likeness still holds this house together, and it held under strain: people who share a life and a faith closed ranks around the father.'],
+     ['s','Little here runs by schedule or written rule. The grandmother does what is needed because these are her people.'],
+     ['w','The daughter’s shifts set when she can be present. Her work takes her from the household and gives it wages, not shared effort.'],
+     ['m','The help came through chapel membership. It binds those inside it closely; a household outside it might have waited.'],
+     ['s','Gemeinschaft is plain here: obligation comes with belonging, and the warehouse hours have been absorbed rather than allowed to break it.'],
+     ['m','Trust among neighbours is real. It runs through one chapel, so it says little about trust across the town.']]},
+ {n:'Market and warehouse',k:'Local economy',see:'On one side, a covered market where stallholders know customers by name and let them pay later. On the other, a warehouse employing 200, where hand scanners set the pace and a distant head office writes the rules.',
+  v:[['m','The warehouse depends on many differing tasks fitting together, an organic bond. Under strain, a contract is all that joins the worker to the head office.'],
+     ['w','At the warehouse the scanner counts, times and directs. Workers are processed; the market’s credit on trust has no column in the accounts.'],
+     ['w','On the warehouse floor each person repeats a motion at a pace set elsewhere. The work does not connect the workers to one another.'],
+     ['m','The stallholders have their own association and settle disputes among themselves. The warehouse staff belong to nothing of the kind.'],
+     ['w','The market’s personal ties are giving way to the warehouse’s impersonal ones: Gesellschaft is growing at Gemeinschaft’s expense.'],
+     ['m','The market still runs on trust, but its share of the town’s buying shrinks each year in this model.']]},
+ {n:'The fire company',k:'Civic association',see:'The volunteer fire company elects its own captain and runs a monthly breakfast in its hall. A generation ago it had 60 members; today it has 25. Those who remain turn out in any weather. Few newcomers join.',
+  v:[['m','The 25 share one strong way of life and answer for each other. Newcomers who differ find no place in a bond built on likeness.'],
+     ['s','No one is handled as a case. Members know each other and do the work themselves.'],
+     ['s','This work joins the people who do it: they choose their captain and see whom their effort protects.'],
+     ['s','Here citizens act together without waiting for the state. Membership binds them to one another and to the safety of the town.'],
+     ['s','A community of the older kind: duty here rests on belonging, not on a contract.'],
+     ['w','Membership has fallen from 60 to 25, and the newcomers stay outside. The stock of social capital is running down.']]},
+ {n:'The town meeting',k:'Handling change',see:'A new road to the warehouse is on the table. Old families sit at the front and speak first. Warehouse newcomers stand at the back. The hall is half empty. The developer has brought a written agreement.',
+  v:[['m','The old families hold together on shared memory. The town has not yet made the organic bond that would join them to newcomers who do different work.'],
+     ['m','A written agreement treats everyone alike, newcomer and old family. It also turns a shared question into terms to be processed.'],
+     ['w','The people whose working lives the road will change stand at the back of the room and have little hand in it.'],
+     ['s','There is still a room where residents argue a public matter for themselves and do not leave it to a distant authority.'],
+     ['w','Custom cannot settle this, so a contract will. The existing bonds are not absorbing the change.'],
+     ['w','The hall is half empty and the two groups do not mix. There is little trust bridging old residents and new.']]}
+];
+var here,pick,touched=false;
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+var street=document.getElementById('street'),lenses=document.getElementById('lenses');
+P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='bld';b.dataset.place=i;street.appendChild(b);});
+F.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.dataset.lens=i;b.textContent=f.n;lenses.appendChild(b);});
+var WORD={s:'Strength',w:'Weakness',m:'Mixed'};
+
+function start(){here=0;pick=[null,null,null,null];}
+
+function render(){
+  P.forEach(function(p,i){
+    var b=street.children[i];
+    b.setAttribute('aria-pressed',String(i===here));
+    b.innerHTML='<span class="roof"></span><span class="wall">'+p.n+'<small>'+p.k+(pick[i]===null?'':' · noted')+'</small></span>';
+  });
+  var p=P[here],c=pick[here];
+  document.getElementById('see').textContent=p.see;
+  Array.prototype.forEach.call(lenses.children,function(b,i){b.setAttribute('aria-pressed',String(c===i));});
+  document.getElementById('q').textContent=c===null?'Choose a question.':F[c].q;
+  document.getElementById('note').textContent=c===null?'What you record here depends on what you ask.':p.v[c][1];
+  var n={s:0,m:0,w:0},h='';
+  P.forEach(function(pl,i){
+    var x=pick[i];
+    if(x===null){h+='<div class="entry"><b>'+pl.k+'</b><span>Not yet surveyed</span></div>';return;}
+    var v=pl.v[x][0];n[v]++;
+    h+='<div class="entry '+v+'"><b>'+pl.k+'</b>: <em>'+WORD[v]+'</em><span>seen through '+F[x].n+'</span></div>';
+  });
+  document.getElementById('entries').innerHTML=h;
+  document.getElementById('bS').style.width=(n.s*25)+'%';
+  document.getElementById('bM').style.width=(n.m*25)+'%';
+  document.getElementById('bW').style.width=(n.w*25)+'%';
+  document.getElementById('tally').textContent='Strengths '+n.s+' · Mixed '+n.m+' · Weaknesses '+n.w;
+  read(n);
+}
+
+function read(n){
+  var done=pick.filter(function(x){return x!==null;}).length,title,p=[];
+  if(done<4){
+    title=done?'Survey in progress: '+done+' of 4':'Before you conclude anything';
+    p.push('Look for patterns, tensions and strengths rather than settling for a first impression. Which things count as signs of flourishing depends on the question you bring.');
+  }else{
+    var net=n.s-n.w,kinds={};
+    pick.forEach(function(x){kinds[x]=1;});
+    var k=Object.keys(kinds).length;
+    if(net>=2){title='Between the person and the large forces: strong';p.push('On your notes, the places you surveyed still give people something to stand on before the state or the market organises their lives for them.');}
+    else if(net<=-2){title='Between the person and the large forces: eroding';p.push('On your notes, what stands between these people and the market or the state is being worn down: ties that are processed, thinned or not renewed.');}
+    else{title='Between the person and the large forces: thin and divided';p.push('On your notes, real strengths and real weaknesses sit side by side. A claim about this town has to say which institution carries it and which does not.');}
+    if(k===1)p.push('You asked one question everywhere. It makes the places easy to compare and hides whatever that question does not ask about.');
+    else p.push('You used '+k+' different questions. Change any one of them and the same room can yield a different note: the evidence has not moved, the framework has.');
+    if(n.s&&n.w){
+      var good=[],bad=[];
+      pick.forEach(function(x,i){var v=P[i].v[x][0];if(v==='s')good.push(P[i].k.toLowerCase());if(v==='w')bad.push(P[i].k.toLowerCase());});
+      p.push('The tension to argue: strength in '+list(good)+'; weakness in '+list(bad)+'.');
+    }
+  }
+  document.getElementById('rTitle').textContent=title;
+  document.getElementById('rBody').innerHTML=p.map(function(x){return '<p>'+x+'</p>';}).join('');
+}
+
+document.querySelector('.optima-widget').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(!touched){touched=true;try{parent.postMessage({oblImmersive:true},'*');}catch(x){}}
+  if(b.classList.contains('widget-reset'))start();
+  else if(b.dataset.place!==undefined)here=+b.dataset.place;
+  else pick[here]=+b.dataset.lens;
+  render();
+});
+start();render();
+})();
+</script>
+</body>
+</html>

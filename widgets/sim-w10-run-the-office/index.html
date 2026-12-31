@@ -1,0 +1,183 @@
+<!--
+  Built from: 03_Development/week-10/lesson-10-01.html (Weber: Bureaucracy, Rationalization, and the Iron Cage)
+  Grounding (concept, term or number -> lesson PART):
+    bureaucracy, rationalisation, iron cage, efficiency as an end -> PART 1
+    ideal type as a measuring stick; six features (formal rules, hierarchy, technical qualification,
+      office outlasts the person, written record, salary not ownership) -> PART 2
+    standardisation and impersonality make it both efficient and inflexible, one property seen from
+      two sides; loyalty to rules over purposes -> PART 2
+    crowding out what is not efficient, "what is good" replaced by "what works", disenchantment,
+      no confident solution -> PART 3
+  The office, the applicants, minutes and all counts are toy values of this model.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociology &middot; Run the Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#1a2340;font-size:16px;line-height:1.5}
+.optima-widget{background:#F4F9FC;border:1px solid #C5DCE5;border-left:5px solid #2196D0;border-radius:8px;padding:18px 20px;max-width:960px;margin:0 auto}
+.widget-kicker{font-size:12px;color:#1B6A94;letter-spacing:.4px;margin-bottom:6px}
+.setup{font-size:17px;color:#0E1C42;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px;align-items:start}
+.panel{background:#fff;border:1px solid #D0D9E8;border-radius:8px;padding:12px 14px}
+.lbl{font-size:13px;color:#1B6A94;margin-bottom:6px}
+.queue{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px}
+.q{border:1.5px solid #9AA8C4;background:#EEF1F8;border-radius:16px 16px 5px 5px;text-align:center;font-size:12px;padding:8px 1px 5px;min-height:56px;overflow:hidden}
+.q b{display:block;font-size:14px;color:#0E1C42}
+.q.now{border:2.5px solid #C7922C;background:#FDF6E6}
+.q.ok{border-color:#1A6B3D;background:#EDF6F0;color:#1A6B3D}
+.q.no{border-color:#8A1F16;background:#FAEDEC;color:#8A1F16}
+.desk{background:#0E1C42;color:#fff;border-radius:6px;text-align:center;padding:5px;font-size:14px;margin-bottom:10px}
+.scene{margin:0 0 10px;color:#0E1C42;font-size:17px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:#1a2340;border:1.5px solid #9AA8C4;border-radius:7px;padding:9px 12px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:#2196D0;background:#F4F9FC}
+.opt small{display:block;font-size:14px;color:#4a5a78}
+button:focus-visible{outline:3px solid #C7922C;outline-offset:2px}
+.meter{margin-bottom:9px}
+.mh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar{height:11px;background:#EEF1F8;border-radius:6px;overflow:hidden;margin-top:3px}
+.bar div{height:100%;background:#2196D0;transition:width .35s}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px}
+.f{border:1.5px solid #D0D9E8;border-radius:6px;padding:4px 8px;font-size:14px;line-height:1.35}
+.f span{display:block;font-size:12px;color:#4a5a78}
+.f.kept{border-color:#0E1C42;background:#EEF1F8}
+.f.gone{border-color:#8A1F16;border-style:dashed;background:#FAEDEC}
+.f.gone span{color:#8A1F16}
+.read{background:#fff;border:1px solid #D0D9E8;border-top:3px solid #C7922C;border-radius:8px;padding:12px 16px;margin-top:12px;min-height:130px}
+.read h3{margin:0 0 6px;font-size:18px;color:#0E1C42}
+.read p{margin:0}
+.widget-reset{background:#fff;border:1px solid #C7922C;color:#7a5a12;border-radius:6px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px}
+@media(max-width:700px){.optima-widget{padding:14px 12px}.cols{grid-template-columns:1fr}.q{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="optima-widget">
+  <div class="widget-kicker">&#128451; SIMULATION &middot; RUN THE OFFICE</div>
+  <p class="setup">You are the clerk at window 3 of a town licensing office. For each case, apply the rule or make a personal exception. In this model a rule case takes 5 minutes and an exception takes 20.</p>
+  <div class="cols">
+    <div class="panel">
+      <div class="lbl" id="step"></div>
+      <div class="queue" id="queue"></div>
+      <div class="desk">Window 3: your desk</div>
+      <p class="scene" id="scene"></p>
+      <div id="opts"></div>
+    </div>
+    <div class="panel">
+      <div class="meter"><div class="mh"><span>Minutes spent</span><b id="v0"></b></div><div class="bar"><div id="b0"></div></div></div>
+      <div class="meter"><div class="mh"><span>Treated alike by the same rule</span><b id="v1"></b></div><div class="bar"><div id="b1"></div></div></div>
+      <div class="meter"><div class="mh"><span>Unusual needs met</span><b id="v2"></b></div><div class="bar"><div id="b2"></div></div></div>
+      <div class="meter"><div class="mh"><span>Pages in the rulebook</span><b id="v3"></b></div><div class="bar"><div id="b3"></div></div></div>
+      <div class="lbl">Your office measured against the ideal type</div>
+      <div class="feat" id="feat"></div>
+    </div>
+  </div>
+  <div class="read" aria-live="polite"><h3 id="rh"></h3><p id="rb"></p></div>
+  <button type="button" class="widget-reset">Reset</button>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var sent=false,S;
+var FEATS=['Formal rules','Hierarchy','Technical qualification','Office outlasts the person','Written record','Salary, not ownership'];
+var CASES=[
+ {f:0,who:'Trader',scene:'A trader has walked a long way. One box on the form is empty. The rule says an incomplete form goes back.',
+  r:['Return the form','Apply the rule as written','The queue moves. The trader is treated as every applicant is treated, and goes home without a licence.'],
+  e:['Fill in the box from what the trader tells you','Make an exception','The trader is served. The next person cannot learn from the rulebook what you will overlook: the rule now depends on who is at the window.']},
+ {f:1,who:'Baker',scene:'A baker\u2019s licence lapses today. Only your superior may extend it, and the superior is away.',
+  r:['Send it up to your superior','Stay inside your authority','The chain of authority holds. The baker must close until the answer comes, though no one doubts the case.'],
+  e:['Sign the extension yourself','Step over the chain','The oven stays lit. Who may decide what is no longer defined by the office but by how confident a clerk feels.']},
+ {f:2,who:'Cousin',scene:'The office needs a new assistant. Your cousin is quick and kind, needs the work, and has not passed the examination.',
+  r:['Appoint the certified candidate','Qualification decides','Appointment rests on certified expertise, not family. Your cousin, who might have been excellent, is not considered.'],
+  e:['Appoint your cousin','Personal knowledge decides','Your cousin is helped. The post now rests on family and patronage, which is what the ideal type was built to exclude.']},
+ {f:4,who:'Neighbour',scene:'An old neighbour asks you to settle a boundary permit by word of mouth. Writing it up would take the whole visit.',
+  r:['Write the decision into the file','Record it','The decision can be reviewed and repeated. Your neighbour waits and feels handled like a number.'],
+  e:['Settle it with a handshake','Trust the person','It is warm and fast for your neighbour. No one can later check what was decided or give the same answer to the next person.']},
+ {f:5,who:'Pupil',scene:'You trained a devoted pupil. They ask you to promise that window 3 will be theirs when you go.',
+  r:['Say the post is not yours to give','You hold it for a salary','The office cannot be sold or inherited. Your pupil must apply like anyone else.'],
+  e:['Promise the window to your pupil','Treat the post as yours','Loyalty is rewarded. You have handled the office as property, to be handed to a chosen successor.']},
+ {f:3,who:'Widower',scene:'A widower\u2019s case is half finished and you are moving to another post. You know the details by heart.',
+  r:['Leave a full file for whoever follows','The duty belongs to the office','Someone else can fill the chair and finish the work. The widower starts again with a stranger reading a file.'],
+  e:['Ask the widower to wait until you can return to it','The case is yours','The widower keeps a clerk who understands. The duty now lives in one person, and stalls if you never return.']}
+];
+var END=[
+ ['Write a rule for every unusual case you met','Close every gap'],
+ ['Leave unusual cases to each clerk\u2019s judgment','Keep room for the person'],
+ ['Keep the rulebook as it is and accept the hard cases','Change nothing']
+];
+var q=$('queue'),fe=$('feat');
+CASES.forEach(function(c){var d=document.createElement('div');d.className='q';q.appendChild(d);});
+FEATS.forEach(function(n){var d=document.createElement('div');d.className='f';d.innerHTML=n+'<span></span>';fe.appendChild(d);});
+function reset(){S={i:0,picks:[],min:0,pages:40,last:null,end:null};render();}
+function choose(x){
+ if(!sent){sent=true;try{parent.postMessage({oblImmersive:true},'*');}catch(e){}}
+ if(S.i<6){
+  var c=CASES[S.i];S.picks.push(x);S.min+=x?20:5;
+  var t=x?c.e:c.r;
+  S.last={h:FEATS[c.f]+(x?': departed from':': held to'),b:t[2]};
+  S.i++;
+ } else {S.end=x;if(x===0)S.pages=130;S.i++;}
+ render();
+ var f=document.querySelector('#opts button')||document.querySelector('.widget-reset');
+ f.focus({preventScroll:true});
+}
+function ex(){return S.picks.filter(function(p){return p;}).length;}
+function finale(){
+ var n=ex(),h,b;
+ if(S.end===0&&n<=2){h='Where it ends: the iron cage';b='Each new rule was a reasonable way to do something more effectively. Together they leave less and less that the office can see except what it has written down, and the question of what is good gives way to the question of what works. Weber called this disenchantment, a world in which rational calculation leaves the spiritual no purchase in institutions, and he offered no confident remedy.';}
+ else if(S.end===0){h='Where it ends: favours turned into rules';b='You bent the rules often and now write the bends down. The exceptions of one clerk become standard procedure for all: discretion is being rationalised. The next unusual person will meet a longer rulebook, not you.';}
+ else if(n>=4){h='Where it ends: an office that runs on persons';b='People with unusual needs found help if they reached you and you were inclined to give it. The office is slower, outcomes cannot be predicted, and relatives and pupils have a claim on posts. It is far from the ideal type, and what it offers in warmth it loses in equal treatment.';}
+ else if(n===0&&S.end===2){h='Where it ends: close to the pure type';b='All six features held. The office is quick, consistent and reviewable, and every unusual case was turned away or made to wait. Efficiency and blindness to the unusual case are the same property described from two sides.';}
+ else {h='Where it ends: a partial case, as real offices are';b=(n===0?'You held all six features':'You departed from '+n+' of the 6 features')+(S.end===1?' and left judgment to each clerk, so two applicants with the same case may now get different answers.':' and left the rulebook alone.')+' The ideal type is a measuring stick: it shows how far this office stands from the pure model, not how good it is.';}
+ return {h:h,b:b};
+}
+function set(i,txt,pct){$('v'+i).textContent=txt;$('b'+i).style.width=Math.max(0,Math.min(100,pct))+'%';}
+function render(){
+ var n=ex(),done=S.picks.length;
+ [].forEach.call(q.children,function(d,i){
+  var p=S.picks[i];
+  d.className='q'+(i===S.i&&i<6?' now':'');
+  var txt='waiting';
+  if(i<done){var served=(i===2)?true:p; /* an exception always serves the person in front of you */
+    txt=p?'helped':'by rule';d.classList.add(p?'ok':'no');}
+  else if(i===S.i)txt='at desk';
+  d.innerHTML='<b>'+(i+1)+'</b>'+CASES[i].who+'<br>'+txt;
+ });
+ var alike=done?Math.round(100*(done-n)/done):100;
+ set(0,S.min+' min',S.min/1.5);
+ set(1,done?alike+'%':'no cases yet',done?alike:0);
+ set(2,n+' of '+done,done?100*n/6:0);
+ set(3,S.pages+' pages',S.pages/1.3);
+ [].forEach.call(fe.children,function(d,k){
+  var idx=-1;CASES.forEach(function(c,i){if(c.f===k)idx=i;});
+  var p=idx<done?S.picks[idx]:null;
+  d.className='f'+(p===false?' kept':p===true?' gone':'');
+  d.lastChild.textContent=p===false?'Held':p===true?'Departed from':'Not yet tested';
+ });
+ var box=$('opts');box.innerHTML='';
+ var list=[];
+ if(S.i<6){
+  var c=CASES[S.i];$('step').textContent='Case '+(S.i+1)+' of 6';$('scene').textContent=c.scene;
+  list=[[c.r[0],c.r[1],false],[c.e[0],c.e[1],true]];
+ } else if(S.i===6){
+  $('step').textContent='One last decision';$('scene').textContent='The queue is clear. You are asked how the office should handle cases like these from now on.';
+  list=END.map(function(e,i){return [e[0],e[1],i];});
+ } else {$('step').textContent='Outcome';$('scene').textContent='The office is set. Reset and run the queue another way.';}
+ list.forEach(function(o){
+  var b=document.createElement('button');b.type='button';b.className='opt';
+  b.innerHTML='<b></b><small></small>';b.firstChild.textContent=o[0];b.lastChild.textContent=o[1];
+  b.onclick=function(){choose(o[2]);};box.appendChild(b);
+ });
+ if(S.i>6){var v=finale();$('rh').textContent=v.h;$('rb').textContent=v.b;}
+ else if(S.last){$('rh').textContent=S.last.h;$('rb').textContent=S.last.b;}
+ else{$('rh').textContent='A measuring stick, not a description';$('rb').textContent='Weber\u2019s ideal-typical bureaucracy is a deliberately pure model. Real offices depart from it, and each departure changes what the office can and cannot do.';}
+}
+document.querySelector('.widget-reset').onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>
